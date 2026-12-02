@@ -1686,7 +1686,7 @@ docker compose up -d --build`} language="bash" />
             <Cpu /> CPU &amp; RAM
           </h2>
           <ul>
-            <li><strong>All servers:</strong> The dashboard header shows total CPU and RAM for every running server, with RAM shown against your machine&apos;s total memory (e.g. <code>3.1/16 GB</code>). It is hidden on screens narrower than 1366px.</li>
+            <li><strong>All servers:</strong> The dashboard header shows total CPU and RAM for every running server, with RAM shown against your machine&apos;s total memory (e.g. <code>3.1/16 GB</code>). In narrow windows, toolbar buttons switch to icons so the totals stay visible. Hover over an icon to see its action.</li>
             <li><strong>One server:</strong> Select a running server to see its CPU and RAM in the side panel. Running servers also show their RAM under their tile.</li>
             <li>Usage updates every few seconds while <strong>Automatic Refresh</strong> is on in Settings, and whenever you press <strong>Refresh</strong>.</li>
           </ul>
