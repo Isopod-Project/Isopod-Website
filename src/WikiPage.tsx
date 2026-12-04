@@ -436,8 +436,19 @@ export const WikiPage = () => {
             The first time you open the dashboard, Isopod asks you to create the admin account. Open it right after you start Isopod: until the account exists, anyone who can reach port <code>8000</code> can create it. After that, every visit needs a login, and sessions last 30 days.
           </p>
           <ul>
-            <li>To change the password or log out, open <strong>Settings &rarr; Account</strong>. Changing the password logs out every other browser.</li>
+            <li>To change the password or log out, open <strong>Settings &rarr; Account</strong>. Changing the password logs out every other browser and forgets each one. The browser you use to change it stays remembered.</li>
             <li>Forgot the password? Delete <code>.isopod_auth.json</code> from your servers folder (<code>/DATA/AppData/isopod/servers</code> on CasaOS, <code>data/servers</code> on macOS) and reload the dashboard to set up the account again. Your servers aren&apos;t affected.</li>
+          </ul>
+
+          <p>
+            After a successful login, Isopod remembers your browser for a year using a device cookie. Logging out keeps the cookie. Clearing this site’s cookies makes Isopod forget the browser.
+          </p>
+          <p>
+            After 10 failed logins within 15 minutes, Isopod temporarily blocks further attempts (HTTP 429), even with the right password. The message tells you which attempts counted.
+          </p>
+          <ul>
+            <li><strong>“Too many failed logins from this network address. Try again in a few minutes, or log in from a browser you've used to log in to Isopod before.”</strong> Browsers Isopod hasn’t remembered share one count per network address. In a standard install, Docker’s port mapping or a reverse proxy makes them all appear to come from the same address. Another person or a bot can use up those attempts. Use a remembered browser or wait up to 15 minutes.</li>
+            <li><strong>“Too many failed logins from this browser. Try again in a few minutes.”</strong> A remembered browser has its own count. Only wrong passwords entered in that browser can lock it out. Wait a few minutes before trying again.</li>
           </ul>
 
           <h2 id="security">🔒 Keep the Dashboard Private</h2>
