@@ -1624,7 +1624,7 @@ services:
             <li><strong>Name clashes:</strong> When a pasted or uploaded file already exists, choose <strong>Overwrite</strong>, <strong>Keep Both (Auto-Rename)</strong>, or <strong>Cancel</strong>.</li>
           </ul>
           <p>
-            <strong>Folders</strong> in the dashboard header opens the view-only file browser for all servers.
+            <strong>Folders</strong> in the dashboard header opens the same browser for all servers at once. Files opened there are view-only; edit them from the server's own Files tab.
           </p>
 
           <h2 id="edit-files"><FileCode /> Editing files</h2>
