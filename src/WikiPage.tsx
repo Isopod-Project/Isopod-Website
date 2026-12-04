@@ -658,6 +658,18 @@ services:
             <li><strong>CurseForge:</strong> Search CurseForge modpacks and pick a pack version. This needs a free API key, see <a href="#/wiki/dashboard-guide/curseforge-modpacks">CurseForge Modpacks</a> below.</li>
           </ul>
           <p>
+            An export can come from anyone, so Isopod doesn&apos;t run its <code>docker-compose.yml</code> as-is. It builds a new one the way it builds any server and copies over only these settings:
+          </p>
+          <ul>
+            <li>The server&apos;s environment variables: type, version, memory, MOTD, mods, plugins, modpack, whitelist and the rest of its settings.</li>
+            <li>The image tag, as long as it is <code>itzg/minecraft-server</code> (Java) or <code>itzg/minecraft-bedrock-server</code> (Bedrock).</li>
+            <li>The game port and the Bedrock cross-play port. If another server already uses one, Isopod picks the next free port.</li>
+            <li>The restart policy.</li>
+          </ul>
+          <p>
+            Anything else is left out: other images, extra volumes or bind mounts, <code>privileged</code>, <code>cap_add</code>, <code>devices</code>, <code>network_mode</code>, <code>pid</code>, <code>entrypoint</code>, <code>command</code>, extra services, and files next to the compose file other than <code>data/</code>, the server icon and Isopod&apos;s own metadata (such as a <code>.env</code> or <code>compose.yaml</code>). A <code>$</code> in an environment value stays a plain character, so an export can&apos;t read Isopod&apos;s own settings or API keys. When something was left out, Isopod lists it after the import finishes. The world, mods, configs and plugins in <code>data/</code> are always kept.
+          </p>
+          <p>
             Click the icon next to the instance name to choose a custom server icon. Modpack instances use the pack&apos;s icon by default.
           </p>
 
