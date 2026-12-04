@@ -433,11 +433,14 @@ export const WikiPage = () => {
 
           <h2 id="login">🔐 Logging In</h2>
           <p>
-            The first time you open the dashboard, Isopod asks you to create the admin account. Open it right after you start Isopod: until the account exists, anyone who can reach port <code>8000</code> can create it. After that, every visit needs a login, and sessions last 30 days.
+            The first time you open the dashboard, enter the one-time setup code, then choose an admin username and password. Only someone who can read the code on the host can create the account.
+          </p>
+          <p>
+            Run <code>docker logs isopod 2&gt;&amp;1 | grep "setup code"</code> on the host to find the code. On CasaOS, you can also open the app&apos;s log view. The same code is in <code>.isopod_setup_code</code> in your servers folder (<code>/DATA/AppData/isopod/servers</code> on CasaOS and Linux, <code>data/servers</code> on macOS). Isopod deletes the code when you create the account. After that, every visit needs a login, and sessions last 30 days.
           </p>
           <ul>
             <li>To change the password or log out, open <strong>Settings &rarr; Account</strong>. Changing the password logs out every other browser and forgets each one. The browser you use to change it stays remembered.</li>
-            <li>Forgot the password? Delete <code>.isopod_auth.json</code> from your servers folder (<code>/DATA/AppData/isopod/servers</code> on CasaOS, <code>data/servers</code> on macOS) and reload the dashboard to set up the account again. Your servers aren&apos;t affected.</li>
+            <li>Forgot the password? Delete <code>.isopod_auth.json</code> from your servers folder and reload the dashboard. Get the new setup code from <code>docker logs isopod</code> or <code>.isopod_setup_code</code> and use it to create the admin account again. Your servers aren&apos;t affected.</li>
           </ul>
 
           <p>
@@ -452,6 +455,9 @@ export const WikiPage = () => {
           </ul>
 
           <h2 id="security">🔒 Keep the Dashboard Private</h2>
+          <p>
+            The setup code is the only protection during first-run setup, so keep the code and the container logs private until setup is finished.
+          </p>
           <p>
             Isopod serves plain HTTP and controls Docker on its host, so anyone who gets into the dashboard effectively controls that machine. Keep port <code>8000</code> on your local network or behind a VPN such as <a href="#/wiki/tunneling-alternatives">Tailscale</a>, and only forward your Minecraft ports.
           </p>
