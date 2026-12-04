@@ -953,7 +953,7 @@ services:
             <Settings /> server.properties
           </h2>
           <p>
-            Seed, level type, difficulty, game mode, and structures have their own controls in the <a href="#/wiki/world-settings">World tab</a>. For everything else, such as the MOTD, max players, or view distance, open <code>server.properties</code> in the <a href="#/wiki/file-manager">Files tab</a>, edit it, and restart the server. Common settings:
+            Set the seed, level type, and structures in the <a href="#/wiki/world-settings">World tab</a>. Open <a href="#/wiki/server-settings">Server Settings</a> for difficulty, game mode, and other common properties. For other properties, edit <code>server.properties</code> in the <a href="#/wiki/file-manager">Files tab</a> and restart the server. Common settings:
           </p>
           <Table
             headers={['Property', 'Description', 'Suggested Value']}
@@ -1382,11 +1382,42 @@ services:
       )
     },
     {
+      id: 'server-settings',
+      title: 'Server Settings',
+      category: 'Servers',
+      summary: "Configure common Minecraft properties before the first boot or on an existing server.",
+      sections: [
+        { id: 'settings-form', title: 'Change server settings' },
+        { id: 'create-advanced', title: 'Set values before first boot' },
+        { id: 'why-env-vars', title: 'How settings survive a restart' },
+        { id: 'troubleshooting', title: 'Troubleshooting' }
+      ],
+      content: () => (
+        <div>
+          <h1>Server Settings</h1>
+          <p className="lead">Use Server Settings to change common Minecraft properties for a Java or Bedrock instance.</p>
+          <h2 id="settings-form"><Settings /> Change server settings</h2>
+          <p>Open the instance editor and select <strong>Server Settings</strong> in the sidebar. Fields you leave alone show the current value from <code>server.properties</code>.</p>
+          <ul>
+            <li><strong>Java.</strong> MOTD, Max players, View distance, Simulation distance, Difficulty, Game mode, PvP, Online mode, Allow flight, Hardcore, Spawn protection, Allow Nether, Command blocks, Force game mode, and Spawn monsters.</li>
+            <li><strong>Bedrock.</strong> Server name, Max players, View distance, Tick distance, Difficulty, Game mode, Online mode, Allow cheats, and Player idle timeout.</li>
+          </ul>
+          <p>Change the fields you need and click <strong>Save</strong> in the editor. If the server is running, Isopod asks whether to apply the changes and restart it.</p>
+          <h2 id="create-advanced"><Sliders /> Set values before first boot</h2>
+          <p>In <strong>New Instance</strong>, open the Custom, Import, Modrinth, or CurseForge tab and expand <strong>Advanced: server settings</strong>. The same fields are available for your edition. Enter the values you want on first boot. Blank fields use Minecraft&apos;s defaults.</p>
+          <h2 id="why-env-vars"><Settings /> How settings survive a restart</h2>
+          <p>The itzg server image rewrites properties in <code>server.properties</code> from its environment variables on every start. Isopod saves each field you change as the corresponding environment variable so the image applies your value.</p>
+          <h2 id="troubleshooting"><Settings /> Troubleshooting</h2>
+          <p>If a value you edited in the file reverts after a restart, set it in <strong>Server Settings</strong> and save. Restart the server to apply the change.</p>
+        </div>
+      )
+    },
+    {
       id: 'world-settings',
       title: 'World Settings',
       category: 'Servers',
-      summary: "Seed, level type, difficulty, game mode, and structures.",
-      sections: [{ id: 'world-generation', title: 'Generation & Gameplay Options' }],
+      summary: "Seed, level type, and structures.",
+      sections: [{ id: 'world-generation', title: 'World Generation Options' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -1394,19 +1425,18 @@ services:
           </div>
           <h1>World Settings</h1>
           <p className="lead">
-            The <strong>World</strong> tab controls how your server&apos;s world is generated and played. Most changes need a server restart.
+            The <strong>World</strong> tab controls how your server&apos;s world is generated. Most changes need a server restart.
           </p>
 
           <h2 id="world-generation">
-            <Globe /> Generation &amp; Gameplay Options
+            <Globe /> World Generation Options
           </h2>
           <ul>
             <li><strong>World Seed:</strong> Determines terrain generation. Leave it blank for a random seed.</li>
             <li><strong>Level Type:</strong> Default, Flat, Large Biomes, Amplified, or Buffet.</li>
-            <li><strong>Difficulty:</strong> Peaceful, Easy, Normal, or Hard.</li>
-            <li><strong>Game Mode:</strong> Survival, Creative, Adventure, or Spectator.</li>
             <li><strong>Structures:</strong> Toggle generation of villages, temples, and other structures.</li>
           </ul>
+          <p>Set difficulty and game mode in <a href="#/wiki/server-settings">Server Settings</a>.</p>
           <Callout type="tip">
             Seed and Level Type only apply when a world is first created. To regenerate with new settings, delete the <code>world</code> folder from the instance&apos;s Files tab, then restart the server.
           </Callout>
@@ -1571,7 +1601,7 @@ services:
       title: 'File Manager',
       category: 'Worlds & Files',
       summary: "Browse, upload, edit, and move an instance's files.",
-      sections: [{ id: 'file-operations', title: 'Working with Files' }, { id: 'shortcuts', title: 'Keyboard Shortcuts' }],
+      sections: [{ id: 'file-operations', title: 'Working with Files' }, { id: 'edit-files', title: 'Editing files' }, { id: 'shortcuts', title: 'Keyboard Shortcuts' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -1594,8 +1624,13 @@ services:
             <li><strong>Name clashes:</strong> When a pasted or uploaded file already exists, choose <strong>Overwrite</strong>, <strong>Keep Both (Auto-Rename)</strong>, or <strong>Cancel</strong>.</li>
           </ul>
           <p>
-            <strong>Folders</strong> in the dashboard header opens the same browser for all servers at once.
+            <strong>Folders</strong> in the dashboard header opens the same browser for all servers at once. Files opened there are view-only; edit them from the server's own Files tab.
           </p>
+
+          <h2 id="edit-files"><FileCode /> Editing files</h2>
+          <p>In an instance&apos;s <strong>Files</strong> tab, open a text file up to 1 MB to edit it with syntax highlighting. Supported extensions are <code>.properties</code>, <code>.json</code>, <code>.yml</code>, <code>.yaml</code>, <code>.toml</code>, <code>.txt</code>, <code>.cfg</code>, <code>.conf</code>, <code>.env</code>, and <code>.log</code>. Use the <strong>Config</strong> tab to edit the server&apos;s <code>docker-compose.yml</code>.</p>
+          <p>Click <strong>Save</strong>, press Ctrl+S on Windows or Linux, or press Cmd+S on macOS. If you close the editor with unsaved changes, Isopod prompts you first.</p>
+          <p>When you save <code>server.properties</code>, Isopod also updates any matching environment variable already set for a property covered by <a href="#/wiki/server-settings">Server Settings</a>. If the server is running, a notice reminds you to restart it to apply the change.</p>
 
           <h2 id="shortcuts">
             <Sliders /> Keyboard Shortcuts
