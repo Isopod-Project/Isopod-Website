@@ -317,7 +317,7 @@ export const WikiPage = () => {
       title: 'Quick Start Guide',
       category: 'Getting Started',
       summary: "Clone Isopod, start it with Docker Compose, and open the dashboard. Includes macOS and Windows steps.",
-      sections: [{ id: 'install', title: 'Install & Launch' }, { id: 'linux-migration', title: 'Migrate an Existing Linux Install' }, { id: 'macos', title: 'Running on macOS' }, { id: 'windows', title: 'Windows Start Script' }, { id: 'lifecycle', title: 'Lifecycle Commands' }, { id: 'login', title: 'Logging In' }, { id: 'security', title: 'Keep the Dashboard Private' }],
+      sections: [{ id: 'install', title: 'Install & Launch' }, { id: 'linux-migration', title: 'Migrate an Existing Linux Install' }, { id: 'macos', title: 'Running on macOS' }, { id: 'windows', title: 'Windows Start Script' }, { id: 'lifecycle', title: 'Lifecycle Commands' }, { id: 'login', title: 'Logging In' }, { id: 'security', title: 'Keep the Dashboard Private' }, { id: 'server-hardening', title: 'How Server Containers Are Locked Down' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -461,6 +461,18 @@ export const WikiPage = () => {
           <p>
             Isopod serves plain HTTP and controls Docker on its host, so anyone who gets into the dashboard effectively controls that machine. Keep port <code>8000</code> on your local network or behind a VPN such as <a href="#/wiki/tunneling-alternatives">Tailscale</a>, and only forward your Minecraft ports.
           </p>
+
+          <h2 id="server-hardening">How Server Containers Are Locked Down</h2>
+          <p>Isopod applies these limits to every Minecraft server it creates. Existing servers get them automatically the next time you start the server or save its settings. Existing Java servers also get a new RCON password.</p>
+          <ul>
+            <li>The server runs as an unprivileged user (UID and GID 1000) from startup. Before each start, Isopod gives that user ownership of the server’s <code>data</code> folder.</li>
+            <li>The root filesystem is read-only. The server can write only to its <code>data</code> folder and a temporary <code>/tmp</code>. A limit of 4096 processes prevents a fork bomb from exhausting the host’s process slots.</li>
+            <li>By default, Isopod drops all Linux capabilities and sets <code>no-new-privileges</code> so setuid programs cannot regain privileges.</li>
+            <li>A Java server with Sleep When Empty enabled keeps one capability, <code>NET_RAW</code>, and runs without <code>no-new-privileges</code>. Its wake-up listener, <code>knockd</code>, needs a raw socket and gets access through a file capability that this setting would block. All other limits still apply.</li>
+            <li>Each Java server gets its own random RCON password. Isopod connects from inside the container and never publishes RCON to the host. Exports omit the password. Imported and duplicated Java servers get fresh passwords.</li>
+            <li>Each server has its own Docker network, so it cannot reach another server’s RCON port. Servers use the host’s DNS settings.</li>
+            <li>Isopod pins its images to tested releases and updates them with Isopod releases. The current images are <code>itzg/minecraft-server:2026.11.1-&lt;java variant&gt;</code> and <code>itzg/minecraft-bedrock-server:2026.11.1</code>. A tag such as <code>java17</code> in Advanced settings selects that Java variant at the pinned release.</li>
+          </ul>
         </div>
       )
     },
@@ -933,6 +945,7 @@ services:
             <li>Stopping a sleeping server from the dashboard wakes it first, so it shuts down cleanly.</li>
             <li>A scheduled backup wakes it briefly too.</li>
           </ul>
+          <p>With sleep enabled, the container keeps <code>NET_RAW</code> and runs without <code>no-new-privileges</code> so the wake-up listener can open a raw socket (see <a href="#/wiki/getting-started/server-hardening">How Server Containers Are Locked Down</a>).</p>
           <Callout type="note">
             A paused server still holds its RAM, though your computer can move it out to disk. Stop the server if you need the memory back. Sleep isn&apos;t available for Bedrock servers.
           </Callout>
@@ -1827,7 +1840,14 @@ docker compose up -d --build`} language="bash" />
       title: 'Router Port Forwarding Guide',
       category: 'Networking & Multiplayer',
       summary: "Forward your router's ports so friends outside your network can join.",
-      sections: [],
+      sections: [
+        { id: 'local-ip', title: "Find Your Server's Local IPv4 Address" },
+        { id: 'router', title: "Access Your Router Gateway" },
+        { id: 'forwarding-rule', title: "Create the Port Forwarding Rule" },
+        { id: 'firewall', title: "Configure Host Firewall" },
+        { id: 'public-ip', title: "Find Your Public IP & Share with Friends" },
+        { id: 'safe-ports', title: "Which Ports Are Safe to Forward" },
+      ],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -1845,7 +1865,7 @@ docker compose up -d --build`} language="bash" />
           <div className="steps">
             {/* Step 1 */}
             <div className="card">
-              <h2 className="text-lg">
+              <h2 id="local-ip" className="text-lg">
                 <span className="step-num">1</span>
                 Find Your Server's Local IPv4 Address
               </h2>
@@ -1863,7 +1883,7 @@ docker compose up -d --build`} language="bash" />
 
             {/* Step 2 */}
             <div className="card">
-              <h2 className="text-lg">
+              <h2 id="router" className="text-lg">
                 <span className="step-num">2</span>
                 Access Your Router Gateway
               </h2>
@@ -1874,7 +1894,7 @@ docker compose up -d --build`} language="bash" />
 
             {/* Step 3 */}
             <div className="card">
-              <h2 className="text-lg">
+              <h2 id="forwarding-rule" className="text-lg">
                 <span className="step-num">3</span>
                 Create the Port Forwarding Rule
               </h2>
@@ -1896,7 +1916,7 @@ docker compose up -d --build`} language="bash" />
 
             {/* Step 4 */}
             <div className="card">
-              <h2 className="text-lg">
+              <h2 id="firewall" className="text-lg">
                 <span className="step-num">4</span>
                 Configure Host Firewall
               </h2>
@@ -1917,7 +1937,7 @@ docker compose up -d --build`} language="bash" />
 
             {/* Step 5 */}
             <div className="card">
-              <h2 className="text-lg">
+              <h2 id="public-ip" className="text-lg">
                 <span className="step-num">5</span>
                 Find Your Public IP & Share with Friends
               </h2>
@@ -1932,8 +1952,20 @@ docker compose up -d --build`} language="bash" />
           </div>
 
           <Callout type="warning">
-            <strong>Security Crucial:</strong> Only port forward Minecraft game ports (e.g. <code>25565</code>). <strong>DO NOT</strong> port forward port <code>8000</code> (the Isopod Web Management Dashboard) to the open internet without a secure reverse proxy and authentication!
+            <strong>Security Crucial:</strong> Keep port <code>8000</code> private. The dashboard controls Docker on the host.
           </Callout>
+
+          <h2 id="safe-ports">Which Ports Are Safe to Forward</h2>
+          <table>
+            <thead><tr><th>Port</th><th>Protocol</th><th>Forward?</th></tr></thead>
+            <tbody>
+              <tr><td>Java game port (usually 25565)</td><td>TCP</td><td>Yes</td></tr>
+              <tr><td>Bedrock game port or Java cross-play port (usually 19132)</td><td>UDP</td><td>Yes</td></tr>
+              <tr><td>Dashboard (8000)</td><td>TCP</td><td>Never</td></tr>
+              <tr><td>RCON (25575)</td><td>TCP</td><td>Never. Isopod does not publish it.</td></tr>
+            </tbody>
+          </table>
+          <p>See <a href="#/wiki/getting-started/server-hardening">How Server Containers Are Locked Down</a> for the limits Isopod applies to each server.</p>
         </div>
       )
     },
