@@ -1335,7 +1335,7 @@ services:
             <AlertTriangle /> When a Server Crashes
           </h2>
           <ul>
-            <li>Its tile shows a red <strong>Crashed (Code: X)</strong> badge, or <strong>Out of memory</strong> when the log ends in <code>java.lang.OutOfMemoryError</code>. The banner points to <a href="#/wiki/server-tuning/memory">Edit → Configuration</a> to increase RAM.</li>
+            <li>Its tile shows a red <strong>Crashed (Code: X)</strong> badge, or <strong>Out of memory</strong> when it ran out of RAM: Docker killed it, or its log ends in <code>java.lang.OutOfMemoryError</code>. The banner points to <a href="#/wiki/server-tuning/memory">Edit → Configuration</a> to increase RAM.</li>
             <li>The side panel explains what happened, with <strong>View Crash Report</strong> and <strong>Dismiss</strong>.</li>
             <li>A server that crashed and came back on its own shows an amber note until you dismiss it or start it yourself.</li>
           </ul>
