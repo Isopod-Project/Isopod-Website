@@ -317,7 +317,7 @@ export const WikiPage = () => {
       title: 'Quick Start Guide',
       category: 'Getting Started',
       summary: "Clone Isopod, start it with Docker Compose, and open the dashboard. Includes macOS and Windows steps.",
-      sections: [{ id: 'install', title: 'Install & Launch' }, { id: 'linux-migration', title: 'Migrate an Existing Linux Install' }, { id: 'macos', title: 'Running on macOS' }, { id: 'windows', title: 'Windows Start Script' }, { id: 'lifecycle', title: 'Lifecycle Commands' }, { id: 'login', title: 'Logging In' }, { id: 'security', title: 'Keep the Dashboard Private' }, { id: 'server-hardening', title: 'How Server Containers Are Locked Down' }],
+      sections: [{ id: 'linux-installer', title: 'Ubuntu or Debian Installer' }, { id: 'install', title: 'Install & Launch' }, { id: 'linux-migration', title: 'Migrate an Existing Linux Install' }, { id: 'macos', title: 'Running on macOS' }, { id: 'windows', title: 'Windows Start Script' }, { id: 'lifecycle', title: 'Lifecycle Commands' }, { id: 'login', title: 'Logging In' }, { id: 'security', title: 'Keep the Dashboard Private' }, { id: 'server-hardening', title: 'How Server Containers Are Locked Down' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -328,6 +328,12 @@ export const WikiPage = () => {
             Get your Isopod manager up and running in just a few minutes. Follow these simple steps to deploy your local instance manager.
           </p>
 
+          <h2 id="linux-installer">Ubuntu or Debian Installer</h2>
+          <p>Download and read the script before running it with sudo.</p>
+          <CodeBlock language="bash" code={`curl -fsSLO https://raw.githubusercontent.com/Isopod-Project/Isopod/main/scripts/install-linux.sh
+less install-linux.sh
+sudo bash install-linux.sh`} />
+          <p>The installer puts Isopod in <code>/opt/isopod</code>. If Docker or Compose is missing, it asks before installing them from Docker's official repository, and the answer defaults to No. It asks where to keep server data (default <code>/DATA/AppData/isopod/servers</code>). Adding your account to the Docker group is optional and gives it root-equivalent access. The installer never prints the one-time setup code; on your first visit, show it with <code>sudo cat &lt;data directory&gt;/.isopod_setup_code</code>. Run the installer again to update the dashboard while game servers keep running. Keep the dashboard on your LAN or VPN and forward only game ports.</p>
           <h2 id="install">Install &amp; Launch</h2>
           <div className="steps">
             <div className="card">
@@ -481,7 +487,7 @@ export const WikiPage = () => {
       title: 'Installing on CasaOS',
       category: 'Getting Started',
       summary: "Install Isopod as an app on a CasaOS home server.",
-      sections: [{ id: 'build', title: 'Build the Image' }, { id: 'install', title: 'Install via CasaOS' }, { id: 'settings', title: 'Settings Explained' }],
+      sections: [{ id: 'build', title: 'Build the Image' }, { id: 'linux-installer', title: 'Ubuntu or Debian Installer' }, { id: 'install', title: 'Install via CasaOS' }, { id: 'settings', title: 'Settings Explained' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -498,6 +504,12 @@ export const WikiPage = () => {
           </p>
           <CodeBlock code={`git clone https://github.com/Isopod-Project/Isopod.git\ncd Isopod\ndocker build -t isopod:latest .`} language="bash" />
 
+          <h2 id="linux-installer">Ubuntu or Debian Installer</h2>
+          <p>Download and read the script before running it with sudo.</p>
+          <CodeBlock language="bash" code={`curl -fsSLO https://raw.githubusercontent.com/Isopod-Project/Isopod/main/scripts/install-linux.sh
+less install-linux.sh
+sudo bash install-linux.sh`} />
+          <p>The installer puts Isopod in <code>/opt/isopod</code>. If Docker or Compose is missing, it asks before installing them from Docker's official repository, and the answer defaults to No. It asks where to keep server data (default <code>/DATA/AppData/isopod/servers</code>). Adding your account to the Docker group is optional and gives it root-equivalent access. The installer never prints the one-time setup code; on your first visit, show it with <code>sudo cat &lt;data directory&gt;/.isopod_setup_code</code>. Run the installer again to update the dashboard while game servers keep running. Keep the dashboard on your LAN or VPN and forward only game ports.</p>
           <h2 id="install">2. Install via CasaOS Dashboard</h2>
           <p>
             Follow these steps to import the container into CasaOS:
