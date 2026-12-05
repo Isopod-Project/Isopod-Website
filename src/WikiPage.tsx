@@ -424,7 +424,7 @@ export const WikiPage = () => {
           />
 
           <Callout type="note">
-            Want to create servers from <strong>CurseForge</strong> modpacks? CurseForge needs a free API key. Add <code>CURSEFORGE_API_KEY='your-key'</code> to a <code>.env</code> file next to <code>isopod-compose.yml</code> and run the launch command again. See <a href="#/wiki/dashboard-guide/curseforge-modpacks">CurseForge Modpacks</a> for the full steps.
+            To use CurseForge modpacks, add your API key in <a href="#/wiki/app-settings/curseforge">Settings → CurseForge</a>. For scripted installs, you can set <code>CURSEFORGE_API_KEY</code> instead.
           </Callout>
 
           <Callout type="tip">
@@ -539,7 +539,7 @@ services:
       - /DATA/AppData/isopod/docker:/var/lib/docker
     environment:
       - SERVERS_DIR=/servers
-      # Optional: needed for CurseForge modpacks. Write every $ in the key as $$
+      # Optional alternative to Settings → CurseForge. Escape each $ as $$ in YAML.
       - CURSEFORGE_API_KEY=`} language="yaml" />
 
           <h2 id="settings">3. Settings Explained</h2>
@@ -556,12 +556,12 @@ services:
               ['/DATA/AppData/isopod/servers', '/servers', 'Your servers, worlds, mods, and backups.'],
               ['/DATA/AppData/isopod/docker', '/var/lib/docker', 'Downloaded server images, so they are not downloaded again after a restart.'],
               ['SERVERS_DIR', '/servers', 'Tells Isopod where the servers volume is mounted.'],
-              ['CURSEFORGE_API_KEY', 'Optional', 'Needed for CurseForge modpacks.']
+              ['CURSEFORGE_API_KEY', 'Optional', 'Alternative to adding the key in Settings → CurseForge.']
             ]}
           />
 
           <Callout type="note">
-            <code>CURSEFORGE_API_KEY</code> is only needed for CurseForge modpacks. Get a free key at <a href="https://console.curseforge.com" target="_blank" rel="noopener noreferrer">console.curseforge.com</a>. Docker Compose treats <code>$</code> as the start of a variable, and CurseForge keys contain several, so write each <code>$</code> in the key as <code>$$</code> when you paste it into the YAML.
+            Add your key in <a href="#/wiki/app-settings/curseforge">Settings → CurseForge</a>. If you set <code>CURSEFORGE_API_KEY</code> directly in Compose YAML instead, write each <code>$</code> as <code>$$</code>.
           </Callout>
 
           <Callout type="tip">
@@ -713,13 +713,7 @@ services:
               <strong>Get a key.</strong> Sign in at <a href="https://console.curseforge.com" target="_blank" rel="noopener noreferrer">console.curseforge.com</a> and create an API key. It is free.
             </li>
             <li>
-              <strong>Give it to Isopod.</strong> Add it to the <code>.env</code> file in the root of your Isopod clone. Put the key in single quotes, because CurseForge keys contain <code>$</code> characters:
-              <CodeBlock code="CURSEFORGE_API_KEY='your-key-here'" language="env" />
-              On macOS, add it to the same <code>.env</code> that holds <code>COMPOSE_FILE</code>. On CasaOS, add <code>CURSEFORGE_API_KEY</code> as an environment variable instead.
-            </li>
-            <li>
-              <strong>Restart Isopod</strong> so it picks the key up:
-              <CodeBlock code="docker compose up -d" language="bash" />
+              Open <a href="#/wiki/app-settings/curseforge">Settings → CurseForge</a>, paste the key and click <strong>Save</strong>. For scripted installs, you can set <code>CURSEFORGE_API_KEY</code> instead.
             </li>
             <li>
               <strong>Create the server.</strong> Click <strong>Add Instance</strong>, open the <strong>CurseForge</strong> tab, search for a pack, and click it. The newest release is selected for you, or pick another version from the list. Name the server, continue, and start it.
@@ -731,8 +725,8 @@ services:
           <Table
             headers={['Problem', 'What it means']}
             rows={[
-              ['"Couldn\'t load modpacks" with CURSEFORGE_API_KEY is not set', 'The key never reached Isopod. Check the .env file and restart Isopod.'],
-              ['"Couldn\'t load modpacks" with a 403', 'CurseForge rejected the key. Check that you copied all of it, or create a new one.'],
+              ['Add your CurseForge API key in Settings → CurseForge.', 'Use the button to open the CurseForge tab and save a key.'],
+              ['CurseForge rejected the API key. Check it in Settings → CurseForge.', 'Use the button to open the CurseForge tab. Copy the full key from the console and save it again.'],
               ['The server stops while installing the pack', 'Some pack authors block downloads outside the CurseForge app, so Isopod cannot install them. The server log names the mod that failed.']
             ]}
           />
@@ -1669,7 +1663,7 @@ services:
       title: 'Dashboard Settings',
       category: 'Dashboard',
       summary: "Isopod's own settings: refresh, backup folder, language, theme, server defaults, and updates.",
-      sections: [{ id: 'general', title: 'General' }, { id: 'language', title: 'Language' }, { id: 'appearance', title: 'Appearance' }, { id: 'defaults', title: 'Server Defaults' }, { id: 'updates', title: 'Updates' }, { id: 'advanced', title: 'Advanced' }],
+      sections: [{ id: 'general', title: 'General' }, { id: 'language', title: 'Language' }, { id: 'appearance', title: 'Appearance' }, { id: 'defaults', title: 'Server Defaults' }, { id: 'updates', title: 'Updates' }, { id: 'advanced', title: 'Advanced' }, { id: 'curseforge', title: 'CurseForge' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -1680,7 +1674,7 @@ services:
             Open <strong>Settings</strong> from the dashboard header to configure Isopod itself, plus the defaults used for new servers.
           </p>
           <p>
-            Changes take effect when you click <strong>Save Settings</strong>. Closing Settings any other way (<strong>Discard Changes</strong>, the X, <strong>Esc</strong>, or a click outside) puts back anything you changed, including a theme you were trying out.
+            The CurseForge tab has its own Save and Remove buttons. For other tabs, changes take effect when you click <strong>Save Settings</strong>. Closing Settings any other way (<strong>Discard Changes</strong>, the X, <strong>Esc</strong>, or a click outside) puts back anything you changed, including a theme you were trying out.
           </p>
 
           <h2 id="general">
@@ -1739,6 +1733,27 @@ docker compose up -d --build`} language="bash" />
           </h2>
           <p>
             Set the <strong>Docker Socket Path</strong> Isopod uses to manage server containers. Only change this if Docker runs at a non-standard location on your host.
+          </p>
+
+          <h2 id="curseforge">
+            <Box /> CurseForge
+          </h2>
+          <p>Isopod uses your API key to search CurseForge and install modpacks.</p>
+          <ol>
+            <li>Click the gear icon to open <strong>Settings</strong>. Under <strong>System</strong>, select <strong>CurseForge</strong>.</li>
+            <li>Follow the link to <a href="https://console.curseforge.com" target="_blank" rel="noopener noreferrer">console.curseforge.com</a> to get a key. Paste it into the password field. Isopod ignores spaces and quotes around the key.</li>
+            <li>Click <strong>Save</strong>. Isopod checks the key with CurseForge before saving it. It works right away without a restart. Servers started afterwards get it too.</li>
+          </ol>
+          <p>
+            Isopod stores the saved key in a private file in the servers folder on the Isopod host. It never shows the key again or writes it to server compose files or settings exports.
+          </p>
+          <ul>
+            <li><strong>Rejected key.</strong> If Save shows “CurseForge rejected this key…”, copy the full key and try again. Isopod does not save a rejected key.</li>
+            <li><strong>Connection failed.</strong> If Isopod says it cannot reach CurseForge, nothing is saved. Try again once the connection is back.</li>
+            <li><strong>Which key is in use?</strong> The tab shows whether the key is saved in Settings, comes from <code>CURSEFORGE_API_KEY</code>, or is not set. A saved key takes priority. Click <strong>Remove</strong> to fall back to the environment variable if one is set.</li>
+          </ul>
+          <p>
+            For scripted installs, you can set <code>CURSEFORGE_API_KEY='your-key'</code> in <code>.env</code>. Use single quotes because keys contain <code>$</code>.
           </p>
         </div>
       )
@@ -2113,7 +2128,7 @@ docker compose up -d --build`} language="bash" />
           </Callout>
 
           <Callout type="note">
-            To work on CurseForge modpacks, put <code>CURSEFORGE_API_KEY=&apos;your-key&apos;</code> in a <code>.env</code> file in the repository root (in single quotes, keys contain <code>$</code>). Both dev compose files pass it into the container, and the backend reads it when you run it directly.
+            To work on CurseForge modpacks, add your key in <a href="#/wiki/app-settings/curseforge">Settings → CurseForge</a>. Alternatively, put <code>CURSEFORGE_API_KEY=&apos;your-key&apos;</code> in a <code>.env</code> file in the repository root (in single quotes, keys contain <code>$</code>). Both dev compose files pass it into the container, and the backend reads it when you run it directly.
           </Callout>
 
           <h2 id="cross-origin">Cross-Origin Requests</h2>
