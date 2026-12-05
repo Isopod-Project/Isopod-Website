@@ -960,7 +960,7 @@ services:
             In Add Instance, RAM starts at the <strong>Default RAM Allocation</strong> from <a href="#/wiki/app-settings/defaults">Settings</a>. Choose 1G, 2G, 4G, 6G or 8G, or enter a value such as <code>3072M</code>. For an existing Java server, open <strong>Edit → Configuration → RAM</strong>. The same presets are available there, and the suggestion uses the jars in the server&apos;s mods folder. Save the change. It takes effect the next time the server starts.
           </p>
           <p>
-            Suggestions leave 2 GB of Docker&apos;s memory for Isopod and Java outside the heap. If a pack exceeds that limit, a yellow warning appears. See <a href="#/wiki/dashboard-guide/import-modpacks">Importing &amp; Modpacks</a> for the mod counts and Docker Desktop memory setting.
+            Each Java container gets its maximum heap plus 25%, with at least 512 MiB extra. Existing servers pick up the limit on their next start. The RAM picker warns before saving if the proposed limit plus running servers would leave less than 1 GiB for Isopod and the OS. The dashboard shows the same warning for running servers. Native Bedrock has no RAM setting. Suggestions leave 2 GB of Docker&apos;s memory for Isopod and Java outside the heap. If a pack exceeds that limit, a yellow warning appears. See <a href="#/wiki/dashboard-guide/import-modpacks">Importing &amp; Modpacks</a> for the mod counts and Docker Desktop memory setting.
           </p>
           <p>
             If the server log ends in <code>java.lang.OutOfMemoryError</code>, Java ran out of heap. The dashboard shows <strong>Out of memory</strong> and the banner points you to Edit → Configuration to increase RAM. After three such crashes in two minutes, Isopod stops the server and reports that it ran out of memory.
@@ -1347,7 +1347,7 @@ services:
             <strong>Restart automatically</strong> in the Configuration tab decides what happens after a crash: <strong>Always</strong> (the default), <strong>Only after a crash</strong>, or <strong>Never</strong>. See <a href="#/wiki/server-tuning/restart-policy">Restart Automatically</a>.
           </p>
           <p>
-            Docker waits a little longer before each quick restart. If a server still crashes <strong>3 times within 2 minutes</strong>, Isopod stops it so a broken mod or world can&apos;t restart it forever, and the side panel says <strong>Crash loop stopped</strong>. For repeated out-of-memory crashes, the message says the server ran out of memory. Fix the problem, then press <strong>Start</strong>.
+            Docker waits a little longer before each quick restart. If a server still crashes <strong>3 times within 2 minutes</strong>, Isopod stops it so a broken mod or world can&apos;t restart it forever, and the side panel says <strong>Crash loop stopped</strong>. If those crashes were caused by running out of memory, it reads <strong>Out of memory · Crash loop stopped</strong>. Give the affected server more RAM under <strong>Edit → Configuration</strong> if the host has room, or run fewer servers at once. A final <code>RCON Client shutting down</code> line in the server log is normal after a player poll and does not mean Isopod stopped the server. Fix the problem, then press <strong>Start</strong>.
           </p>
 
           <h2 id="crash-report">
