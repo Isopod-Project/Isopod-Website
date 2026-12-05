@@ -373,7 +373,7 @@ export const WikiPage = () => {
           </div>
 
           <p>
-            On Linux, the host&apos;s <code>docker ps</code> lists the server containers. They stay online when you stop, update, or recreate the dashboard. Each server publishes its own free TCP or UDP port.
+            On Linux, the host&apos;s <code>docker ps</code> lists the server containers. They stay online when you stop, update, or recreate the dashboard. Each server publishes its own free game port.
           </p>
           <p>
             The dashboard has root-equivalent access through the Docker socket. Keep dashboard access private. Server data defaults to <code>/DATA/AppData/isopod/servers</code>. To use a different location, set <code>ISOPOD_SERVERS_DIR</code> in <code>.env</code> to the real, absolute path on the host.
@@ -532,7 +532,8 @@ services:
     ports:
       - "8000:8000"
       - "25565-25585:25565-25585"
-      # Bedrock servers and Java cross-play (Geyser) use UDP
+      # Bedrock servers and Java cross-play (Geyser) use TCP and UDP
+      - "19132-19152:19132-19152/tcp"
       - "19132-19152:19132-19152/udp"
     volumes:
       - /DATA/AppData/isopod/servers:/servers
@@ -552,7 +553,7 @@ services:
               ['Privileged Mode', 'Disabled', 'Isopod runs its own Docker engine inside the container using the capabilities, security options, device, and private cgroup namespace in the compose file above. The CasaOS form may not show them all, so use the import when you can.'],
               ['Web UI Port', '8000 → 8000', 'The dashboard.'],
               ['Game Server Ports (TCP)', '25565-25585 → 25565-25585', 'Java servers. Allows up to 21 servers at once.'],
-              ['Bedrock Ports (UDP)', '19132-19152 → 19132-19152', 'Bedrock servers and Java servers with Bedrock cross-play.'],
+              ['Bedrock Ports (TCP and UDP)', '19132-19152 → 19132-19152', 'Bedrock servers and Java servers with Bedrock cross-play.'],
               ['/DATA/AppData/isopod/servers', '/servers', 'Your servers, worlds, mods, and backups.'],
               ['/DATA/AppData/isopod/docker', '/var/lib/docker', 'Downloaded server images, so they are not downloaded again after a restart.'],
               ['SERVERS_DIR', '/servers', 'Tells Isopod where the servers volume is mounted.'],
@@ -569,7 +570,7 @@ services:
           </Callout>
 
           <Callout type="warning">
-            Installed Isopod before Bedrock support? Add <code>19132-19152:19132-19152/udp</code> to the ports, or Bedrock players can&apos;t connect.
+            If your dashboard only publishes the UDP range, add the TCP line shown above and recreate the dashboard container.
           </Callout>
         </div>
       )
@@ -666,7 +667,7 @@ services:
             Click a tile to select it. The side panel on the right then shows:
           </p>
           <ul>
-            <li><strong>Address:</strong> The address players join with. Click it to copy it. Servers with Bedrock players also show a <strong>Bedrock</strong> address (UDP).</li>
+            <li><strong>Address:</strong> The address players join with. Click it to copy it. Servers with Bedrock players also show a <strong>Bedrock</strong> address from <strong>Settings → Bedrock Address</strong>.</li>
             <li><strong>Start / Restart / Stop / Force Kill:</strong> The same controls appear in the Edit window&apos;s footer and the right-click menu. Stop saves the world first, and Restart does a Stop and then a Start. Force Kill asks for confirmation, then powers the server off at once; only use it when the server is stuck. While a server starts, a progress bar shows how far along it is when the server reports it. Otherwise, and while it stops or restarts, the bar slides with no percentage.</li>
             <li><strong>Update to &lt;version&gt;:</strong> Appears when a newer Minecraft release is out. See <a href="#/wiki/versions-loaders/update-world">Update World Button</a>.</li>
             <li><strong>Version</strong> and <strong>Last Activity</strong>.</li>
@@ -1163,7 +1164,7 @@ services:
       title: 'Bedrock Edition & Cross-play',
       category: 'Servers',
       summary: "Host players on phones, consoles, and Windows: run a Bedrock server, or let Bedrock players join a Java server.",
-      sections: [{ id: 'bedrock-server', title: 'Running a Bedrock Server' }, { id: 'bedrock-allowlist', title: 'Allowlist & Operators' }, { id: 'bedrock-addons', title: 'Add-ons' }, { id: 'bedrock-resource-packs', title: 'Resource Packs' }, { id: 'bedrock-console', title: 'Console & Backups' }, { id: 'cross-play-setup', title: 'Cross-play on a Java Server' }, { id: 'bedrock-ports', title: 'Ports' }, { id: 'bedrock-limits', title: 'Limitations' }],
+      sections: [{ id: 'bedrock-server', title: 'Running a Bedrock Server' }, { id: 'bedrock-allowlist', title: 'Allowlist & Operators' }, { id: 'bedrock-addons', title: 'Add-ons' }, { id: 'bedrock-resource-packs', title: 'Resource Packs' }, { id: 'bedrock-console', title: 'Console & Backups' }, { id: 'cross-play-setup', title: 'Cross-play on a Java Server' }, { id: 'bedrock-ports', title: 'Ports' }, { id: 'bedrock-address', title: 'Bedrock Address' }, { id: 'bedrock-troubleshooting', title: 'Troubleshooting connections' }, { id: 'bedrock-limits', title: 'Limitations' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -1250,7 +1251,7 @@ services:
           <ol>
             <li>Open a Paper, Purpur, Fabric, or NeoForge server&apos;s <strong>Loaders</strong> tab.</li>
             <li>Switch on <strong>Bedrock cross-play</strong>, press <strong>Save Changes</strong>, and restart the server.</li>
-            <li>Bedrock players join on the <strong>Bedrock</strong> address shown next to the Java address in the side panel (UDP, <code>19132</code> by default).</li>
+            <li>Bedrock players join on the <strong>Bedrock</strong> address shown next to the Java address in the side panel (port <code>19132</code> by default). Isopod configures Geyser for NetherNet when the server starts.</li>
           </ol>
           <ul>
             <li>Isopod installs <a href="https://geysermc.org" target="_blank" rel="noopener noreferrer">Geyser</a>, which translates between Bedrock and Java, and Floodgate, which lets Bedrock players join without a Java account. On Fabric it also adds Fabric API, which both need.</li>
@@ -1265,11 +1266,30 @@ services:
             <Wifi /> Ports
           </h2>
           <p>
-            Bedrock uses <strong>UDP</strong>, not TCP, so forward the port as UDP on your router (see <a href="#/wiki/port-forwarding">Port Forwarding</a>). Host Docker can publish any free UDP port. Docker-in-Docker requires a port the dashboard publishes, typically <code>19132</code> to <code>19152</code>.
+            Since Bedrock 26.60 (27 October 2026), phone, console, and Windows clients can only join over NetherNet. Existing Bedrock servers switch to NetherNet the next time they start. Servers pinned to versions older than 1.26.50 stay on RakNet (UDP only), so current clients cannot join them.
           </p>
-          <Callout type="warning">
-            If your Docker-in-Docker install predates Bedrock support, add <code>19132-19152:19132-19152/udp</code> to the ports in your Compose file and recreate the container, or Bedrock players can&apos;t connect.
-          </Callout>
+          <p>
+            Forward the same Bedrock port on your router for <strong>both TCP and UDP</strong>. NetherNet uses TCP for the connection handshake and UDP for gameplay. This applies to dedicated Bedrock servers and the Bedrock cross-play port on Java servers. See <a href="#/wiki/port-forwarding">Port Forwarding</a>.
+          </p>
+          <p>
+            On CasaOS and other Docker-in-Docker installs using <code>isopod-compose.yml</code>, add <code>19132-19152:19132-19152/tcp</code> alongside <code>19132-19152:19132-19152/udp</code> under the dashboard&apos;s ports and recreate the container. Linux host-Docker installs using <code>compose.yml</code> need no Compose changes.
+          </p>
+
+          <h2 id="bedrock-address">Bedrock Address</h2>
+          <p>
+            A Bedrock server advertises one IP address to players. Leave <strong>Settings → Bedrock Address</strong> empty (the default) to look up your public IP when the server starts. Players outside your network can then join through the forwarded port. For home players to use that same address, your router must support NAT loopback (hairpinning).
+          </p>
+          <p>
+            For home-only play, or if your router lacks NAT loopback, enter the server machine&apos;s LAN IP, such as <code>192.168.1.20</code>. The field accepts IP addresses only. Restart your Bedrock servers after changing it. The dashboard uses this setting for the Bedrock address it displays.
+          </p>
+
+          <h2 id="bedrock-troubleshooting">Troubleshooting connections</h2>
+          <ul>
+            <li><strong>Server visible but joining times out.</strong> Check that the router forwards the Bedrock port over both TCP and UDP. On Docker-in-Docker, verify the dashboard publishes the TCP range too. Check that the Bedrock Address is reachable from the player&apos;s network.</li>
+            <li><strong>Joining works only at home or only from outside.</strong> Use the LAN IP for home players. To serve both groups with one address, use the public IP and enable NAT loopback on a router that supports it.</li>
+            <li><strong>Server missing from LAN Games.</strong> LAN discovery does not work through Docker. Add the server by address in the Servers tab.</li>
+            <li><strong>Log says “Your current connection type is not set to NetherNet”.</strong> The server is still using RakNet. Check for a version pinned below 1.26.50 or a server that has yet to restart since the update.</li>
+          </ul>
 
           <h2 id="bedrock-limits">
             <AlertTriangle /> Limitations
@@ -1830,8 +1850,8 @@ docker compose up -d --build`} language="bash" />
             rows={[
               [<>The server crashes or keeps restarting</>, <>Open the <a href="#/wiki/crashes/crash-report">Crash Report</a>. If a mod update caused it, use <strong>Restore previous state</strong>.</>],
               [<>Creating a server fails with a port error</>, <>Another server already uses that port. Pick a free port. With Docker-in-Docker, use one the dashboard publishes.</>],
-              [<>Friends can&apos;t join</>, <>Forward the server&apos;s port (TCP for Java, UDP for Bedrock), or use a <a href="#/wiki/tunneling-alternatives">tunnel</a>.</>],
-              [<>Bedrock players can&apos;t join</>, <>Check the UDP port and your firewall. With Docker-in-Docker, the dashboard must publish the port. See <a href="#/wiki/bedrock/bedrock-ports">Bedrock Ports</a>.</>],
+              [<>Friends can&apos;t join</>, <>Forward the server&apos;s port (TCP for Java, TCP and UDP for current Bedrock clients), or use a <a href="#/wiki/tunneling-alternatives">tunnel</a>.</>],
+              [<>Bedrock players can&apos;t join</>, <>Check both protocols on the Bedrock port in your router and firewall. With Docker-in-Docker, the dashboard must publish the port. See <a href="#/wiki/bedrock/bedrock-ports">Bedrock Ports</a>.</>],
               [<><code>mounts denied</code> on a Mac</>, <>Do the one-time <a href="#/wiki/getting-started/macos">macOS setup</a> and run <code>docker compose</code> without <code>-f</code>.</>],
               [<>CurseForge says &quot;Couldn&apos;t load modpacks&quot;</>, <>See the table in <a href="#/wiki/dashboard-guide/curseforge-modpacks">CurseForge Modpacks</a>.</>],
               [<>A console command does nothing</>, <>A failed command stays in the input box with the reason in the log.</>]
@@ -1920,9 +1940,9 @@ docker compose up -d --build`} language="bash" />
                 headers={['Field', 'Recommended Setting', 'Explanation']}
                 rows={[
                   ['Rule / Service Name', 'Minecraft-Isopod', 'Label to identify the rule in your router.'],
-                  ['Protocol', 'TCP / UDP (or Both)', 'Minecraft Java uses TCP; Bedrock/Geyser uses UDP.'],
-                  ['External / WAN Port', '25565', 'The port players type when connecting.'],
-                  ['Internal / LAN Port', '25565', 'The port Isopod bound to your Minecraft instance.'],
+                  ['Protocol', 'TCP for Java, Both for Bedrock', 'Forward the Bedrock or Geyser port over both TCP and UDP.'],
+                  ['External / WAN Port', '25565 (Java) or 19132 (Bedrock) by default', 'The port players type when connecting.'],
+                  ['Internal / LAN Port', '25565 (Java) or 19132 (Bedrock) by default', 'The port Isopod bound to your Minecraft instance.'],
                   ['Internal IP Address', 'Your Local IPv4 (e.g. 192.168.1.150)', 'Your host computer\'s local network address.']
                 ]}
               />
@@ -1945,7 +1965,7 @@ docker compose up -d --build`} language="bash" />
                 <li>
                   <strong>Linux (UFW):</strong> Run:
                   <CodeBlock code="sudo ufw allow 25565/tcp" language="bash" />
-                  For a Bedrock server or cross-play, also allow its UDP port, for example <code>sudo ufw allow 19132/udp</code>.
+                  For a Bedrock server or cross-play, allow both protocols on its Bedrock port, for example <code>sudo ufw allow 19132/tcp</code> and <code>sudo ufw allow 19132/udp</code>.
                 </li>
               </ul>
             </div>
@@ -1975,7 +1995,7 @@ docker compose up -d --build`} language="bash" />
             <thead><tr><th>Port</th><th>Protocol</th><th>Forward?</th></tr></thead>
             <tbody>
               <tr><td>Java game port (usually 25565)</td><td>TCP</td><td>Yes</td></tr>
-              <tr><td>Bedrock game port or Java cross-play port (usually 19132)</td><td>UDP</td><td>Yes</td></tr>
+              <tr><td>Bedrock game port or Java cross-play port (usually 19132)</td><td>TCP and UDP</td><td>Yes</td></tr>
               <tr><td>Dashboard (8000)</td><td>TCP</td><td>Never</td></tr>
               <tr><td>RCON (25575)</td><td>TCP</td><td>Never. Isopod does not publish it.</td></tr>
             </tbody>
