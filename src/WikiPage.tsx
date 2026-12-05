@@ -1347,7 +1347,7 @@ services:
             <strong>Restart automatically</strong> in the Configuration tab decides what happens after a crash: <strong>Always</strong> (the default), <strong>Only after a crash</strong>, or <strong>Never</strong>. See <a href="#/wiki/server-tuning/restart-policy">Restart Automatically</a>.
           </p>
           <p>
-            Docker waits a little longer before each quick restart. If a server still crashes <strong>3 times within 2 minutes</strong>, Isopod stops it so a broken mod or world can&apos;t restart it forever, and the side panel says <strong>Crash loop stopped</strong>. For repeated out-of-memory crashes, the message says the server ran out of memory. Give the affected server more RAM if the host has room, or run fewer servers. A final <code>RCON Client shutting down</code> line is normal after a player poll. Fix the problem, then press <strong>Start</strong>.
+            Docker waits a little longer before each quick restart. If a server still crashes <strong>3 times within 2 minutes</strong>, Isopod stops it so a broken mod or world can&apos;t restart it forever, and the side panel says <strong>Crash loop stopped</strong>. If those crashes were caused by running out of memory, it reads <strong>Out of memory · Crash loop stopped</strong>. Give the affected server more RAM under <strong>Edit → Configuration</strong> if the host has room, or run fewer servers at once. A final <code>RCON Client shutting down</code> line in the server log is normal after a player poll and does not mean Isopod stopped the server. Fix the problem, then press <strong>Start</strong>.
           </p>
 
           <h2 id="crash-report">
