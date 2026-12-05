@@ -603,6 +603,7 @@ services:
             <li>
               <strong>Instance Name:</strong> Provide a human-friendly label (e.g. <code>Fabric SMP 1.20.4</code> or <code>Paper Lobby</code>).
             </li>
+            <li><strong>RAM:</strong> Next to Group, choose 1G, 2G, 4G, 6G or 8G, or type a value such as <code>5G</code> or <code>3072M</code>. The field starts at the Default RAM value from Settings. It is hidden for Bedrock servers and on the Import tab. An imported server keeps the RAM saved in its export.</li>
             <li>
               <strong>Minecraft Version:</strong> Select any supported Minecraft version from the dropdown menu (from legacy 1.7.10 up to the latest releases and snapshots).
             </li>
@@ -687,6 +688,13 @@ services:
             <li><strong>Modrinth:</strong> Search Modrinth modpacks and pick a pack version. Keep <em>Show only server-side compatible modpacks</em> enabled to hide packs that can&apos;t run on a dedicated server; the results update as soon as you change a filter. Client-only mods inside a pack are excluded automatically, and the pack&apos;s mods are listed in the Mods tab before the server&apos;s first start.</li>
             <li><strong>CurseForge:</strong> Search CurseForge modpacks and pick a pack version. This needs a free API key, see <a href="#/wiki/dashboard-guide/curseforge-modpacks">CurseForge Modpacks</a> below.</li>
           </ul>
+          <h3>How much RAM a modpack needs</h3>
+          <p>
+            Pick a Modrinth or CurseForge version to fill in RAM. Isopod uses the pack&apos;s recommendation when available. Otherwise it counts server-side mods and suggests 3G for fewer than 50, 4G for 50–149, 6G for 150–299 and 8G for 300 or more. The line under RAM explains the suggestion. If you set RAM yourself, switching packs keeps your value. Click the suggestion button (for example, <strong>Use 6G</strong>) to apply it.
+          </p>
+          <p>
+            Isopod caps the suggestion at Docker&apos;s total memory minus 2 GB to leave room for Java outside the heap and for Isopod. A yellow warning appears when the pack needs more. For large packs such as All the Mods, you can raise the VM&apos;s memory limit on macOS or Windows under Docker Desktop → Settings → Resources → Memory.
+          </p>
           <p>
             An export can come from anyone, so Isopod doesn&apos;t run its <code>docker-compose.yml</code> as-is. It builds a new one the way it builds any server and copies over only these settings:
           </p>
@@ -949,11 +957,15 @@ services:
             <Cpu /> Memory
           </h2>
           <p>
-            A new server gets the <strong>Default RAM Allocation</strong> from <a href="#/wiki/app-settings/defaults">Settings</a> (1 GB unless you changed it). To change it for one server, edit <code>MEMORY</code> in the raw environment variables below, for example <code>4G</code>.
+            In Add Instance, RAM starts at the <strong>Default RAM Allocation</strong> from <a href="#/wiki/app-settings/defaults">Settings</a>. Choose 1G, 2G, 4G, 6G or 8G, or enter a value such as <code>3072M</code>. For an existing Java server, open <strong>Edit → Configuration → RAM</strong>. The same presets are available there, and the suggestion uses the jars in the server&apos;s mods folder. Save the change. It takes effect the next time the server starts.
+          </p>
+          <p>
+            Suggestions leave 2 GB of Docker&apos;s memory for Isopod and Java outside the heap. If a pack exceeds that limit, a yellow warning appears. See <a href="#/wiki/dashboard-guide/import-modpacks">Importing &amp; Modpacks</a> for the mod counts and Docker Desktop memory setting.
+          </p>
+          <p>
+            If the server log ends in <code>java.lang.OutOfMemoryError</code>, Java ran out of heap. The dashboard shows <strong>Out of memory</strong> and the banner points you to Edit → Configuration to increase RAM. After three such crashes in two minutes, Isopod stops the server and reports that it ran out of memory.
           </p>
           <ul>
-            <li><strong>Leave Host Headroom:</strong> Never allocate all of your computer&apos;s RAM to Minecraft. Leave at least 2 GB free for the operating system and Docker.</li>
-            <li><strong>Modpack Guidelines:</strong> Light vanilla/plugins: 2 - 4 GB. Heavy Fabric/Forge modpacks: 6 - 10 GB. Big Modrinth and CurseForge packs with hundreds of mods belong at the top of that range.</li>
             <li><code>MEMORY</code> sets the Java heap. The server uses 10-30% more than that in total, which is normal. See <a href="#/wiki/monitoring/resource-usage">Resource Usage</a>.</li>
           </ul>
 
@@ -1323,7 +1335,7 @@ services:
             <AlertTriangle /> When a Server Crashes
           </h2>
           <ul>
-            <li>Its tile shows a red <strong>Crashed (Code: X)</strong> badge, or <strong>Out of memory</strong> when it ran out of RAM.</li>
+            <li>Its tile shows a red <strong>Crashed (Code: X)</strong> badge, or <strong>Out of memory</strong> when it ran out of RAM: Docker killed it, or its log ends in <code>java.lang.OutOfMemoryError</code>. The banner points to <a href="#/wiki/server-tuning/memory">Edit → Configuration</a> to increase RAM.</li>
             <li>The side panel explains what happened, with <strong>View Crash Report</strong> and <strong>Dismiss</strong>.</li>
             <li>A server that crashed and came back on its own shows an amber note until you dismiss it or start it yourself.</li>
           </ul>
@@ -1335,7 +1347,7 @@ services:
             <strong>Restart automatically</strong> in the Configuration tab decides what happens after a crash: <strong>Always</strong> (the default), <strong>Only after a crash</strong>, or <strong>Never</strong>. See <a href="#/wiki/server-tuning/restart-policy">Restart Automatically</a>.
           </p>
           <p>
-            Docker waits a little longer before each quick restart. If a server still crashes <strong>3 times within 2 minutes</strong>, Isopod stops it so a broken mod or world can&apos;t restart it forever, and the side panel says <strong>Crash loop stopped</strong>. Fix the problem, then press <strong>Start</strong>.
+            Docker waits a little longer before each quick restart. If a server still crashes <strong>3 times within 2 minutes</strong>, Isopod stops it so a broken mod or world can&apos;t restart it forever, and the side panel says <strong>Crash loop stopped</strong>. For repeated out-of-memory crashes, the message says the server ran out of memory. Fix the problem, then press <strong>Start</strong>.
           </p>
 
           <h2 id="crash-report">
