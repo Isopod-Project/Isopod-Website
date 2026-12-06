@@ -1678,6 +1678,8 @@ services:
             <strong>Folders</strong> in the dashboard header opens the same browser for all servers at once. Files opened there are view-only; edit them from the server's own Files tab.
           </p>
 
+          <p>Both file managers reserve Compose filenames and <code>.env</code> at the top of each server folder. Use the <strong>Config</strong> tab for server settings. You can still use these filenames inside <code>data/</code>.</p>
+
           <h2 id="edit-files"><FileCode /> Editing files</h2>
           <p>In an instance&apos;s <strong>Files</strong> tab, open a text file up to 1 MB to edit it with syntax highlighting. Supported extensions are <code>.properties</code>, <code>.json</code>, <code>.yml</code>, <code>.yaml</code>, <code>.toml</code>, <code>.txt</code>, <code>.cfg</code>, <code>.conf</code>, <code>.env</code>, and <code>.log</code>. Use the <strong>Config</strong> tab to edit the server&apos;s <code>docker-compose.yml</code>.</p>
           <p>Click <strong>Save</strong>, press Ctrl+S on Windows or Linux, or press Cmd+S on macOS. If you close the editor with unsaved changes, Isopod prompts you first.</p>
