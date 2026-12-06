@@ -1454,8 +1454,9 @@ services:
             <li><strong>Bedrock.</strong> Server name, Max players, View distance, Tick distance, Difficulty, Game mode, Online mode, Allow cheats, and Player idle timeout.</li>
           </ul>
           <p>Change the fields you need and click <strong>Save</strong> in the editor. If the server is running, Isopod asks whether to apply the changes and restart it.</p>
+          <p>If a value you enter isn&apos;t allowed, for example a view distance of 999, the field shows the allowed range and <strong>Save Changes</strong> stays unavailable until you fix it.</p>
           <h2 id="create-advanced"><Sliders /> Set values before first boot</h2>
-          <p>In <strong>New Instance</strong>, open the Custom, Import, Modrinth, or CurseForge tab and expand <strong>Advanced: server settings</strong>. The same fields are available for your edition. Enter the values you want on first boot. Blank fields use Minecraft&apos;s defaults.</p>
+          <p>In <strong>New Instance</strong>, open the Custom, Import, Modrinth, or CurseForge tab and expand <strong>Advanced: server settings</strong>. The same fields are available for your edition. Enter the values you want on first boot. Blank fields use Minecraft&apos;s defaults. A value that isn&apos;t allowed is marked with its range, and <strong>Create Instance</strong> stays unavailable until you fix it.</p>
           <h2 id="why-env-vars"><Settings /> How settings survive a restart</h2>
           <p>The itzg server image rewrites properties in <code>server.properties</code> from its environment variables on every start. Isopod saves each field you change as the corresponding environment variable so the image applies your value.</p>
           <h2 id="troubleshooting"><Settings /> Troubleshooting</h2>
