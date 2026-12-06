@@ -634,7 +634,7 @@ services:
             <li><strong>Isolated Directory:</strong> All server files reside safely in <code>servers/&lt;instance_name&gt;/</code> on your host.</li>
           </ul>
           <p>
-            Click a tile to select it. The side panel on the right then shows:
+            Click a tile to select it. On a phone, tap the tile to open its details full screen. Use the close button to return to the grid. The panel shows:
           </p>
           <ul>
             <li><strong>Address:</strong> The address players join with. Click it to copy it. Servers with Bedrock players also show a <strong>Bedrock</strong> address (UDP).</li>
@@ -718,7 +718,7 @@ services:
             <Sliders /> 6. Right-Click Menu
           </h2>
           <p>
-            Right-click a server tile for:
+            Right-click a server tile, or tap <strong>More actions</strong> in its details on a phone, for:
           </p>
           <Table
             headers={['Action', 'What it does']}
