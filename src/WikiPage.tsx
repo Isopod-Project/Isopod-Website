@@ -573,6 +573,10 @@ services:
             ]}
           />
 
+          <p>
+            After installation, open <strong>Settings &rarr; General</strong> in the dashboard and use <a href="#/wiki/console-rcon/layouts">Layout</a> to choose how you open a server. For bug reports, <strong>Settings &rarr; Advanced &rarr; Export Isopod&apos;s application log</strong> saves the dashboard&apos;s own log. Each Minecraft server shows its output in its <strong>Console</strong> tab.
+          </p>
+
           <Callout type="note">
             Add your key in <a href="#/wiki/app-settings/curseforge">Settings → CurseForge</a>. If you set <code>CURSEFORGE_API_KEY</code> directly in Compose YAML instead, write each <code>$</code> as <code>$$</code>.
           </Callout>
@@ -1019,7 +1023,7 @@ services:
       title: 'Live Console & RCON',
       category: 'Servers',
       summary: "Read live logs, send commands, and start, stop, or kill a server.",
-      sections: [{ id: 'console', title: 'Sending Commands' }, { id: 'log-controls', title: 'Log Viewer Controls' }, { id: 'power', title: 'Start, Restart, Stop & Force Kill' }],
+      sections: [{ id: 'console', title: 'Sending Commands' }, { id: 'log-controls', title: 'Log Viewer Controls' }, { id: 'layouts', title: 'Instance View and Console View' }, { id: 'power', title: 'Start, Restart, Stop & Force Kill' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -1034,7 +1038,7 @@ services:
             <Terminal /> Interactive RCON Console
           </h2>
           <p>
-            The <strong>Minecraft Log</strong> tab features an integrated RCON terminal. Type any standard Minecraft command into the input bar and press Enter. Press the <strong>Up</strong> and <strong>Down</strong> arrow keys to bring back commands you ran before.
+            To send a Minecraft command, type it in the <strong>Console</strong> tab and press Enter. Press the <strong>Up</strong> and <strong>Down</strong> arrow keys to bring back commands you ran before.
           </p>
 
           <Table
@@ -1054,15 +1058,33 @@ services:
           <h2 id="log-controls">
             <Search /> Log Viewer Controls
           </h2>
+          <p>
+            The <strong>Console</strong> streams output as soon as the server container starts, including setup, mod and modpack downloads, and world loading. After a restart it starts over with the new run&apos;s output.
+          </p>
+          <p>
+            While the server boots, the command box is disabled and shows <strong>Server starting</strong>. You can send commands as soon as RCON is ready on Java or Bedrock prints <code>Server started</code>. When the server is stopped, the box is disabled and shows <strong>Server offline</strong>.
+          </p>
           <ul>
             <li><strong>Simplified / Verbose:</strong> Simplified hides background noise and keeps chat, joins, errors, and the commands you ran with their replies. Verbose shows every line.</li>
-            <li><strong>Keep updating:</strong> Stream new log lines live. Turn it off to freeze the view while you read.</li>
+            <li>At the bottom, the console follows new output. Scroll up to read earlier lines at your own pace. Select <strong>Jump to latest</strong> to return to the bottom and follow new output again.</li>
             <li><strong>Wrap lines / Color lines:</strong> Toggle line wrapping and color highlighting for errors, warnings, commands, and player events.</li>
-            <li><strong>Copy / Clear / Refresh:</strong> Copy the whole log to your clipboard, clear the view, or re-fetch logs from the server.</li>
-            <li><strong>Search &amp; Find:</strong> Highlight matches and jump between them. <strong>Bottom</strong> scrolls back to the newest line.</li>
+            <li><strong>Copy / Clear / Refresh:</strong> Copy the whole log to your clipboard, clear the view, or reconnect to live output.</li>
+            <li><strong>Search &amp; Find:</strong> Highlight matches and jump between them.</li>
             <li><strong>Crash Report:</strong> Opens the newest crash report with its root cause. See <a href="#/wiki/crashes/crash-report">Crash Report</a>.</li>
             <li><strong>Terminal logs:</strong> Isopod also prints its logo and version to the Docker logs when it starts. If your log viewer shows codes like <code>[38;5;137m</code> around the logo, set the environment variable <code>NO_COLOR=1</code> on the Isopod container to print it without color.</li>
           </ul>
+
+          <h2 id="layouts"><Monitor /> Instance View and Console View</h2>
+          <p>
+            Choose a layout in <strong>Settings &rarr; General &rarr; Layout</strong> and save it with your other dashboard settings. It takes effect immediately without a reload. Your selected server stays selected, and switching layouts does not stop or restart any server.
+          </p>
+          <ul>
+            <li><strong>Instance view</strong> is the default. As in Prism Launcher, select a server in the grid and click <strong>Edit</strong> to open its console and settings.</li>
+            <li><strong>Console view</strong> works like Pterodactyl or Crafty. Select a server to replace the grid with its page. Use the narrow server list on the left to switch servers. The page has tabs for <strong>Console</strong>, <strong>Mods</strong> (<strong>Add-ons</strong> on Bedrock), <strong>Files</strong>, <strong>Server Settings</strong>, and <strong>Backups</strong>. In Server Settings, click <strong>Save Changes</strong> to apply your edits.</li>
+          </ul>
+          <p>
+            The side panel shows CPU and RAM usage, online players, and the Start and Stop controls. Click <strong>Edit</strong> for the full editor, including Version, Loader, World, and User Management. Click <strong>All servers</strong> above the server list, or the <strong>X</strong> in the side panel, to return to the server grid. If Server Settings has unsaved changes, Isopod asks before you switch servers.
+          </p>
 
           <h2 id="power">
             <Play /> Server Power Lifecycle
@@ -1265,7 +1287,7 @@ services:
             <Terminal /> Console &amp; Backups
           </h2>
           <ul>
-            <li>Console commands show their replies in the console, the same as on Java.</li>
+            <li>The command box becomes available when Bedrock prints <code>Server started</code>. Command replies appear in the console.</li>
             <li>Backups and snapshots include the <code>worlds</code> folder. While the server is running, Isopod pauses saving for a few seconds so the copy is consistent.</li>
           </ul>
 
@@ -1366,7 +1388,7 @@ services:
             <FileCode /> Crash Report
           </h2>
           <p>
-            <strong>View Crash Report</strong>, or <strong>Crash Report</strong> in the Minecraft Log tab, opens the newest file from <code>crash-reports/</code>. It shows:
+            <strong>View Crash Report</strong>, or <strong>Crash Report</strong> in the <strong>Console</strong> tab, opens the newest file from <code>crash-reports/</code>. It shows:
           </p>
           <ul>
             <li>What crashed and the <strong>root cause</strong> (the last <code>Caused by:</code> line).</li>
@@ -1728,6 +1750,7 @@ services:
             <Monitor /> General
           </h2>
           <ul>
+            <li><strong>Layout</strong> selects <a href="#/wiki/console-rcon/layouts">Instance view or Console view</a>.</li>
             <li><strong>Automatic Refresh:</strong> Update server statuses and <a href="#/wiki/monitoring/resource-usage">resource usage</a> every few seconds.</li>
             <li><strong>Show Snapshots:</strong> Include Minecraft snapshot versions in version lists.</li>
             <li><strong>Backup Folder:</strong> Where world backups are stored. Leave empty to keep them inside each instance. See <a href="#/wiki/backups">World Backups</a>.</li>
@@ -1780,6 +1803,9 @@ docker compose up -d --build`} language="bash" />
           </h2>
           <p>
             Set the <strong>Docker Socket Path</strong> Isopod uses to manage server containers. Only change this if Docker runs at a non-standard location on your host.
+          </p>
+          <p>
+            <strong>Export Isopod&apos;s application log</strong> saves Isopod&apos;s own log for bug reports. It doesn&apos;t include your Minecraft servers&apos; output; that&apos;s in each server&apos;s <strong>Console</strong> tab.
           </p>
 
           <h2 id="curseforge">
