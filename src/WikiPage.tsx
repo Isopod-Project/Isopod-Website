@@ -574,7 +574,7 @@ services:
           />
 
           <p>
-            After installation, open <strong>Settings &rarr; General</strong> in the dashboard. Use <a href="#/wiki/console-rcon/layouts">Layout</a> to choose how you open a server. For bug reports, <strong>Export Isopod&apos;s application log</strong> saves the dashboard&apos;s own log. Each Minecraft server shows its output in its <strong>Console</strong> tab.
+            After installation, open <strong>Settings &rarr; General</strong> in the dashboard and use <a href="#/wiki/console-rcon/layouts">Layout</a> to choose how you open a server. For bug reports, <strong>Settings &rarr; Advanced &rarr; Export Isopod&apos;s application log</strong> saves the dashboard&apos;s own log. Each Minecraft server shows its output in its <strong>Console</strong> tab.
           </p>
 
           <Callout type="note">
@@ -1083,7 +1083,7 @@ services:
             <li><strong>Console view</strong> works like Pterodactyl or Crafty. Select a server to replace the grid with its page. Use the narrow server list on the left to switch servers. The page has tabs for <strong>Console</strong>, <strong>Mods</strong> (<strong>Add-ons</strong> on Bedrock), <strong>Files</strong>, <strong>Server Settings</strong>, and <strong>Backups</strong>. In Server Settings, click <strong>Save Changes</strong> to apply your edits.</li>
           </ul>
           <p>
-            The side panel shows CPU and RAM usage, online players, and the Start and Stop controls. Click <strong>Edit</strong> for the full editor, including Version, Loader, World, and User Management. Click the <strong>X</strong> in the side panel to return to the server grid.
+            The side panel shows CPU and RAM usage, online players, and the Start and Stop controls. Click <strong>Edit</strong> for the full editor, including Version, Loader, World, and User Management. Click <strong>All servers</strong> above the server list, or the <strong>X</strong> in the side panel, to return to the server grid. If Server Settings has unsaved changes, Isopod asks before you switch servers.
           </p>
 
           <h2 id="power">
@@ -1751,7 +1751,6 @@ services:
           </h2>
           <ul>
             <li><strong>Layout</strong> selects <a href="#/wiki/console-rcon/layouts">Instance view or Console view</a>.</li>
-            <li><strong>Export Isopod&apos;s application log</strong> saves Isopod&apos;s own log for bug reports. To read Minecraft output, open that server&apos;s <strong>Console</strong> tab.</li>
             <li><strong>Automatic Refresh:</strong> Update server statuses and <a href="#/wiki/monitoring/resource-usage">resource usage</a> every few seconds.</li>
             <li><strong>Show Snapshots:</strong> Include Minecraft snapshot versions in version lists.</li>
             <li><strong>Backup Folder:</strong> Where world backups are stored. Leave empty to keep them inside each instance. See <a href="#/wiki/backups">World Backups</a>.</li>
@@ -1804,6 +1803,9 @@ docker compose up -d --build`} language="bash" />
           </h2>
           <p>
             Set the <strong>Docker Socket Path</strong> Isopod uses to manage server containers. Only change this if Docker runs at a non-standard location on your host.
+          </p>
+          <p>
+            <strong>Export Isopod&apos;s application log</strong> saves Isopod&apos;s own log for bug reports. It doesn&apos;t include your Minecraft servers&apos; output; that&apos;s in each server&apos;s <strong>Console</strong> tab.
           </p>
 
           <h2 id="curseforge">
