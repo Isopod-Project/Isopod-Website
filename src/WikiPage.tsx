@@ -444,6 +444,7 @@ sudo bash install-linux.sh`} />
           <p>
             Run <code>docker logs isopod 2&gt;&amp;1 | grep "setup code"</code> on the host to find the code. On CasaOS, you can also open the app&apos;s log view. The same code is in <code>.isopod_setup_code</code> in your servers folder (<code>/DATA/AppData/isopod/servers</code> on CasaOS and Linux, <code>data/servers</code> on macOS). Isopod deletes the code when you create the account. After that, every visit needs a login, and sessions last 30 days.
           </p>
+          <p>After the first login on a new install, choose <strong>Take the tour</strong> to start the <a href="#/wiki/dashboard-guide/walkthrough">dashboard walkthrough</a>.</p>
           <ul>
             <li>To change the password or log out, open <strong>Settings &rarr; Account</strong>. Changing the password logs out every other browser and forgets each one. The browser you use to change it stays remembered.</li>
             <li>Forgot the password? Delete <code>.isopod_auth.json</code> from your servers folder and reload the dashboard. Get the new setup code from <code>docker logs isopod</code> or <code>.isopod_setup_code</code> and use it to create the admin account again. Your servers aren&apos;t affected.</li>
@@ -600,7 +601,7 @@ services:
       title: 'Creating & Managing Instances',
       category: 'Servers',
       summary: "Create servers, organize them in groups, and use the side panel and right-click menu.",
-      sections: [{ id: 'create-instance', title: 'Creating a New Instance' }, { id: 'manage-instances', title: 'Managing Existing Instances' }, { id: 'import-modpacks', title: 'Importing & Modpacks' }, { id: 'curseforge-modpacks', title: 'CurseForge Modpacks' }, { id: 'groups', title: 'Groups' }, { id: 'context-menu', title: 'Right-Click Menu' }, { id: 'saving', title: 'Saving in the Edit Window' }],
+      sections: [{ id: 'walkthrough', title: "Dashboard walkthrough and What's New tours" }, { id: 'create-instance', title: 'Creating a New Instance' }, { id: 'manage-instances', title: 'Managing Existing Instances' }, { id: 'import-modpacks', title: 'Importing & Modpacks' }, { id: 'curseforge-modpacks', title: 'CurseForge Modpacks' }, { id: 'groups', title: 'Groups' }, { id: 'context-menu', title: 'Right-Click Menu' }, { id: 'saving', title: 'Saving in the Edit Window' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -609,6 +610,28 @@ services:
           <h1>Creating & Managing Instances</h1>
           <p className="lead">
             Isopod makes provisioning new Minecraft servers fast and intuitive. Every server is an independent instance with dedicated storage, custom RAM limits, and unique port bindings.
+          </p>
+
+          <h2 id="walkthrough">Dashboard walkthrough and What&apos;s New tours</h2>
+          <p>
+            After the first login on a new install, the <strong>Welcome to Isopod</strong> card appears in the bottom-left corner. Choose <strong>Take the tour</strong> or <strong>Skip</strong>. Isopod saves your choice on the server, so the offer stays dismissed when you reload or switch browsers.
+          </p>
+          <p>
+            The tour dims the dashboard and highlights one control at a time. It starts with <strong>Add Instance</strong> and the server list, then shows the selected server&apos;s <strong>Start</strong>, <strong>Stop</strong> and <strong>Restart</strong> controls and its <strong>Edit</strong> button. It finishes with <strong>Settings</strong> and <strong>Help</strong>. If you have no servers yet, it skips the power controls and <strong>Edit</strong>.
+          </p>
+          <ul>
+            <li>Each step card has a title, a short explanation and a count such as “2 of 6”. Use <strong>Back</strong> and <strong>Next</strong> or the left and right arrow keys to move between steps. Choose <strong>Done</strong> on the last step.</li>
+            <li>To leave early, choose <strong>Skip</strong>, click the <strong>X</strong> or press <strong>Escape</strong>. While the tour is open, <strong>Tab</strong> moves between controls inside the card, and clicks on the dashboard underneath are blocked.</li>
+            <li>To replay the walkthrough at any time, open <strong>Settings → General → Dashboard Walkthrough</strong> and choose <strong>Replay Walkthrough</strong>.</li>
+          </ul>
+          <p>
+            After an update that includes a tour, the bottom-left card shows <strong>What&apos;s new in vX.Y.Z</strong> with the release number. Choose <strong>Take a quick tour</strong> to see the new controls or <strong>Dismiss</strong> to close the offer. Each release tour has two to five steps. For example, the v0.6.0 tour points to <strong>Replay Walkthrough</strong>.
+          </p>
+          <p>
+            Isopod offers each release tour once. If you skip several releases, it combines their tours into one. Releases without dashboard changes show no offer. New installs skip tours for older releases. An upgrade from v0.5.0 or earlier gets the What&apos;s New offer in place of the welcome card.
+          </p>
+          <p>
+            Tours work in Light and Dark mode and on narrow screens. If a control isn&apos;t on the page, for example because a window is closed, the tour skips that step. Isopod stores tour progress in <code>.isopod_tours.json</code> in the servers folder.
           </p>
 
           <h2 id="create-instance">
@@ -1751,6 +1774,7 @@ services:
           </h2>
           <ul>
             <li><strong>Layout</strong> selects <a href="#/wiki/console-rcon/layouts">Instance view or Console view</a>.</li>
+            <li>Under <strong>Dashboard Walkthrough</strong>, choose <strong>Replay Walkthrough</strong> to take the <a href="#/wiki/dashboard-guide/walkthrough">dashboard walkthrough</a> again.</li>
             <li><strong>Automatic Refresh:</strong> Update server statuses and <a href="#/wiki/monitoring/resource-usage">resource usage</a> every few seconds.</li>
             <li><strong>Show Snapshots:</strong> Include Minecraft snapshot versions in version lists.</li>
             <li><strong>Backup Folder:</strong> Where world backups are stored. Leave empty to keep them inside each instance. See <a href="#/wiki/backups">World Backups</a>.</li>
