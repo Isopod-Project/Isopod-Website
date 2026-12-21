@@ -725,11 +725,14 @@ services:
             Anything else is left out: other images, extra volumes or bind mounts, <code>privileged</code>, <code>cap_add</code>, <code>devices</code>, <code>network_mode</code>, <code>pid</code>, <code>entrypoint</code>, <code>command</code>, extra services, and files next to the compose file other than <code>data/</code>, the server icon and Isopod&apos;s own metadata (such as a <code>.env</code> or <code>compose.yaml</code>). A <code>$</code> in an environment value stays a plain character, so an export can&apos;t read Isopod&apos;s own settings or API keys. When something was left out, Isopod lists it after the import finishes. The world, mods, configs and plugins in <code>data/</code> are always kept.
           </p>
           <p>
-            Isopod limits download size, archive entries, expanded data and processing time. Nested archives share the expansion limit. If an import exceeds a limit, keep your original export and make a smaller copy without old backups or caches. If processing times out, wait for other imports to finish before retrying.
+            By default, an instance import can contain up to 250,000 entries and use up to 10 GiB compressed and 20 GiB unpacked, with a 2 GiB limit per entry. Nested archives share the expansion limit. If an import exceeds a limit, keep your original export and make a smaller copy without old backups or caches. If processing times out, wait for other imports to finish before retrying.
+          </p>
+          <p>
+            To change these limits, set <code>ISOPOD_MAX_IMPORT_ARCHIVE_BYTES</code>, <code>ISOPOD_IMPORT_MAX_EXPANDED_BYTES</code>, <code>ISOPOD_IMPORT_MAX_MEMBER_BYTES</code> or <code>ISOPOD_IMPORT_MAX_MEMBERS</code> on the dashboard container and recreate it. Use bytes for sizes and a count for entries. Check available disk space before raising a limit.
           </p>
           <p>
             Click the icon next to the instance name to choose a custom server icon. Modpack instances use the pack&apos;s icon by default.
-            Choose a PNG, JPEG, WebP, GIF, BMP or ICO file up to 5 MiB and 4096 pixels per side. Isopod converts it to a 64 by 64 pixel PNG. If the upload fails, your previous icon stays in place. Try exporting the image as a smaller PNG and uploading it again.
+            By default, you can upload a PNG, JPEG, WebP, GIF, BMP or ICO file up to 5 MiB and 4096 pixels per side. Isopod converts it to a 64 by 64 pixel PNG. If the upload fails, your previous icon stays in place. Try exporting the image as a smaller PNG and uploading it again.
           </p>
 
           <h2 id="curseforge-modpacks">
