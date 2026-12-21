@@ -453,6 +453,7 @@ sudo bash install-linux.sh`} />
             After a successful login, Isopod remembers your browser for a year using a device cookie. Logging out keeps the cookie. Clearing this site’s cookies makes Isopod forget the browser.
           </p>
           <p>
+            Choose a password between 8 and 1,024 characters. If too many people are signing in at once, Isopod may ask you to retry (HTTP 429). Wait for the indicated delay before trying again.
             After 10 failed logins within 15 minutes, Isopod temporarily blocks further attempts (HTTP 429), even with the right password. The message tells you which attempts counted.
           </p>
           <ul>
@@ -724,7 +725,11 @@ services:
             Anything else is left out: other images, extra volumes or bind mounts, <code>privileged</code>, <code>cap_add</code>, <code>devices</code>, <code>network_mode</code>, <code>pid</code>, <code>entrypoint</code>, <code>command</code>, extra services, and files next to the compose file other than <code>data/</code>, the server icon and Isopod&apos;s own metadata (such as a <code>.env</code> or <code>compose.yaml</code>). A <code>$</code> in an environment value stays a plain character, so an export can&apos;t read Isopod&apos;s own settings or API keys. When something was left out, Isopod lists it after the import finishes. The world, mods, configs and plugins in <code>data/</code> are always kept.
           </p>
           <p>
+            Isopod limits download size, archive entries, expanded data and processing time. Nested archives share the expansion limit. If an import exceeds a limit, keep your original export and make a smaller copy without old backups or caches. If processing times out, wait for other imports to finish before retrying.
+          </p>
+          <p>
             Click the icon next to the instance name to choose a custom server icon. Modpack instances use the pack&apos;s icon by default.
+            Choose a PNG, JPEG, WebP, GIF, BMP or ICO file up to 5 MiB and 4096 pixels per side. Isopod converts it to a 64 by 64 pixel PNG. If the upload fails, your previous icon stays in place. Try exporting the image as a smaller PNG and uploading it again.
           </p>
 
           <h2 id="curseforge-modpacks">
@@ -1238,6 +1243,9 @@ services:
             <Lock /> Allowlist &amp; Operators
           </h2>
           <p>
+            <strong>Saved</strong> means Isopod recorded the change. If live sync is pending, the player may still have their previous permissions. Check that the server is running and select <strong>Retry Live Sync</strong>. If Isopod asks for a restart, restart the server and verify player access before relying on the change.
+          </p>
+          <p>
             Bedrock calls the whitelist the <strong>allowlist</strong>. Manage it in the <strong>User Management</strong> tab:
           </p>
           <ul>
@@ -1624,6 +1632,9 @@ services:
           <h2 id="whitelist">
             <Lock /> Whitelist
           </h2>
+          <p>
+            <strong>Saved</strong> means Isopod recorded the change. If live sync is pending, the player may still have their previous permissions. Check that the server is running and select <strong>Retry Live Sync</strong>. If Isopod asks for a restart, restart the server and verify player access before relying on the change.
+          </p>
           <ul>
             <li><strong>Whitelist toggle:</strong> When enabled, only players on the list who are marked active can join. When disabled, anyone can join.</li>
             <li><strong>Add Player:</strong> Type a Minecraft username and press Enter. Tab autocompletes players this install has already seen.</li>
