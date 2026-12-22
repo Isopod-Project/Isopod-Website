@@ -970,7 +970,7 @@ services:
             <li>Before pausing, the server saves the world. While it&apos;s paused, its tile shows a blue dot and the side panel says <strong>Sleeping</strong>.</li>
             <li>To wake it, connect to it in Minecraft, or just refresh your server list. It resumes within a few seconds and the join goes through as normal. If nobody joins after a server-list refresh, it goes back to sleep after about 2 minutes.</li>
             <li>Stopping a sleeping server from the dashboard wakes it first, so it shuts down cleanly.</li>
-            <li>A scheduled backup wakes it briefly too.</li>
+            <li>A scheduled backup wakes it briefly too, unless its world hasn&apos;t changed since the last backup.</li>
           </ul>
           <p>With sleep enabled, the container keeps <code>NET_RAW</code> and runs without <code>no-new-privileges</code> so the wake-up listener can open a raw socket (see <a href="#/wiki/getting-started/server-hardening">How Server Containers Are Locked Down</a>).</p>
           <Callout type="note">
@@ -1558,6 +1558,12 @@ services:
           <Callout type="tip">
             Backups are safe to take while the server is running. Isopod pauses world saving and flushes it to disk during the copy, then turns saving back on.
           </Callout>
+          <p>
+            <strong>Unchanged worlds:</strong> A scheduled backup is skipped when the world is exactly the same as in the newest backup, for example while the server is stopped. That way identical copies don&apos;t push out your older backups. A running server usually changes its world even when nobody is playing, so it&apos;s still backed up. <strong>Back Up Now</strong> always makes a backup.
+          </p>
+          <p>
+            <strong>Checking that they work:</strong> Below the schedule, the tab says when the last scheduled backup ran and whether it was saved, skipped, or failed. After a failure, it shows the reason and the server gets a <strong>Backup Failed</strong> badge on the dashboard. The badge goes away once a scheduled or manual backup works. Common reasons are a full disk or a backup folder Isopod can&apos;t write to.
+          </p>
 
           <h2 id="manage">
             <Archive /> Managing Backups
@@ -1576,7 +1582,7 @@ services:
             <RefreshCw /> Restoring a Backup
           </h2>
           <ol>
-            <li>Stop the server. Restore is refused while it is running.</li>
+            <li>Stop the server. The <strong>Restore</strong> buttons are off while it is running.</li>
             <li>Optionally press <strong>Back Up Now</strong> so you can return to the current world later.</li>
             <li>Press <strong>Restore</strong> on the backup you want and confirm.</li>
             <li>Start the server again.</li>
