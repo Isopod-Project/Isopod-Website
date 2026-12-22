@@ -29,7 +29,8 @@ import {
   Monitor,
   Box,
   Sliders,
-  FileCode
+  FileCode,
+  HardDrive,
 } from 'lucide-react'
 
 interface WikiSection {
@@ -1850,7 +1851,7 @@ docker compose up -d --build`} language="bash" />
       title: 'Resource Usage',
       category: 'Dashboard',
       summary: "Live CPU and RAM use for each server and for all of them together.",
-      sections: [{ id: 'resource-usage', title: 'CPU & RAM' }, { id: 'reading-usage', title: 'Reading the Numbers' }],
+      sections: [{ id: 'resource-usage', title: 'CPU & RAM' }, { id: 'disk-space', title: 'Disk Space' }, { id: 'reading-usage', title: 'Reading the Numbers' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -1868,6 +1869,16 @@ docker compose up -d --build`} language="bash" />
             <li><strong>All servers:</strong> The dashboard header shows total CPU and RAM for every running server, with RAM shown against your machine&apos;s total memory (e.g. <code>3.1/16 GB</code>). It is hidden on screens narrower than 1366px.</li>
             <li><strong>One server:</strong> Select a running server to see its CPU and RAM in the side panel. Running servers also show their RAM under their tile.</li>
             <li>Usage updates every few seconds while <strong>Automatic Refresh</strong> is on in Settings, and whenever you press <strong>Refresh</strong>.</li>
+          </ul>
+
+          <h2 id="disk-space">
+            <HardDrive /> Disk Space
+          </h2>
+          <ul>
+            <li>Select a server to see how much space it and its backups take up, and how much is free. If your backups are on another disk, both disks are listed. A server&apos;s size can be up to 5 minutes old.</li>
+            <li>The header shows the free space too, on screens at least 1500px wide. The <strong>Backups</strong> tab shows it for the disk your backups are on.</li>
+            <li>A warning appears above your servers when a disk has less than 5 GB and less than 10% free. To make room, delete old backups, or remove servers for good under <strong>Settings &rarr; Deleted Servers</strong>.</li>
+            <li>A backup, copy or import that clearly doesn&apos;t fit doesn&apos;t start. A backup or copy that turns out too big stops with 256 MB left, so running servers can still save. Nothing half-finished stays behind.</li>
           </ul>
 
           <h2 id="reading-usage">
