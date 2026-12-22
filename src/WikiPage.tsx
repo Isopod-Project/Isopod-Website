@@ -1131,6 +1131,12 @@ services:
               </p>
             </div>
           </div>
+          <p>
+            The first server of each kind downloads its server image when you start it, and the status says <strong>Downloading server image...</strong> until that finishes. You can use the rest of the dashboard meanwhile. <strong>Stop</strong> or <strong>Force Kill</strong> calls the start off.
+          </p>
+          <p>
+            If Docker gets stuck, Isopod gives up on the start after 5 minutes, or an hour while it&apos;s downloading the image, and shows an error. Check that Docker is running and that the disk has free space, then press <strong>Start</strong> again. A message that the server is already starting or still stopping means an earlier request hasn&apos;t finished yet.
+          </p>
         </div>
       )
     },
