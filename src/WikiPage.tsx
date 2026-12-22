@@ -478,6 +478,7 @@ sudo bash install-linux.sh`} />
             <li>A Java server with Sleep When Empty enabled keeps one capability, <code>NET_RAW</code>, and runs without <code>no-new-privileges</code>. Its wake-up listener, <code>knockd</code>, needs a raw socket and gets access through a file capability that this setting would block. All other limits still apply.</li>
             <li>Each Java server gets its own random RCON password. Isopod connects from inside the container and never publishes RCON to the host. Exports omit the password. Imported and duplicated Java servers get fresh passwords.</li>
             <li>Each server has its own Docker network, so it cannot reach another server’s RCON port. Servers use the host’s DNS settings.</li>
+            <li>Docker keeps the newest 20 to 30 MB of each server&apos;s container log and drops older lines, so a noisy mod or a crash loop can&apos;t fill your disk. A Java server&apos;s older output is in its <code>logs</code> folder. A server whose <code>docker-compose.yml</code> has other <code>logging</code> settings doesn&apos;t start until you remove them.</li>
             <li>Isopod pins its images to tested releases and updates them with Isopod releases. The current images are <code>itzg/minecraft-server:2026.11.1-&lt;java variant&gt;</code> and <code>itzg/minecraft-bedrock-server:2026.11.1</code>. A tag such as <code>java17</code> in Advanced settings selects that Java variant at the pinned release.</li>
           </ul>
         </div>
@@ -541,6 +542,11 @@ services:
       - /dev/fuse
     cgroup: private
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     network_mode: bridge
     ports:
       - "8000:8000"
@@ -1299,6 +1305,7 @@ services:
           </h2>
           <ul>
             <li>The command box becomes available when Bedrock prints <code>Server started</code>. Command replies appear in the console.</li>
+            <li>Once in a while, a <code>list</code> reply you didn&apos;t ask for can show up in the console. Isopod asks who is online when the part of the log with earlier joins is gone.</li>
             <li>Backups and snapshots include the <code>worlds</code> folder. While the server is running, Isopod pauses saving for a few seconds so the copy is consistent.</li>
           </ul>
 
@@ -1808,6 +1815,9 @@ services:
 docker compose up -d --build`} language="bash" />
           <p>
             Use the Compose file from your install. For the original Docker-in-Docker setup, add <code>-f isopod-compose.yml</code>. On macOS, keep the <code>COMPOSE_FILE</code> setting in <code>.env</code>.
+          </p>
+          <p>
+            These commands also apply changes to the Compose file, which <strong>Update Now</strong> can&apos;t. For example, they limit the size of Isopod&apos;s own container log on installs from before that limit existed.
           </p>
           <Callout type="warning">
             Versions before v0.4.1 show <strong>Update Now</strong> on every install, but there it only restarts the old version, even though the dashboard then reports the new one. Use the commands above.
