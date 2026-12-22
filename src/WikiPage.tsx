@@ -791,7 +791,7 @@ services:
           <Table
             headers={['Action', 'What it does']}
             rows={[
-              ['Rename / Change Icon', 'Change the name or picture shown on the dashboard.'],
+              ['Rename / Change Icon', 'Change the name or picture shown on the dashboard. Stop the server before you rename it.'],
               ['Start / Restart / Stop / Force Kill', 'Power controls. Stop and Restart save the world; Force Kill does not.'],
               ['Edit...', 'Open the Edit window with all of the server\'s tabs.'],
               ['Change Group...', 'Move the server to another group.'],
