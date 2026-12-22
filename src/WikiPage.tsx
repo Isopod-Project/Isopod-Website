@@ -798,7 +798,7 @@ services:
               ['Folder', 'Open the server\'s files in the File Manager.'],
               ['Export...', 'Download the whole server as a .zip, which you can import again later. Backups are left out.'],
               ['Duplicate', 'Make a copy of the server with its own folder.'],
-              ['Delete', 'Remove the server and its files after you confirm.']
+              ['Delete', 'Stop the server and remove it. You can restore it for 7 days under Settings > Deleted Servers.']
             ]}
           />
           <p>
@@ -1608,7 +1608,7 @@ services:
             By default, backups are saved in a <code>backups</code> folder inside each instance. They are left out when an instance is exported or duplicated. The Backups tab shows the exact folder.
           </p>
           <p>
-            To store them somewhere else, such as a separate drive, set <strong>Settings &rarr; General &rarr; Backup Folder</strong> to an absolute path. Each instance then gets its own subfolder there. Backups already made in the old location are not moved.
+            To store them somewhere else, such as a separate drive, set <strong>Settings &rarr; General &rarr; Backup Folder</strong> to an absolute path. Each instance then gets its own subfolder there. Backups already made in the old location are not moved. The folder can&apos;t be inside a server&apos;s own folder. While it can&apos;t be found, for example because the drive isn&apos;t connected, Isopod doesn&apos;t delete servers, so no backups are left behind.
           </p>
           <Callout type="warning">
             When Isopod runs in Docker, the path is inside the Isopod container. Mount the host folder into the container (for example <code>/mnt/backups:/backups</code> in your compose file) and use the container path, or backups will be lost when the container is recreated.
@@ -1746,7 +1746,7 @@ services:
       title: 'Dashboard Settings',
       category: 'Dashboard',
       summary: "Isopod's own settings: refresh, backup folder, language, theme, server defaults, and updates.",
-      sections: [{ id: 'general', title: 'General' }, { id: 'language', title: 'Language' }, { id: 'appearance', title: 'Appearance' }, { id: 'defaults', title: 'Server Defaults' }, { id: 'updates', title: 'Updates' }, { id: 'advanced', title: 'Advanced' }, { id: 'curseforge', title: 'CurseForge' }],
+      sections: [{ id: 'general', title: 'General' }, { id: 'language', title: 'Language' }, { id: 'appearance', title: 'Appearance' }, { id: 'defaults', title: 'Server Defaults' }, { id: 'updates', title: 'Updates' }, { id: 'advanced', title: 'Advanced' }, { id: 'curseforge', title: 'CurseForge' }, { id: 'deleted-servers', title: 'Deleted Servers' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -1841,6 +1841,21 @@ docker compose up -d --build`} language="bash" />
           </ul>
           <p>
             For scripted installs, you can set <code>CURSEFORGE_API_KEY='your-key'</code> in <code>.env</code>. Use single quotes because keys contain <code>$</code>.
+          </p>
+
+          <h2 id="deleted-servers">
+            <Box /> Deleted Servers
+          </h2>
+          <p>
+            A deleted server is kept here for 7 days with its worlds and backups. After that, Isopod removes it for good.
+          </p>
+          <ul>
+            <li><strong>Restore</strong> brings the server back, stopped. If another server uses its name or port by then, it gets a new one.</li>
+            <li><strong>Remove</strong> deletes it right away and frees the disk space. This can&apos;t be undone.</li>
+            <li><strong>Try again</strong> appears when some files couldn&apos;t be removed. The list says which ones and why.</li>
+          </ul>
+          <p>
+            To skip the 7 days, tick <strong>Delete permanently now</strong> when you delete a server.
           </p>
         </div>
       )
