@@ -426,10 +426,10 @@ sudo bash install-linux.sh`} />
           <p><code>ISOPOD_BIND</code> is one IP address of the machine:</p>
           <ul>
             <li><code>127.0.0.1</code>: only programs on the machine itself can open the dashboard, such as a reverse proxy, <code>tailscale serve</code> or an SSH tunnel.</li>
-            <li>The machine&apos;s VPN address: only devices on your VPN can open it. The VPN has to be connected before Docker starts Isopod. If it often isn&apos;t after a reboot, use <code>127.0.0.1</code> with <code>tailscale serve</code> instead.</li>
-            <li>Its LAN address: only your local network can open it. Give the machine a fixed address in your router first.</li>
+            <li>The machine&apos;s VPN address: the dashboard is only at that address. The VPN has to be connected before Docker starts Isopod. If it often isn&apos;t after a reboot, use <code>127.0.0.1</code> with <code>tailscale serve</code> instead.</li>
+            <li>Its LAN address: the dashboard is only at that address. Give the machine a fixed address in your router first.</li>
           </ul>
-          <p>This doesn&apos;t change the ports of your Minecraft servers.</p>
+          <p>With a VPN or LAN address, any device that can send traffic to that address can still open the login page. Use a firewall or your VPN&apos;s access rules to choose which devices may. The ports of your Minecraft servers don&apos;t change.</p>
 
           <h2 id="lifecycle">🔧 Lifecycle Management Commands</h2>
           <p>
