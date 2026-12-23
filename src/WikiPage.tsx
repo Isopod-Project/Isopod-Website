@@ -779,6 +779,7 @@ services:
           <ul>
             <li><strong>New server:</strong> Pick a group in the Add Instance window, or <strong>+ New Group...</strong> to make one. An imported Isopod export keeps its old group unless you pick another.</li>
             <li><strong>Existing server:</strong> Right-click it and choose <strong>Change Group...</strong>.</li>
+            <li><strong>Collapse:</strong> Click a group&apos;s name to hide its servers, and again to show them. Servers without a group, under <strong>Servers</strong>, collapse the same way. A collapsed group says how many of its servers are running or crashed. Each browser remembers its own collapsed groups.</li>
             <li><strong>Rename / Dissolve:</strong> Use the buttons on a group&apos;s header. Dissolving a group moves its servers back out; it doesn&apos;t delete them.</li>
           </ul>
 
