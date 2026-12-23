@@ -778,7 +778,7 @@ services:
           </p>
           <ul>
             <li><strong>New server:</strong> Pick a group in the Add Instance window, or <strong>+ New Group...</strong> to make one. An imported Isopod export keeps its old group unless you pick another.</li>
-            <li><strong>Existing server:</strong> Right-click it and choose <strong>Change Group...</strong>.</li>
+            <li><strong>Existing server:</strong> Click <strong>⋮</strong> on it and choose <strong>Change Group...</strong>.</li>
             <li><strong>Rename / Dissolve:</strong> Use the buttons on a group&apos;s header. Dissolving a group moves its servers back out; it doesn&apos;t delete them.</li>
           </ul>
 
@@ -786,7 +786,7 @@ services:
             <Sliders /> 6. Right-Click Menu
           </h2>
           <p>
-            Right-click a server tile for:
+            Click <strong>⋮</strong> on a server tile, or right-click it, for:
           </p>
           <Table
             headers={['Action', 'What it does']}
@@ -817,6 +817,9 @@ services:
           <Callout type="tip">
             Press <strong>Esc</strong> or click the dimmed area outside a window to close it. Unsaved changes are still asked about first. On the Files and Mods tabs, <strong>Esc</strong> first cancels a rename or clears the selection; press it again to close. The Add Instance window closes with <strong>Esc</strong> but not with a click outside, so a stray click doesn&apos;t lose what you entered.
           </Callout>
+          <p>
+            Everything also works without a mouse. <strong>Tab</strong> moves to the next button or field, and an outline shows where you are. <strong>Enter</strong> or <strong>Space</strong> presses it, and the arrow keys move through menus, version lists, and files.
+          </p>
         </div>
       )
     },
@@ -1708,7 +1711,7 @@ services:
             <li><strong>Create:</strong> Make new files and folders from the toolbar or by right-clicking empty space.</li>
             <li><strong>Edit:</strong> Open text files such as <code>server.properties</code> to edit them in place.</li>
             <li><strong>Organize:</strong> Select items to cut, copy, paste, download, or delete. Drag items onto a folder or breadcrumb to move them.</li>
-            <li><strong>Right-click menu:</strong> Rename, delete, and other actions for the item under your cursor.</li>
+            <li><strong>⋮ or right-click:</strong> Rename, delete, and other actions for one item.</li>
             <li><strong>Name clashes:</strong> When a pasted or uploaded file already exists, choose <strong>Overwrite</strong>, <strong>Keep Both (Auto-Rename)</strong>, or <strong>Cancel</strong>.</li>
           </ul>
           <p>
@@ -1728,6 +1731,8 @@ services:
           <Table
             headers={['Key', 'Action']}
             rows={[
+              ['↑ / ↓', 'Move between files.'],
+              ['Enter / Space', 'Open or select a file.'],
               ['Delete', 'Delete the selected files.'],
               ['F2', 'Rename the selected item.'],
               ['Ctrl + C / Ctrl + X / Ctrl + V', 'Copy, cut, and paste.'],
