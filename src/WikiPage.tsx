@@ -685,7 +685,14 @@ services:
             Click a tile to select it. The side panel on the right then shows:
           </p>
           <ul>
-            <li><strong>Address:</strong> The address players join with. Click it to copy it. Servers with Bedrock players also show a <strong>Bedrock</strong> address from <strong>Settings → Bedrock Address</strong>.</li>
+            <li>
+              <strong>Players connect to:</strong> Click an address to copy it.
+              <ul>
+                <li><strong>LAN</strong> is for players on the same network as the server. It&apos;s the address you open the dashboard with. If that&apos;s <code>localhost</code> or a public domain, click <strong>Set address</strong> and enter the server machine&apos;s <a href="#/wiki/port-forwarding/local-ip">local address</a> under <strong>Settings → General → LAN Address</strong>.</li>
+                <li><strong>Internet</strong> is your public address, for everyone else, once you <a href="#/wiki/port-forwarding">forward the port</a>. <strong>Unavailable</strong> means it couldn&apos;t be looked up, for example without an internet connection. Isopod tries again after 5 minutes.</li>
+                <li><strong>Bedrock</strong> is for Bedrock players on a Java server with cross-play. A Bedrock server only shows one address, because it sends every player to that one. Change it with <a href="#/wiki/bedrock/bedrock-address"><strong>Settings → Bedrock Address</strong></a>.</li>
+              </ul>
+            </li>
             <li><strong>Start / Restart / Stop / Force Kill:</strong> The same controls appear in the Edit window&apos;s footer and the right-click menu. Stop saves the world first, and Restart does a Stop and then a Start. Force Kill asks for confirmation, then powers the server off at once; only use it when the server is stuck. While a server starts, a progress bar shows how far along it is when the server reports it. Otherwise, and while it stops or restarts, the bar slides with no percentage.</li>
             <li><strong>Update to &lt;version&gt;:</strong> Appears when a newer Minecraft release is out. See <a href="#/wiki/versions-loaders/update-world">Update World Button</a>.</li>
             <li><strong>Version</strong> and <strong>Last Activity</strong>.</li>
@@ -1767,6 +1774,7 @@ services:
             <li><strong>Layout</strong> selects <a href="#/wiki/console-rcon/layouts">Instance view or Console view</a>.</li>
             <li><strong>Automatic Refresh:</strong> Update server statuses and <a href="#/wiki/monitoring/resource-usage">resource usage</a> every few seconds.</li>
             <li><strong>Show Snapshots:</strong> Include Minecraft snapshot versions in version lists.</li>
+            <li><strong>LAN Address:</strong> The IP address or name players on your own network connect to, shown in the side panel. Leave empty to use the address you open the dashboard with. It doesn&apos;t change your servers.</li>
             <li><strong>Backup Folder:</strong> Where world backups are stored. Leave empty to keep them inside each instance. See <a href="#/wiki/backups">World Backups</a>.</li>
           </ul>
           <h2 id="language">
@@ -1978,6 +1986,7 @@ docker compose up -d --build`} language="bash" />
                 <li><strong>Windows:</strong> Open Command Prompt or PowerShell and type <code>ipconfig</code>. Look for <code>IPv4 Address</code> (e.g. <code>192.168.1.150</code>).</li>
                 <li><strong>Linux / macOS:</strong> Open Terminal and type <code>hostname -I</code> or <code>ip a</code>.</li>
               </ul>
+              <p>Players at home connect to this address. Enter it under <strong>Settings → General → LAN Address</strong> in Isopod if the side panel doesn&apos;t show it next to <strong>LAN</strong>.</p>
               <Callout type="note">
                 Consider assigning a <strong>Static IP</strong> or DHCP Reservation in your router for this machine so this address does not change when your computer reboots.
               </Callout>
@@ -2044,7 +2053,7 @@ docker compose up -d --build`} language="bash" />
                 Find Your Public IP & Share with Friends
               </h2>
               <p>
-                Check your public external IP address by visiting <a href="https://ifconfig.me" target="_blank" rel="noopener noreferrer">ifconfig.me</a> or running:
+                The side panel shows your public address next to <strong>Internet</strong>. You can also check it by visiting <a href="https://ifconfig.me" target="_blank" rel="noopener noreferrer">ifconfig.me</a> or running:
               </p>
               <CodeBlock code="curl ifconfig.me" language="bash" />
               <p>
