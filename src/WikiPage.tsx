@@ -317,7 +317,7 @@ export const WikiPage = () => {
       title: 'Quick Start Guide',
       category: 'Getting Started',
       summary: "Clone Isopod, start it with Docker Compose, and open the dashboard. Includes macOS and Windows steps.",
-      sections: [{ id: 'linux-installer', title: 'Ubuntu or Debian Installer' }, { id: 'install', title: 'Install & Launch' }, { id: 'linux-migration', title: 'Migrate an Existing Linux Install' }, { id: 'macos', title: 'Running on macOS' }, { id: 'windows', title: 'Windows Start Script' }, { id: 'lifecycle', title: 'Lifecycle Commands' }, { id: 'login', title: 'Logging In' }, { id: 'security', title: 'Keep the Dashboard Private' }, { id: 'server-hardening', title: 'How Server Containers Are Locked Down' }],
+      sections: [{ id: 'linux-installer', title: 'Ubuntu or Debian Installer' }, { id: 'install', title: 'Install & Launch' }, { id: 'linux-migration', title: 'Migrate an Existing Linux Install' }, { id: 'macos', title: 'Running on macOS' }, { id: 'windows', title: 'Windows Start Script' }, { id: 'port', title: 'Change the Port or Address' }, { id: 'lifecycle', title: 'Lifecycle Commands' }, { id: 'login', title: 'Logging In' }, { id: 'security', title: 'Keep the Dashboard Private' }, { id: 'server-hardening', title: 'How Server Containers Are Locked Down' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -414,6 +414,22 @@ sudo bash install-linux.sh`} />
             On Windows, this script starts the Docker-in-Docker setup and opens the dashboard in your default browser:
           </p>
           <CodeBlock code={`.\\scripts\\start-isopod.ps1`} language="powershell" />
+
+          <h2 id="port">🔌 Change the Port or Address</h2>
+          <p>
+            By default, the dashboard listens on port 8000 on every address of the machine. To change that, add either line to the <code>.env</code> file next to the Compose file, then run your start command again. Updates keep this file.
+          </p>
+          <CodeBlock code={`ISOPOD_PORT=8080\nISOPOD_BIND=127.0.0.1`} language="bash" />
+          <p>
+            If you used the Ubuntu or Debian installer, run it again with <code>--port 8080</code> or <code>--bind 127.0.0.1</code> instead. It checks that the port is free and remembers your choice. <code>--bind all</code> goes back to every address. On CasaOS, change the port in the app&apos;s settings.
+          </p>
+          <p><code>ISOPOD_BIND</code> is one IP address of the machine:</p>
+          <ul>
+            <li><code>127.0.0.1</code>: only programs on the machine itself can open the dashboard, such as a reverse proxy, <code>tailscale serve</code> or an SSH tunnel.</li>
+            <li>The machine&apos;s VPN address: only devices on your VPN can open it. The VPN has to be connected before Docker starts Isopod. If it often isn&apos;t after a reboot, use <code>127.0.0.1</code> with <code>tailscale serve</code> instead.</li>
+            <li>Its LAN address: only your local network can open it. Give the machine a fixed address in your router first.</li>
+          </ul>
+          <p>This doesn&apos;t change the ports of your Minecraft servers.</p>
 
           <h2 id="lifecycle">🔧 Lifecycle Management Commands</h2>
           <p>
