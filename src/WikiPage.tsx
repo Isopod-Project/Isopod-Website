@@ -317,7 +317,7 @@ export const WikiPage = () => {
       title: 'Quick Start Guide',
       category: 'Getting Started',
       summary: "Clone Isopod, start it with Docker Compose, and open the dashboard. Includes macOS and Windows steps.",
-      sections: [{ id: 'linux-installer', title: 'Ubuntu or Debian Installer' }, { id: 'install', title: 'Install & Launch' }, { id: 'linux-migration', title: 'Migrate an Existing Linux Install' }, { id: 'macos', title: 'Running on macOS' }, { id: 'windows', title: 'Windows Start Script' }, { id: 'lifecycle', title: 'Lifecycle Commands' }, { id: 'login', title: 'Logging In' }, { id: 'security', title: 'Keep the Dashboard Private' }, { id: 'server-hardening', title: 'How Server Containers Are Locked Down' }],
+      sections: [{ id: 'linux-installer', title: 'Ubuntu or Debian Installer' }, { id: 'install', title: 'Install & Launch' }, { id: 'linux-migration', title: 'Migrate an Existing Linux Install' }, { id: 'macos', title: 'Running on macOS' }, { id: 'windows', title: 'Windows Start Script' }, { id: 'lifecycle', title: 'Lifecycle Commands' }, { id: 'login', title: 'Logging In' }, { id: 'security', title: 'Keep the Dashboard Private' }, { id: 'https', title: 'HTTPS' }, { id: 'server-hardening', title: 'How Server Containers Are Locked Down' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -466,7 +466,33 @@ sudo bash install-linux.sh`} />
             The setup code is the only protection during first-run setup, so keep the code and the container logs private until setup is finished.
           </p>
           <p>
-            Isopod serves plain HTTP and controls Docker on its host, so anyone who gets into the dashboard effectively controls that machine. Keep port <code>8000</code> on your local network or behind a VPN such as <a href="#/wiki/tunneling-alternatives">Tailscale</a>, and only forward your Minecraft ports.
+            Isopod serves plain HTTP and controls Docker on its host, so anyone who gets into the dashboard effectively controls that machine. Keep port <code>8000</code> on your local network or behind a VPN such as <a href="#/wiki/tunneling-alternatives">Tailscale</a>, and only forward your Minecraft ports. To encrypt the connection, see <a href="#/wiki/getting-started/https">HTTPS</a>.
+          </p>
+
+          <h2 id="https">🔏 HTTPS</h2>
+          <p>
+            Over plain HTTP, someone between your browser and the server can read your password and session. That&apos;s usually fine on a home network, and not anywhere else. HTTPS encrypts the connection.
+          </p>
+          <Callout type="warning">
+            HTTPS doesn&apos;t make it safe to open the dashboard to the internet. Whoever logs in still controls the machine. Keep it on your network or a VPN.
+          </Callout>
+          <h3>With Tailscale</h3>
+          <p>
+            The easiest way to reach the dashboard from anywhere. Turn on HTTPS certificates in Tailscale&apos;s admin console, add these lines to Isopod&apos;s <code>.env</code> with your machine&apos;s name, and start Isopod again:
+          </p>
+          <CodeBlock code={`ISOPOD_BIND=127.0.0.1\nISOPOD_PUBLIC_URL=https://my-server.my-tailnet.ts.net`} language="bash" />
+          <p>Then run <code>sudo tailscale serve --bg 8000</code>. Don&apos;t use <code>tailscale funnel</code>: it opens the dashboard to the internet.</p>
+          <h3>With the included Caddy setup</h3>
+          <p>
+            For HTTPS on your own network. You need Docker Compose 2.24 or newer, free ports 80 and 443, and a name for the machine, for example from your router&apos;s DNS. Add to <code>.env</code>:
+          </p>
+          <CodeBlock code={`ISOPOD_BIND=127.0.0.1\nISOPOD_PUBLIC_URL=https://isopod.home.arpa`} language="bash" />
+          <CodeBlock code={`docker compose -f compose.yml -f docker/isopod-compose.https.yml up -d --build\ndocker cp isopod-https:/data/caddy/pki/authorities/local/root.crt isopod-root.crt`} language="bash" />
+          <p>
+            Caddy makes its own certificate, so add <code>isopod-root.crt</code> to the trusted authorities of each of your devices. With Docker-in-Docker, use <code>isopod-compose.yml</code> as the first file. The <a href="https://github.com/Isopod-Project/Isopod/blob/main/documentation/everyone/getting-started.md#https">full guide</a> covers your own certificates, other ports, and other proxies such as nginx.
+          </p>
+          <p>
+            Sent back to the login screen after logging in? The address in your browser has to be the one in <code>ISOPOD_PUBLIC_URL</code>.
           </p>
 
           <h2 id="server-hardening">How Server Containers Are Locked Down</h2>
@@ -2135,6 +2161,7 @@ docker compose up -d --build`} language="bash" />
               <li>Note your server's Tailscale IPv4 address (starts with <code>100.x.y.z</code>).</li>
               <li>Friends connect in Minecraft by typing: <code>100.x.y.z:25565</code>.</li>
             </ol>
+            <p>Tailscale can also give you the dashboard over <a href="#/wiki/getting-started/https">HTTPS</a>. Friends on your Tailnet can then open its login page too, unless your Tailscale access rules keep them out.</p>
           </div>
 
           {/* ngrok Section */}
