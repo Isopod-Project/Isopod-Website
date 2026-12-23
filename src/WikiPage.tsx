@@ -1178,6 +1178,9 @@ services:
           <p>
             Pick a server type when you add an instance, or change it later in the <strong>Loaders</strong> tab. Each type lets you pin a loader version or build, or use <strong>Latest Recommended</strong>.
           </p>
+          <p>
+            A server on the latest Minecraft version runs the newest version its server type has a build for. Right after a Minecraft release that can be an older one: Paper, for example, stays on the version before until it has a stable build. The mod and plugin search looks for files that fit the version the server really runs, and doesn&apos;t add a mod or plugin that has none, because the server couldn&apos;t start with it.
+          </p>
           <Table
             headers={['Type', 'Runs', 'Good for']}
             rows={[
