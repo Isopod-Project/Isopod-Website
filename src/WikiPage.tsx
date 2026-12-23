@@ -1533,7 +1533,7 @@ services:
       title: 'World Backups',
       category: 'Worlds & Files',
       summary: "Scheduled and manual world backups, pre-update snapshots, and restoring.",
-      sections: [{ id: 'schedule', title: 'Automatic Backups' }, { id: 'manage', title: 'Managing Backups' }, { id: 'restore', title: 'Restoring a Backup' }, { id: 'snapshots', title: 'Pre-update Snapshots' }, { id: 'location', title: 'Where Backups Are Stored' }],
+      sections: [{ id: 'schedule', title: 'Automatic Backups' }, { id: 'on-start', title: 'Back Up on Start' }, { id: 'manage', title: 'Managing Backups' }, { id: 'restore', title: 'Restoring a Backup' }, { id: 'snapshots', title: 'Pre-update Snapshots' }, { id: 'location', title: 'Where Backups Are Stored' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -1558,6 +1558,20 @@ services:
           <Callout type="tip">
             Backups are safe to take while the server is running. Isopod pauses world saving and flushes it to disk during the copy, then turns saving back on.
           </Callout>
+
+          <h2 id="on-start">
+            <RefreshCw /> Back Up on Start
+          </h2>
+          <p>
+            Turn on <strong>Back up on start</strong> to save the world each time you start the server, right before it loads. It works with or without automatic backups.
+          </p>
+          <ul>
+            <li>These backups are marked <strong>Before a start</strong> and count toward <strong>Backups to keep</strong>.</li>
+            <li>It&apos;s skipped if the newest backup is less than 10 minutes old, or if the world hasn&apos;t changed since.</li>
+            <li>Starting takes a little longer. <strong>Stop</strong> calls it off.</li>
+            <li>If the backup fails, the server starts anyway and Isopod tells you why.</li>
+            <li>When a server restarts by itself after a crash, no backup is made.</li>
+          </ul>
 
           <h2 id="manage">
             <Archive /> Managing Backups
