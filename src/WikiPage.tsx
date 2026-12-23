@@ -446,6 +446,7 @@ sudo bash install-linux.sh`} />
           </p>
           <ul>
             <li>To change the password or log out, open <strong>Settings &rarr; Account</strong>. Changing the password logs out every other browser and forgets each one. The browser you use to change it stays remembered.</li>
+            <li>To see which browsers are logged in, look at <strong>Active logins</strong> on the same page. Each one shows its browser, when it was last used, and when it logged in. Click <strong>Sign out</strong> next to one, or <strong>Sign out everywhere else</strong> if you left Isopod open on another computer. If you don&apos;t know a login in the list, sign it out and change your password.</li>
             <li>Forgot the password? Delete <code>.isopod_auth.json</code> from your servers folder and reload the dashboard. Get the new setup code from <code>docker logs isopod</code> or <code>.isopod_setup_code</code> and use it to create the admin account again. Your servers aren&apos;t affected.</li>
           </ul>
 
