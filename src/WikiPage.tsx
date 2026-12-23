@@ -809,7 +809,7 @@ services:
             <Settings /> 7. Saving in the Edit Window
           </h2>
           <ul>
-            <li><strong>Mods and Backups tabs:</strong> Changes apply right away. There is nothing to save.</li>
+            <li><strong>Mods and Backups tabs:</strong> Changes are saved right away. There is nothing to save yourself. A running server keeps the mods it started with, so after a change the Mods tab says <strong>Restart to apply mod changes</strong>, with a <strong>Restart</strong> button. <strong>Dismiss</strong> hides that until the next change.</li>
             <li><strong>User Management:</strong> Player changes and the Whitelist switch are saved with <strong>Save User Configuration</strong>; <strong>Discard Changes</strong> undoes them.</li>
             <li><strong>Everything else</strong> (version, loader, world, configuration) waits for <strong>Save Changes</strong>. The sidebar shows <strong>Unsaved Changes</strong> while something is waiting.</li>
             <li>Closing the window with anything unsaved asks <strong>Discard N unsaved changes?</strong> Choose <strong>Keep editing</strong> to go back and save.</li>
