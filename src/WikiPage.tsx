@@ -1779,7 +1779,7 @@ services:
             <Monitor /> Appearance
           </h2>
           <p>
-            Switch between Dark Mode and Light Mode.
+            Pick Dark Mode, Light Mode, or <strong>Same as Device</strong>, which follows your device and changes with it while the dashboard is open. The login page uses the last theme this browser showed.
           </p>
           <Callout type="tip">
             The cat button in the dashboard header, a nod to Prism Launcher, turns on a <strong>MEOW</strong> background. Click it again to turn it off. It currently only shows in Dark Mode.
