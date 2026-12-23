@@ -618,7 +618,7 @@ services:
           <ol>
             <li>Click <strong>Add Instance</strong> in the dashboard header.</li>
             <li>
-              <strong>Instance Name:</strong> Provide a human-friendly label (e.g. <code>Fabric SMP 1.20.4</code> or <code>Paper Lobby</code>), up to 100 characters. Isopod shows it exactly as you type it. The server&apos;s folder is named after the letters and numbers in it, such as <code>fabric-smp-1-20-4</code>, and needs at least one.
+              <strong>Instance Name:</strong> Provide a human-friendly label (e.g. <code>Fabric SMP 1.20.4</code> or <code>Paper Lobby</code>), up to 100 characters. Isopod shows it exactly as you type it. The server&apos;s folder is named after the letters and numbers in it, such as <code>fabric-smp-1-20-4</code>, and needs at least one. When you import a server, leave the name empty to keep the one in the export, or the file&apos;s name for a world.
             </li>
             <li><strong>RAM:</strong> Next to Group, choose 1G, 2G, 4G, 6G or 8G, or type a value such as <code>5G</code> or <code>3072M</code>. The field starts at the Default RAM value from Settings. It is hidden for Bedrock servers and on the Import tab. An imported server keeps the RAM saved in its export.</li>
             <li>
