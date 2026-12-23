@@ -801,6 +801,22 @@ services:
               ['Delete', 'Remove the server and its files after you confirm.']
             ]}
           />
+          <h3>Several servers at once</h3>
+          <p>
+            Select two or more servers and a bar below them has <strong>Start</strong>, <strong>Stop</strong>, <strong>Restart</strong>, <strong>Move to Group...</strong> and <strong>Delete...</strong> for all of them. Right-clicking a selected server has the same.
+          </p>
+          <Table
+            headers={['To', 'Do this']}
+            rows={[
+              ['Add or remove one server', 'Ctrl + click it (Cmd + click on a Mac), or choose Select in its menu.'],
+              ['Select a range', 'Click the first server, then Shift + click the last.'],
+              ['Select every server', 'Ctrl + A (Cmd + A). Servers in collapsed groups are left out.'],
+              ['Clear the selection', 'Esc, or click next to the servers.'],
+            ]}
+          />
+          <p>
+            Servers an action doesn&apos;t apply to are skipped, such as Start for one that&apos;s running. If it fails for one, the others go on, and a message says what happened to which.
+          </p>
           <p>
             If an action fails, Isopod shows the reason instead of failing silently. A Restart that can&apos;t start the server again says so.
           </p>
