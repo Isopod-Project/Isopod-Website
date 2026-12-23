@@ -618,7 +618,7 @@ services:
           <ol>
             <li>Click <strong>Add Instance</strong> in the dashboard header.</li>
             <li>
-              <strong>Instance Name:</strong> Provide a human-friendly label (e.g. <code>Fabric SMP 1.20.4</code> or <code>Paper Lobby</code>).
+              <strong>Instance Name:</strong> Provide a human-friendly label (e.g. <code>Fabric SMP 1.20.4</code> or <code>Paper Lobby</code>), up to 100 characters. Isopod shows it exactly as you type it. The server&apos;s folder is named after the letters and numbers in it, such as <code>fabric-smp-1-20-4</code>, and needs at least one.
             </li>
             <li><strong>RAM:</strong> Next to Group, choose 1G, 2G, 4G, 6G or 8G, or type a value such as <code>5G</code> or <code>3072M</code>. The field starts at the Default RAM value from Settings. It is hidden for Bedrock servers and on the Import tab. An imported server keeps the RAM saved in its export.</li>
             <li>
@@ -791,7 +791,7 @@ services:
           <Table
             headers={['Action', 'What it does']}
             rows={[
-              ['Rename / Change Icon', 'Change the name or picture shown on the dashboard.'],
+              ['Rename / Change Icon', 'Change the name or picture shown on the dashboard. Stop the server before renaming it. Its message in the server list changes along, unless you wrote your own.'],
               ['Start / Restart / Stop / Force Kill', 'Power controls. Stop and Restart save the world; Force Kill does not.'],
               ['Edit...', 'Open the Edit window with all of the server\'s tabs.'],
               ['Change Group...', 'Move the server to another group.'],
