@@ -575,7 +575,7 @@ services:
           />
 
           <p>
-            After installation, open <strong>Settings &rarr; General</strong> in the dashboard and use <a href="#/wiki/console-rcon/layouts">Layout</a> to choose how you open a server. For bug reports, <strong>Settings &rarr; Advanced &rarr; Export Isopod&apos;s application log</strong> saves the dashboard&apos;s own log. Each Minecraft server shows its output in its <strong>Console</strong> tab.
+            After installation, open <strong>Settings &rarr; General</strong> in the dashboard and use <a href="#/wiki/console-rcon/layouts">Layout</a> to choose how you open a server. For bug reports, use <a href="#/wiki/app-settings/diagnostics">Settings &rarr; Diagnostics</a> to download the logs. Each Minecraft server shows its output in its <strong>Console</strong> tab.
           </p>
 
           <Callout type="note">
@@ -1382,6 +1382,8 @@ services:
           <ul>
             <li>Its tile shows a red <strong>Crashed (Code: X)</strong> badge, or <strong>Out of memory</strong> when it ran out of RAM: Docker killed it, or its log ends in <code>java.lang.OutOfMemoryError</code>. The banner points to <a href="#/wiki/server-tuning/memory">Edit → Configuration</a> to increase RAM.</li>
             <li>The side panel explains what happened, with <strong>View Crash Report</strong> and <strong>Dismiss</strong>.</li>
+            <li><strong>Stopped with Isopod</strong> isn&apos;t a crash: the server stopped because Isopod was restarted or updated, and <strong>Restart automatically</strong> isn&apos;t set to <strong>Always</strong>. This only happens when Isopod runs its own Docker, not with your computer&apos;s Docker.</li>
+            <li><a href="#/wiki/app-settings/diagnostics">Settings &rarr; Diagnostics</a> says for every server why it isn&apos;t running.</li>
             <li>A server that crashed and came back on its own shows an amber note until you dismiss it or start it yourself.</li>
           </ul>
 
@@ -1746,7 +1748,7 @@ services:
       title: 'Dashboard Settings',
       category: 'Dashboard',
       summary: "Isopod's own settings: refresh, backup folder, language, theme, server defaults, and updates.",
-      sections: [{ id: 'general', title: 'General' }, { id: 'language', title: 'Language' }, { id: 'appearance', title: 'Appearance' }, { id: 'defaults', title: 'Server Defaults' }, { id: 'updates', title: 'Updates' }, { id: 'advanced', title: 'Advanced' }, { id: 'curseforge', title: 'CurseForge' }],
+      sections: [{ id: 'general', title: 'General' }, { id: 'language', title: 'Language' }, { id: 'appearance', title: 'Appearance' }, { id: 'defaults', title: 'Server Defaults' }, { id: 'updates', title: 'Updates' }, { id: 'diagnostics', title: 'Diagnostics' }, { id: 'advanced', title: 'Advanced' }, { id: 'curseforge', title: 'CurseForge' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -1812,14 +1814,26 @@ docker compose up -d --build`} language="bash" />
           <Callout type="warning">
             Versions before v0.4.1 show <strong>Update Now</strong> on every install, but there it only restarts the old version, even though the dashboard then reports the new one. Use the commands above.
           </Callout>
+          <h2 id="diagnostics">
+            <Search /> Diagnostics
+          </h2>
+          <p>This tab says why a server isn&apos;t running, without a terminal.</p>
+          <ul>
+            <li><strong>Servers:</strong> For each one, whether it was stopped or killed from Isopod, shut down from inside the game, crashed, ran out of memory, or stopped together with Isopod. You also see its exit code, how often Docker restarted it, and when it last started and stopped.</li>
+            <li><strong>Isopod, Docker and the computer:</strong> How long Isopod has been running, how often it restarted, whether Docker answers, and the system, RAM and free space.</li>
+          </ul>
+          <p>
+            <strong>Download diagnostics</strong> makes a zip to attach to a bug report. It has all of the above, the logs of Isopod and of the Docker inside it, and the end of each server&apos;s log with its newest crash report.
+          </p>
+          <Callout type="warning">
+            Passwords, API keys, login data and public IP addresses are taken out of the zip. Player names and chat messages stay in, so look through it before you post it.
+          </Callout>
+
           <h2 id="advanced">
             <Lock /> Advanced
           </h2>
           <p>
             Set the <strong>Docker Socket Path</strong> Isopod uses to manage server containers. Only change this if Docker runs at a non-standard location on your host.
-          </p>
-          <p>
-            <strong>Export Isopod&apos;s application log</strong> saves Isopod&apos;s own log for bug reports. It doesn&apos;t include your Minecraft servers&apos; output; that&apos;s in each server&apos;s <strong>Console</strong> tab.
           </p>
 
           <h2 id="curseforge">
