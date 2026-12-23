@@ -779,7 +779,7 @@ services:
           <ul>
             <li><strong>New server:</strong> Pick a group in the Add Instance window, or <strong>+ New Group...</strong> to make one. An imported Isopod export keeps its old group unless you pick another.</li>
             <li><strong>Existing server:</strong> Right-click it and choose <strong>Change Group...</strong>.</li>
-            <li><strong>Rename / Dissolve:</strong> Use the buttons on a group&apos;s header. Dissolving a group moves its servers back out; it doesn&apos;t delete them.</li>
+            <li><strong>Rename / Ungroup:</strong> Use the buttons on a group&apos;s header. Ungrouping removes the group and keeps its servers.</li>
           </ul>
 
           <h2 id="context-menu">
@@ -795,7 +795,7 @@ services:
               ['Start / Restart / Stop / Force Kill', 'Power controls. Stop and Restart save the world; Force Kill does not.'],
               ['Edit...', 'Open the Edit window with all of the server\'s tabs.'],
               ['Change Group...', 'Move the server to another group.'],
-              ['Folder', 'Open the server\'s files in the File Manager.'],
+              ['Files', 'Open the server\'s files in the File Manager.'],
               ['Export...', 'Download the whole server as a .zip, which you can import again later. Backups are left out.'],
               ['Duplicate', 'Make a copy of the server with its own folder.'],
               ['Delete', 'Remove the server and its files after you confirm.']
@@ -1712,7 +1712,7 @@ services:
             <li><strong>Name clashes:</strong> When a pasted or uploaded file already exists, choose <strong>Overwrite</strong>, <strong>Keep Both (Auto-Rename)</strong>, or <strong>Cancel</strong>.</li>
           </ul>
           <p>
-            <strong>Folders</strong> in the dashboard header opens the same browser for all servers at once. Files opened there are view-only; edit them from the server's own Files tab.
+            <strong>All Files</strong> in the dashboard header opens the same browser for all servers at once. Files opened there are view-only; edit them from the server's own Files tab.
           </p>
 
           <p>Both file managers reserve Compose filenames and <code>.env</code> at the top of each server folder. Use the <strong>Config</strong> tab for server settings. You can still use these filenames inside <code>data/</code>.</p>
