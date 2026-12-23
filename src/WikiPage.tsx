@@ -688,7 +688,7 @@ services:
             <li><strong>Address:</strong> The address players join with. Click it to copy it. Servers with Bedrock players also show a <strong>Bedrock</strong> address from <strong>Settings → Bedrock Address</strong>.</li>
             <li><strong>Start / Restart / Stop / Force Kill:</strong> The same controls appear in the Edit window&apos;s footer and the right-click menu. Stop saves the world first, and Restart does a Stop and then a Start. Force Kill asks for confirmation, then powers the server off at once; only use it when the server is stuck. While a server starts, a progress bar shows how far along it is when the server reports it. Otherwise, and while it stops or restarts, the bar slides with no percentage.</li>
             <li><strong>Update to &lt;version&gt;:</strong> Appears when a newer Minecraft release is out. See <a href="#/wiki/versions-loaders/update-world">Update World Button</a>.</li>
-            <li><strong>Version</strong> and <strong>Last Activity</strong>.</li>
+            <li><strong>Version</strong> and <strong>Last Activity</strong>, which is when the server last ran: <strong>Now</strong> while it runs, and <strong>Never</strong> if it hasn&apos;t been started yet.</li>
             <li><strong>CPU and RAM</strong> while the server runs. See <a href="#/wiki/monitoring/resource-usage">Resource Usage</a>.</li>
             <li><strong>Players:</strong> Who is online, with quick actions. See <a href="#/wiki/players-access/online-players">Online Players</a>.</li>
             <li><strong>Crash</strong> and <strong>snapshot</strong> cards when something needs your attention. See <a href="#/wiki/crashes">Crashes &amp; Auto-Restart</a> and <a href="#/wiki/backups/snapshots">Pre-update Snapshots</a>.</li>
