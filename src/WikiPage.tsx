@@ -1406,6 +1406,9 @@ services:
             <li><strong>Suspected mods</strong> named by the report.</li>
             <li>The full report with errors highlighted, and the last log lines.</li>
           </ul>
+          <p>
+            <strong>Copy logs</strong> copies the report and the last log lines together, to paste when you ask for help.
+          </p>
           <Table
             headers={['Problem', 'What to try']}
             rows={[
