@@ -905,7 +905,7 @@ services:
 
           <h2 id="plugins">🔌 Plugins</h2>
           <p>
-            On Paper, Purpur, and Folia servers the Mods tab manages <strong>plugins</strong> in the <code>plugins</code> folder instead. Its header reads <strong>Plugins</strong>, and <strong>Download Plugins</strong> searches Modrinth for plugins that run on that server type. On Folia, only plugins marked Folia-compatible appear. See <a href="#/wiki/versions-loaders/loaders">Choosing a Server Type</a>.
+            On Paper, Purpur, and Folia servers the tab is called <strong>Plugins</strong> and manages the plugins in the <code>plugins</code> folder. <strong>Download Plugins</strong> searches Modrinth for plugins that run on that server type. On Folia, only plugins marked Folia-compatible appear. See <a href="#/wiki/versions-loaders/loaders">Choosing a Server Type</a>.
           </p>
 
           <h2 id="resource-packs">
@@ -1018,10 +1018,10 @@ services:
             <FileCode /> Advanced: Raw Environment Variables
           </h2>
           <p>
-            The <strong>Advanced: RAW Environment</strong> section lists every environment variable passed to the server container (such as <code>MEMORY</code>, <code>TYPE</code>, and <code>VERSION</code>) and lets you edit their values directly. They are the settings of the <a href="https://docker-minecraft-server.readthedocs.io" target="_blank" rel="noopener noreferrer">itzg/minecraft-server</a> image, whose documentation lists them all.
+            The <strong>Advanced: environment variables</strong> section at the bottom of the Configuration tab lists every environment variable passed to the server container (such as <code>MEMORY</code>, <code>TYPE</code>, and <code>VERSION</code>) and lets you edit their values directly. They are the settings of the <a href="https://docker-minecraft-server.readthedocs.io" target="_blank" rel="noopener noreferrer">itzg/minecraft-server</a> image, whose documentation lists them all.
           </p>
           <Callout type="warning">
-            Invalid values can stop the container from starting. Prefer the dedicated Versions, Loaders, and Mods tabs, and only edit raw variables when you know what they do.
+            Invalid values can stop the container from starting. Use the other tabs where they have the setting, and only edit variables here when you know what they do.
           </Callout>
         </div>
       )
@@ -1191,7 +1191,7 @@ services:
             ]}
           />
           <p>
-            On Paper, Purpur, and Folia, the Mods tab manages <a href="#/wiki/mod-management/plugins">plugins</a> instead of mods.
+            On Paper, Purpur, and Folia, the Mods tab is called <a href="#/wiki/mod-management/plugins">Plugins</a> and manages plugins instead.
           </p>
           <Callout type="note">
             Mods are built for one loader. Switching loaders (for example Fabric to Forge) will stop most existing mods from loading.
