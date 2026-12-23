@@ -718,10 +718,10 @@ services:
             ]}
           />
           <p>
-            The server image has a list of client-only mods of its own, so it can leave out a few more. A mod that&apos;s left out doesn&apos;t appear in the <strong>Mods</strong> tab once the pack is installed.
+            The server image has a list of client-only mods of its own, so it can leave out a few more. In the <strong>Mods</strong> tab, a mod that&apos;s left out is either missing or shown as turned off.
           </p>
           <p>
-            <strong>If a client-only mod slips through,</strong> the server usually crashes while starting. The <a href="#/wiki/crashes/crash-report">Crash Report</a> names the mods it suspects. Turn that mod off or remove it in the <strong>Mods</strong> tab, then start the server again. For a Modrinth pack that lasts through later starts and updates of the pack.
+            <strong>If a client-only mod slips through,</strong> the server usually crashes while starting. Look for suspected mods in the <a href="#/wiki/crashes/crash-report">Crash Report</a>. If it names none, or there is no report, look for the error in the console. Turn that mod off or remove it in the <strong>Mods</strong> tab, then start the server again. For a Modrinth pack that lasts through later starts and updates of the pack.
           </p>
           <h3>How much RAM a modpack needs</h3>
           <p>
