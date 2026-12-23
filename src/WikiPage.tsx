@@ -601,7 +601,7 @@ services:
       title: 'Creating & Managing Instances',
       category: 'Servers',
       summary: "Create servers, organize them in groups, and use the side panel and right-click menu.",
-      sections: [{ id: 'create-instance', title: 'Creating a New Instance' }, { id: 'manage-instances', title: 'Managing Existing Instances' }, { id: 'import-modpacks', title: 'Importing & Modpacks' }, { id: 'curseforge-modpacks', title: 'CurseForge Modpacks' }, { id: 'groups', title: 'Groups' }, { id: 'context-menu', title: 'Right-Click Menu' }, { id: 'saving', title: 'Saving in the Edit Window' }],
+      sections: [{ id: 'create-instance', title: 'Creating a New Instance' }, { id: 'manage-instances', title: 'Managing Existing Instances' }, { id: 'import-modpacks', title: 'Importing & Modpacks' }, { id: 'curseforge-modpacks', title: 'CurseForge Modpacks' }, { id: 'groups', title: 'Groups' }, { id: 'context-menu', title: 'Right-Click Menu' }, { id: 'saving', title: 'Saving in the Edit Window' }, { id: 'phones', title: 'Phones & Narrow Windows' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -817,6 +817,19 @@ services:
           <Callout type="tip">
             Press <strong>Esc</strong> or click the dimmed area outside a window to close it. Unsaved changes are still asked about first. On the Files and Mods tabs, <strong>Esc</strong> first cancels a rename or clears the selection; press it again to close. The Add Instance window closes with <strong>Esc</strong> but not with a click outside, so a stray click doesn&apos;t lose what you entered.
           </Callout>
+
+          <h2 id="phones">
+            <Sliders /> 8. Phones &amp; Narrow Windows
+          </h2>
+          <p>
+            The dashboard adapts to phones, tablets, and narrow or upright windows:
+          </p>
+          <ul>
+            <li>The top bar shows only icons when there is no room for their names.</li>
+            <li>On a phone, tapping a server opens its panel over the whole screen. <strong>X</strong> goes back to the servers.</li>
+            <li>The <strong>⋮</strong> button on a server has the actions of the right-click menu.</li>
+            <li>Windows such as Edit and Settings fill a phone&apos;s screen. Swipe the row of tabs at the top sideways to see them all. In Edit, <strong>Save Changes</strong> appears there once you change something.</li>
+          </ul>
         </div>
       )
     },
@@ -1865,7 +1878,7 @@ docker compose up -d --build`} language="bash" />
             <Cpu /> CPU &amp; RAM
           </h2>
           <ul>
-            <li><strong>All servers:</strong> The dashboard header shows total CPU and RAM for every running server, with RAM shown against your machine&apos;s total memory (e.g. <code>3.1/16 GB</code>). It is hidden on screens narrower than 1366px.</li>
+            <li><strong>All servers:</strong> The dashboard header shows total CPU and RAM for every running server, with RAM shown against your machine&apos;s total memory (e.g. <code>3.1/16 GB</code>). On phones it has its own row under the buttons.</li>
             <li><strong>One server:</strong> Select a running server to see its CPU and RAM in the side panel. Running servers also show their RAM under their tile.</li>
             <li>Usage updates every few seconds while <strong>Automatic Refresh</strong> is on in Settings, and whenever you press <strong>Refresh</strong>.</li>
           </ul>
