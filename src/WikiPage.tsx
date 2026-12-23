@@ -705,6 +705,24 @@ services:
             <li><strong>Modrinth:</strong> Search Modrinth modpacks and pick a pack version. Keep <em>Show only server-side compatible modpacks</em> enabled to hide packs that can&apos;t run on a dedicated server; the results update as soon as you change a filter. Client-only mods inside a pack are excluded automatically, and the pack&apos;s mods are listed in the Mods tab before the server&apos;s first start.</li>
             <li><strong>CurseForge:</strong> Search CurseForge modpacks and pick a pack version. This needs a free API key, see <a href="#/wiki/dashboard-guide/curseforge-modpacks">CurseForge Modpacks</a> below.</li>
           </ul>
+          <h3 id="modpack-files">What a modpack installs</h3>
+          <p>
+            A modpack is made for players, so some of its mods only work on a client and can crash a server. Isopod installs the same pack and version your players use, without those. Players still install the whole pack on their own computers.
+          </p>
+          <Table
+            headers={['', 'Modrinth', 'CurseForge']}
+            rows={[
+              ['Installed from', 'The pack file (.mrpack) your players use.', 'The pack your players use. If its author also publishes a separate server pack, Isopod doesn\'t use that yet.'],
+              ['Mods left out', 'Mods the pack marks as not for servers, and well-known client-only mods, recognized by their file names.', 'Well-known client-only mods, from a fixed list.'],
+              ['Configs', 'The pack\'s shared files (overrides), then its files for servers (server-overrides), which win. Both are applied again on an update.', 'The configs in the pack.'],
+            ]}
+          />
+          <p>
+            The server image has a list of client-only mods of its own, so it can leave out a few more. A mod that&apos;s left out doesn&apos;t appear in the <strong>Mods</strong> tab once the pack is installed.
+          </p>
+          <p>
+            <strong>If a client-only mod slips through,</strong> the server usually crashes while starting. The <a href="#/wiki/crashes/crash-report">Crash Report</a> names the mods it suspects. Turn that mod off or remove it in the <strong>Mods</strong> tab, then start the server again. For a Modrinth pack that lasts through later starts and updates of the pack.
+          </p>
           <h3>How much RAM a modpack needs</h3>
           <p>
             Pick a Modrinth or CurseForge version to fill in RAM. Isopod uses the pack&apos;s recommendation when available. Otherwise it counts server-side mods and suggests 3G for fewer than 50, 4G for 50–149, 6G for 150–299 and 8G for 300 or more. The line under RAM explains the suggestion. If you set RAM yourself, switching packs keeps your value. Click the suggestion button (for example, <strong>Use 6G</strong>) to apply it.
