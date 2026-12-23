@@ -677,7 +677,8 @@ services:
             On the main dashboard, each instance tile provides real-time information:
           </p>
           <ul>
-            <li><strong>Status Indicator:</strong> Shows whether the server is <span className="font-bold text-fg-muted">Stopped</span>, <span className="font-bold text-warn">Starting</span>, <span className="font-bold text-success">Online</span>, or <span className="font-bold text-accent-fg">Sleeping</span> (see <a href="#/wiki/server-tuning/sleep">Sleep When Empty</a>). A red badge means it <a href="#/wiki/crashes">crashed</a>.</li>
+            <li><strong>Status Indicator:</strong> Shows whether the server is <span className="font-bold text-fg-muted">Offline</span>, <span className="font-bold text-warn">Starting</span>, <span className="font-bold text-success">Online</span>, or <span className="font-bold text-accent-fg">Sleeping</span> (see <a href="#/wiki/server-tuning/sleep">Sleep When Empty</a>). A red badge means it <a href="#/wiki/crashes">crashed</a>.</li>
+            <li><strong>Type &amp; Version:</strong> What the server runs, such as Paper 1.21.1. A modpack shows its loader.</li>
             <li><strong>Players &amp; RAM:</strong> Running servers show how many players are online and how much RAM they use.</li>
             <li><strong>Isolated Directory:</strong> All server files reside safely in <code>servers/&lt;instance_name&gt;/</code> on your host.</li>
           </ul>
@@ -967,7 +968,7 @@ services:
             A Java server can pause itself when nobody is playing, so it stops using CPU. Turn on <strong>Sleep when empty</strong> and pick how many minutes it waits (10 by default). The timer starts when the last player leaves, or at startup if nobody joins.
           </p>
           <ul>
-            <li>Before pausing, the server saves the world. While it&apos;s paused, its tile shows a blue dot and the side panel says <strong>Sleeping</strong>.</li>
+            <li>Before pausing, the server saves the world. While it&apos;s paused, its tile and the side panel say <strong>Sleeping</strong>.</li>
             <li>To wake it, connect to it in Minecraft, or just refresh your server list. It resumes within a few seconds and the join goes through as normal. If nobody joins after a server-list refresh, it goes back to sleep after about 2 minutes.</li>
             <li>Stopping a sleeping server from the dashboard wakes it first, so it shuts down cleanly.</li>
             <li>A scheduled backup wakes it briefly too.</li>
