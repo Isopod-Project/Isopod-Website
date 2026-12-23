@@ -796,7 +796,7 @@ services:
               ['Edit...', 'Open the Edit window with all of the server\'s tabs.'],
               ['Change Group...', 'Move the server to another group.'],
               ['Folder', 'Open the server\'s files in the File Manager.'],
-              ['Export...', 'Download the whole server as a .zip, which you can import again later. Backups are left out.'],
+              ['Export...', 'Download the whole server as a .zip, which you can import again later. Backups are left out. Deleting a server offers this first.'],
               ['Duplicate', 'Make a copy of the server with its own folder.'],
               ['Delete', 'Remove the server and its files after you confirm.']
             ]}
