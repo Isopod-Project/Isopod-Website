@@ -201,7 +201,7 @@ export const WikiPage = () => {
           />
 
           <Callout type="note">
-            Isopod leverages the battle-tested <strong>itzg/minecraft-server</strong> image, offering out-of-the-box compatibility with Vanilla, Fabric, Forge, NeoForge, Quilt, Paper, Purpur, and Folia. It also runs Mojang&apos;s <strong>Bedrock Dedicated Server</strong> for phone, console, and Windows players, see <a href="#/wiki/bedrock">Bedrock Edition &amp; Cross-play</a>. You can also create a server straight from a Modrinth or CurseForge modpack.
+            Isopod leverages the battle-tested <strong>itzg/minecraft-server</strong> image, offering out-of-the-box compatibility with Vanilla, Fabric, Forge, NeoForge, Quilt, Paper, Purpur, Spigot, and Folia. It also runs Mojang&apos;s <strong>Bedrock Dedicated Server</strong> for phone, console, and Windows players, see <a href="#/wiki/bedrock">Bedrock Edition &amp; Cross-play</a>. You can also create a server straight from a Modrinth or CurseForge modpack.
           </Callout>
         </div>
       )
@@ -905,7 +905,7 @@ services:
 
           <h2 id="plugins">🔌 Plugins</h2>
           <p>
-            On Paper, Purpur, and Folia servers the Mods tab manages <strong>plugins</strong> in the <code>plugins</code> folder instead. Its header reads <strong>Plugins</strong>, and <strong>Download Plugins</strong> searches Modrinth for plugins that run on that server type. On Folia, only plugins marked Folia-compatible appear. See <a href="#/wiki/versions-loaders/loaders">Choosing a Server Type</a>.
+            On Paper, Purpur, Spigot, and Folia servers the Mods tab manages <strong>plugins</strong> in the <code>plugins</code> folder instead. Its header reads <strong>Plugins</strong>, and <strong>Download Plugins</strong> searches Modrinth for plugins that run on that server type. On Folia, only plugins marked Folia-compatible appear. See <a href="#/wiki/versions-loaders/loaders">Choosing a Server Type</a>.
           </p>
 
           <h2 id="resource-packs">
@@ -1139,8 +1139,8 @@ services:
       id: 'versions-loaders',
       title: 'Versions & Server Types',
       category: 'Servers',
-      summary: "Change a server's Minecraft version and server type: Fabric, Forge, NeoForge, Quilt, Paper, Purpur, or Folia.",
-      sections: [{ id: 'versions', title: 'Changing the Minecraft Version' }, { id: 'update-world', title: 'Update World Button' }, { id: 'loaders', title: 'Choosing a Server Type' }, { id: 'folia', title: 'Folia' }, { id: 'cross-play', title: 'Bedrock Cross-play' }],
+      summary: "Change a server's Minecraft version and server type: Fabric, Forge, NeoForge, Quilt, Paper, Purpur, Spigot, or Folia.",
+      sections: [{ id: 'versions', title: 'Changing the Minecraft Version' }, { id: 'update-world', title: 'Update World Button' }, { id: 'loaders', title: 'Choosing a Server Type' }, { id: 'spigot', title: 'Spigot' }, { id: 'folia', title: 'Folia' }, { id: 'cross-play', title: 'Bedrock Cross-play' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -1186,16 +1186,27 @@ services:
               ['Forge / NeoForge', 'Mods from the mods folder', 'Big content mods and classic modpacks.'],
               ['Paper', 'Paper, Spigot, and Bukkit plugins', 'Fast servers with plugins.'],
               ['Purpur', 'The same plugins as Paper, plus Purpur-only ones', 'Paper with extra gameplay and config options.'],
+              ['Spigot', 'Spigot and Bukkit plugins', 'Built by your server at its first start, see below.'],
               ['Folia', 'Folia-compatible plugins only', 'Very large servers on machines with many CPU cores.'],
               ['Bedrock', 'Add-ons (no Java mods or plugins)', 'Phone, console, and Windows players. See Bedrock Edition.']
             ]}
           />
           <p>
-            On Paper, Purpur, and Folia, the Mods tab manages <a href="#/wiki/mod-management/plugins">plugins</a> instead of mods.
+            On Paper, Purpur, Spigot, and Folia, the Mods tab manages <a href="#/wiki/mod-management/plugins">plugins</a> instead of mods.
           </p>
           <Callout type="note">
             Mods are built for one loader. Switching loaders (for example Fabric to Forge) will stop most existing mods from loading.
           </Callout>
+
+          <h2 id="spigot">
+            <Settings /> Spigot
+          </h2>
+          <p>
+            Spigot is the server Paper was made from. It runs Spigot and Bukkit plugins, but not those made only for Paper. If you don&apos;t need Spigot itself, pick Paper: it&apos;s faster and starts right away.
+          </p>
+          <p>
+            Spigot can&apos;t be downloaded, so your server builds it at its first start and after each Minecraft version change. That takes a few minutes, longer on a slow computer, and about 3 GB of free memory. The status says <strong>Building Spigot</strong> meanwhile. Isopod can build it for Minecraft 1.16.5 and older, and for 1.20 and newer.
+          </p>
 
           <h2 id="folia">
             <AlertTriangle /> Folia
