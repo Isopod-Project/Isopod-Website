@@ -446,7 +446,8 @@ sudo bash install-linux.sh`} />
           </p>
           <ul>
             <li>To change the password or log out, open <strong>Settings &rarr; Account</strong>. Changing the password logs out every other browser and forgets each one. The browser you use to change it stays remembered.</li>
-            <li>Forgot the password? Delete <code>.isopod_auth.json</code> from your servers folder and reload the dashboard. Get the new setup code from <code>docker logs isopod</code> or <code>.isopod_setup_code</code> and use it to create the admin account again. Your servers aren&apos;t affected.</li>
+            <li>Others can get their own login under <strong>Settings &rarr; Users</strong>, with only the servers and permissions you choose.</li>
+            <li>Forgot the password? If you were invited, ask an admin for a new link. If you set Isopod up yourself, delete <code>.isopod_auth.json</code> from your servers folder and reload the dashboard. Get the new setup code from <code>docker logs isopod</code> or <code>.isopod_setup_code</code> and use it to create the admin account again. Your servers aren&apos;t affected. Other users and API tokens are gone with that file, so invite and make them again.</li>
           </ul>
 
           <p>
@@ -1738,6 +1739,87 @@ services:
           <Callout type="warning">
             Stop the server before editing or deleting world files. Changing them while it runs can corrupt your world.
           </Callout>
+        </div>
+      )
+    },
+    {
+      id: 'dashboard-users',
+      title: 'Users & Roles',
+      category: 'Dashboard',
+      summary: "Give others their own login to Isopod, and choose what they can do on which servers.",
+      sections: [{ id: 'invite', title: 'Inviting Someone' }, { id: 'roles', title: 'Roles' }, { id: 'permissions', title: 'Permissions' }, { id: 'change', title: 'Changing or Removing a User' }, { id: 'account', title: 'Your Own Account' }],
+      content: () => (
+        <div>
+          <div className="badge badge-accent mb-4">
+            <ShieldCheck className="h-3 w-3" /> Access
+          </div>
+          <h1>Users &amp; Roles</h1>
+          <p className="lead">
+            Friends and co-admins can have their own login to Isopod. You choose which servers they see and what they can do there.
+          </p>
+
+          <h2 id="invite">
+            <ShieldCheck /> Inviting Someone
+          </h2>
+          <ol>
+            <li>Open <strong>Settings &rarr; Users</strong> and press <strong>Invite User</strong>.</li>
+            <li>Enter a username, and choose a role, servers and permissions.</li>
+            <li>Press <strong>Create Invite Link</strong> and send the link to them privately. They choose their own password with it.</li>
+          </ol>
+          <p>
+            The link works once, for 7 days, and Isopod shows it only this once. It starts with the address you&apos;re using yourself. If they reach Isopod at another one, for example over a VPN, replace that part of the link.
+          </p>
+          <Callout type="warning">
+            Whoever opens the link first can use it. Don&apos;t post it in a public channel.
+          </Callout>
+
+          <h2 id="roles">
+            <ShieldCheck /> Roles
+          </h2>
+          <ul>
+            <li><strong>Viewer:</strong> Sees servers, but can&apos;t change anything. That&apos;s whether they run, who&apos;s playing, their addresses, and how much memory and disk they use.</li>
+            <li><strong>Operator:</strong> Does what you choose, on the servers you choose. This has nothing to do with <code>/op</code> in Minecraft.</li>
+            <li><strong>Admin:</strong> Does everything, on every server. Only admins create, import, rename, duplicate, export and delete servers, change groups, use All Files, change Isopod&apos;s settings, and manage users.</li>
+          </ul>
+
+          <h2 id="permissions">
+            <ShieldCheck /> Permissions
+          </h2>
+          <p>
+            An Operator can have the same permissions on all servers, including ones you create later, or different ones on each server you pick.
+          </p>
+          <ul>
+            <li><strong>Start and stop:</strong> Start, stop, restart and force kill the server.</li>
+            <li><strong>Console and players:</strong> Read the console, run any command, and manage Minecraft operators, the whitelist and bans.</li>
+            <li><strong>Files:</strong> View, download, edit, upload and delete everything in the server&apos;s <code>data</code> folder.</li>
+            <li><strong>Backups:</strong> Make, restore and delete backups. Downloading one also needs <strong>Files</strong>, because it can have the server&apos;s passwords in it. Restoring one while the server runs also needs <strong>Start and stop</strong>.</li>
+            <li><strong>Settings and mods:</strong> Change the version, loader, settings, mods, icon, notes and notifications. Restarting the server to apply them also needs <strong>Start and stop</strong>.</li>
+          </ul>
+          <p>
+            Schedules can restart a server and run commands, so they need both <strong>Start and stop</strong> and <strong>Console and players</strong>.
+          </p>
+          <Callout type="warning">
+            Only give <strong>Files</strong> and <strong>Settings and mods</strong> to people you trust. They can add a mod or plugin and so run their own code inside that server. They can also read its RCON password, and get your CurseForge API key, because servers download CurseForge mods with it.
+          </Callout>
+
+          <h2 id="change">
+            <ShieldCheck /> Changing or Removing a User
+          </h2>
+          <ul>
+            <li><strong>Edit:</strong> Changes the role, servers and permissions. It counts right away.</li>
+            <li><strong>Reset password:</strong> Logs them out everywhere and gives you a new link to send. Use it when someone forgot their password.</li>
+            <li><strong>Delete:</strong> Ends their logins. If you delete an admin, also check <strong>Settings &rarr; API Tokens</strong>: tokens they made keep working.</li>
+          </ul>
+          <p>
+            Nobody can change or delete the login that set Isopod up, or their own access. A renamed server keeps its users. After you restore a deleted server, only admins and users with all servers can open it until you give the others access again.
+          </p>
+
+          <h2 id="account">
+            <ShieldCheck /> Your Own Account
+          </h2>
+          <p>
+            Everyone can change their password, log out, and sign out other browsers under <strong>Settings &rarr; Account</strong>.
+          </p>
         </div>
       )
     },
