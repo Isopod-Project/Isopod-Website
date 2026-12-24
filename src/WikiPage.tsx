@@ -760,9 +760,18 @@ services:
             rows={[
               ['Add your CurseForge API key in Settings → CurseForge.', 'Use the button to open the CurseForge tab and save a key.'],
               ['CurseForge rejected the API key. Check it in Settings → CurseForge.', 'Use the button to open the CurseForge tab. Copy the full key from the console and save it again.'],
-              ['The server stops while installing the pack', 'Some pack authors block downloads outside the CurseForge app, so Isopod cannot install them. The server log names the mod that failed.']
+              ['The server stops while installing the pack', 'Some pack authors block downloads outside the CurseForge app, so Isopod cannot install them. If only some of its mods are blocked, download those yourself, see below.']
             ]}
           />
+          <p>
+            <strong>Mods you have to download yourself.</strong> Some mod authors do not allow automated downloads. A pack with such a mod stops while it installs, and the side panel says how many mods must be downloaded by hand:
+          </p>
+          <ol>
+            <li>Click <strong>View Crash Report</strong>. The list at the top has each mod, the file it needs, and a link to its download page.</li>
+            <li>Open each link in your browser and download the file. Do not rename it, and do not pick another version.</li>
+            <li>Click <strong>Add downloaded files</strong> and choose them. This needs the <strong>Files</strong> permission.</li>
+            <li>Start the server. The install goes on with your files. They stay in the server&apos;s <code>downloads</code> folder, because it can need them again.</li>
+          </ol>
           <Callout type="note">
             CurseForge support covers <strong>modpacks</strong>. The Mods and Resource Packs tabs still search Modrinth only.
           </Callout>
