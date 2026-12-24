@@ -620,7 +620,7 @@ services:
             <li>
               <strong>Instance Name:</strong> Provide a human-friendly label (e.g. <code>Fabric SMP 1.20.4</code> or <code>Paper Lobby</code>).
             </li>
-            <li><strong>RAM:</strong> Next to Group, choose 1G, 2G, 4G, 6G or 8G, or type a value such as <code>5G</code> or <code>3072M</code>. The field starts at the Default RAM value from Settings. It is hidden for Bedrock servers and on the Import tab. An imported server keeps the RAM saved in its export.</li>
+            <li><strong>RAM:</strong> Next to Group, choose 1G, 2G, 4G, 6G or 8G, or type a value such as <code>5G</code> or <code>3072M</code>. The field starts at the Default RAM value from Settings. It is hidden for Bedrock servers and on the Import tab. An imported server keeps the RAM saved in its export. For a launcher instance, Isopod chooses it by the number of mods.</li>
             <li>
               <strong>Minecraft Version:</strong> Select any supported Minecraft version from the dropdown menu (from legacy 1.7.10 up to the latest releases and snapshots).
             </li>
@@ -701,7 +701,7 @@ services:
           </p>
           <ul>
             <li><strong>Custom:</strong> Build a server from scratch by choosing a Minecraft version and loader.</li>
-            <li><strong>Import:</strong> Upload an Isopod server export (<code>.zip</code>) or a Minecraft singleplayer world (a <code>.zip</code> containing <code>level.dat</code>). Isopod extracts it into a new instance and shows upload and extraction progress.</li>
+            <li><strong>Import:</strong> Upload the <code>.zip</code> of an Isopod server export, a Prism Launcher or MultiMC instance (see <a href="#/wiki/dashboard-guide/launcher-instances">below</a>), or a singleplayer world (with its <code>level.dat</code>). Isopod extracts it into a new instance and shows upload and extraction progress.</li>
             <li><strong>Modrinth:</strong> Search Modrinth modpacks and pick a pack version. Keep <em>Show only server-side compatible modpacks</em> enabled to hide packs that can&apos;t run on a dedicated server; the results update as soon as you change a filter. Client-only mods inside a pack are excluded automatically, and the pack&apos;s mods are listed in the Mods tab before the server&apos;s first start.</li>
             <li><strong>CurseForge:</strong> Search CurseForge modpacks and pick a pack version. This needs a free API key, see <a href="#/wiki/dashboard-guide/curseforge-modpacks">CurseForge Modpacks</a> below.</li>
           </ul>
@@ -712,6 +712,19 @@ services:
           <p>
             Isopod caps the suggestion at Docker&apos;s total memory minus 2 GB to leave room for Java outside the heap and for Isopod. A yellow warning appears when the pack needs more. For large packs such as All the Mods, you can raise the VM&apos;s memory limit on macOS or Windows under Docker Desktop → Settings → Resources → Memory.
           </p>
+          <h3 id="launcher-instances">Importing from Prism Launcher or MultiMC</h3>
+          <ol>
+            <li>In the launcher, right-click the instance, choose <strong>Export</strong>, and export it as a zip. The formats for Modrinth and CurseForge don&apos;t work here.</li>
+            <li>Keep <code>mods</code> and <code>config</code> ticked, and <code>saves</code> if you want its worlds.</li>
+            <li>In Isopod, click <strong>Add Instance → Import</strong> and choose the file.</li>
+          </ol>
+          <ul>
+            <li>The server gets the instance&apos;s name, icon, Minecraft version, mod loader, mods and configs. Resource packs, shaders, screenshots, logs and the game&apos;s own settings aren&apos;t imported.</li>
+            <li>Mods that only work in the game, such as Sodium, Iris and OptiFine, are turned off, unless another mod needs them. Isopod can miss one. If the server crashes because of a mod, turn it off in the <strong>Mods</strong> tab.</li>
+            <li>The server uses the world played last. If there are several, the <strong>World</strong> tab has the others.</li>
+            <li>Players need the same mods in their game, so they can keep using the instance.</li>
+          </ul>
+          <h3>What an Isopod export brings along</h3>
           <p>
             An export can come from anyone, so Isopod doesn&apos;t run its <code>docker-compose.yml</code> as-is. It builds a new one the way it builds any server and copies over only these settings:
           </p>
