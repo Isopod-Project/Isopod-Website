@@ -749,18 +749,29 @@ services:
               Open <a href="#/wiki/app-settings/curseforge">Settings → CurseForge</a>, paste the key and click <strong>Save</strong>. For scripted installs, you can set <code>CURSEFORGE_API_KEY</code> instead.
             </li>
             <li>
-              <strong>Create the server.</strong> Click <strong>Add Instance</strong>, open the <strong>CurseForge</strong> tab, search for a pack, and click it. The newest release is selected for you, or pick another version from the list. Name the server, continue, and start it.
+              <strong>Create the server.</strong> Click <strong>Add Instance</strong>, open the <strong>CurseForge</strong> tab, search for a pack, and click it. The newest release is selected for you, or pick another version from the list. The note under the version says whether Isopod installs the pack&apos;s server pack or the client pack. Name the server, continue, and start it.
             </li>
           </ol>
           <p>
-            The first start downloads the pack and all of its mods, so it can take several minutes. Follow it in the <strong>Logs</strong> tab. The Minecraft version, loader, and Java version all come from the pack, and well-known client-only mods (shaders, minimaps, menu mods, and similar) are skipped so they do not crash the server.
+            The first start downloads the pack and all of its mods, so it can take several minutes. Follow it in the <strong>Logs</strong> tab. The Minecraft version, loader, and Java version all come from the pack.
+          </p>
+          <p>
+            <strong>Server packs.</strong> Many authors publish a server pack next to the pack players install, the client pack. It has no client-only mods, and its settings are made for a server. Isopod uses it when there is one. It takes the mods and configs from it, but not the start scripts, installers and player lists. If the server already has a <code>server.properties</code>, an icon or a world, that stays.
+          </p>
+          <p>
+            Isopod uses the client pack instead, without well-known client-only mods (shaders, minimaps, menu mods, and similar), if there is no server pack, if its author only allows downloading it with the CurseForge app, if it only has a script or some of the mods, or if it can&apos;t be downloaded or read. The <strong>Mods</strong> tab shows which of the two a server was installed from, and why.
+          </p>
+          <p>
+            <strong>Changing the version.</strong> Open the new version under <strong>Files</strong> on the pack&apos;s CurseForge page and copy the number at the end of the address. Set <code>CF_FILE_ID</code> to it under <strong>Edit → Configuration → Advanced: environment variables</strong>, save, and start the server. The old version&apos;s files are replaced. Mods you added stay, and so do mods you turned off or on. A server on the client pack stays on it, also if it was created before Isopod used server packs. Create a new server to change that.
           </p>
           <Table
             headers={['Problem', 'What it means']}
             rows={[
               ['Add your CurseForge API key in Settings → CurseForge.', 'Use the button to open the CurseForge tab and save a key.'],
               ['CurseForge rejected the API key. Check it in Settings → CurseForge.', 'Use the button to open the CurseForge tab. Copy the full key from the console and save it again.'],
-              ['The server stops while installing the pack', 'Some pack authors block downloads outside the CurseForge app, so Isopod cannot install them. The server log names the mod that failed.']
+              ['The server stops while installing the pack', 'Some pack authors block downloads outside the CurseForge app, so Isopod cannot install them. The server log names the mod that failed.'],
+              ['This pack\'s server pack doesn\'t contain its mods.', 'It only has a script that downloads them. Isopod uses the client pack.'],
+              ['CurseForge didn\'t answer, or refused the API key, so the modpack can\'t be installed.', 'Nothing was changed. Check the key in Settings → CurseForge, or start the server again later.']
             ]}
           />
           <Callout type="note">
