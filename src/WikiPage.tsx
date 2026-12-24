@@ -601,7 +601,7 @@ services:
       title: 'Creating & Managing Instances',
       category: 'Servers',
       summary: "Create servers, organize them in groups, and use the side panel and right-click menu.",
-      sections: [{ id: 'create-instance', title: 'Creating a New Instance' }, { id: 'manage-instances', title: 'Managing Existing Instances' }, { id: 'import-modpacks', title: 'Importing & Modpacks' }, { id: 'curseforge-modpacks', title: 'CurseForge Modpacks' }, { id: 'groups', title: 'Groups' }, { id: 'context-menu', title: 'Right-Click Menu' }, { id: 'saving', title: 'Saving in the Edit Window' }],
+      sections: [{ id: 'create-instance', title: 'Creating a New Instance' }, { id: 'manage-instances', title: 'Managing Existing Instances' }, { id: 'import-modpacks', title: 'Importing & Modpacks' }, { id: 'curseforge-modpacks', title: 'CurseForge Modpacks' }, { id: 'groups', title: 'Groups' }, { id: 'context-menu', title: 'Right-Click Menu' }, { id: 'saving', title: 'Saving in the Edit Window' }, { id: 'notes', title: 'Notes' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -811,11 +811,28 @@ services:
           <ul>
             <li><strong>Mods and Backups tabs:</strong> Changes apply right away. There is nothing to save.</li>
             <li><strong>User Management:</strong> Player changes and the Whitelist switch are saved with <strong>Save User Configuration</strong>; <strong>Discard Changes</strong> undoes them.</li>
+            <li><strong>Notes</strong> save by themselves while you type.</li>
             <li><strong>Everything else</strong> (version, loader, world, configuration) waits for <strong>Save Changes</strong>. The sidebar shows <strong>Unsaved Changes</strong> while something is waiting.</li>
             <li>Closing the window with anything unsaved asks <strong>Discard N unsaved changes?</strong> Choose <strong>Keep editing</strong> to go back and save.</li>
           </ul>
           <Callout type="tip">
             Press <strong>Esc</strong> or click the dimmed area outside a window to close it. Unsaved changes are still asked about first. On the Files and Mods tabs, <strong>Esc</strong> first cancels a rename or clears the selection; press it again to close. The Add Instance window closes with <strong>Esc</strong> but not with a click outside, so a stray click doesn&apos;t lose what you entered.
+          </Callout>
+
+          <h2 id="notes">
+            <FileCode /> 8. Notes
+          </h2>
+          <p>
+            The <strong>Notes</strong> tab in a server&apos;s Edit window is for whoever looks after the server: what&apos;s planned, how it&apos;s set up, what changed. Players can&apos;t see it.
+          </p>
+          <ul>
+            <li><strong>Write:</strong> Notes save by themselves about a second after you stop typing, and when you close the window. <code>Ctrl + S</code> (<code>Cmd + S</code> on a Mac) saves right away. Empty notes offer a setup checklist, a mod changelog and rules to start with.</li>
+            <li><strong>Preview:</strong> Shows Markdown formatted: headings, lists, checkboxes (<code>- [ ]</code>), tables, code and links. HTML is shown as text, and pictures as links.</li>
+            <li>If the same notes were changed in another window, Isopod asks which ones to keep.</li>
+            <li>If saving fails, the tab says why. Your text stays there until you close the page.</li>
+          </ul>
+          <Callout type="note">
+            Notes are the file <code>notes.md</code> in the server&apos;s folder, up to 100,000 characters. Duplicates have a copy, and so do exports unless you turn off <strong>Configurations &amp; Settings</strong>. Check your notes before you share an export.
           </Callout>
         </div>
       )
