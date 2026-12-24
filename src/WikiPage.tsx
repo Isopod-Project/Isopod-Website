@@ -1792,8 +1792,8 @@ services:
             <li><strong>Start and stop:</strong> Start, stop, restart and force kill the server.</li>
             <li><strong>Console and players:</strong> Read the console, run any command, and manage Minecraft operators, the whitelist and bans.</li>
             <li><strong>Files:</strong> View, download, edit, upload and delete everything in the server&apos;s <code>data</code> folder.</li>
-            <li><strong>Backups:</strong> Make, download, restore and delete backups. Restoring one while the server runs also needs <strong>Start and stop</strong>.</li>
-            <li><strong>Settings and mods:</strong> Change the version, loader, settings, mods, icon, notes and notifications.</li>
+            <li><strong>Backups:</strong> Make, restore and delete backups. Downloading one also needs <strong>Files</strong>, because it can have the server&apos;s passwords in it. Restoring one while the server runs also needs <strong>Start and stop</strong>.</li>
+            <li><strong>Settings and mods:</strong> Change the version, loader, settings, mods, icon, notes and notifications. Restarting the server to apply them also needs <strong>Start and stop</strong>.</li>
           </ul>
           <p>
             Schedules can restart a server and run commands, so they need both <strong>Start and stop</strong> and <strong>Console and players</strong>.
