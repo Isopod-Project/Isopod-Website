@@ -1617,6 +1617,59 @@ services:
       )
     },
     {
+      id: 'schedules',
+      title: 'Schedules',
+      category: 'Servers',
+      summary: "Restart, stop or start servers and run console commands at set times.",
+      sections: [{ id: 'new-schedule', title: 'Adding a Schedule' }, { id: 'warn-players', title: 'Warning Players Before a Restart' }, { id: 'skipped', title: 'When a Schedule Is Skipped' }],
+      content: () => (
+        <div>
+          <div className="badge badge-accent mb-4">
+            <RefreshCw className="h-3 w-3" /> Schedules
+          </div>
+          <h1>Schedules</h1>
+          <p className="lead">
+            The <strong>Schedules</strong> tab in the instance editor restarts, stops or starts a server, or runs a console command, at set times. Schedules only work while Isopod is running.
+          </p>
+
+          <h2 id="new-schedule">
+            <RefreshCw /> Adding a Schedule
+          </h2>
+          <p>Press <strong>New Schedule</strong>, then choose:</p>
+          <ul>
+            <li><strong>Action:</strong> Restart, stop or start the server, or <strong>Run a console command</strong> such as <code>save-all</code>.</li>
+            <li><strong>For:</strong> This server, or <strong>All servers</strong>. Restarts, stops and starts of all servers go one after another.</li>
+            <li><strong>When:</strong> At a time of day on the days you pick, every so many minutes, hours or days, or a cron expression such as <code>0 */6 * * *</code> (every 6 hours, on the hour). The form shows the next times it would run.</li>
+            <li><strong>Time zone:</strong> Your browser&apos;s, unless you choose another.</li>
+          </ul>
+          <p>
+            Each schedule in the list shows when it runs next and how it went last time, with the server&apos;s answer to a command. The switch turns it off without deleting it. Duplicated and imported servers keep their schedules, but turned off.
+          </p>
+
+          <h2 id="warn-players">
+            <Server /> Warning Players Before a Restart
+          </h2>
+          <ol>
+            <li>Add a restart, for example every day at 4:00.</li>
+            <li>Add a second schedule for 3:55 with the command <code>say Restarting in 5 minutes</code>.</li>
+          </ol>
+
+          <h2 id="skipped">
+            <RefreshCw /> When a Schedule Is Skipped
+          </h2>
+          <ul>
+            <li>A restart, a stop or a command is skipped if the server isn&apos;t running, and a start if it already is.</li>
+            <li>Commands are skipped while the server sleeps because nobody is playing.</li>
+            <li>If the server is busy, for example with an export, the schedule waits for up to 5 minutes.</li>
+            <li>A schedule that is more than 5 minutes late, because Isopod wasn&apos;t running, waits for its next time. A nightly restart never comes in the middle of the day.</li>
+          </ul>
+          <Callout type="tip">
+            For world backups, use the schedule in the <strong>Backups</strong> tab instead.
+          </Callout>
+        </div>
+      )
+    },
+    {
       id: 'players-access',
       title: 'Players, Whitelist & Operators',
       category: 'Mods & Players',
