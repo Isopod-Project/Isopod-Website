@@ -957,7 +957,7 @@ services:
             ]}
           />
           <p>
-            Isopod stops a server that crashes 3 times within 2 minutes, whatever this is set to. See <a href="#/wiki/crashes">Crashes &amp; Auto-Restart</a>.
+            Unless this is set to Never, Isopod stops a server that crashes 3 times within 2 minutes, or fails to start 3 times in a row. See <a href="#/wiki/crashes">Crashes &amp; Auto-Restart</a>.
           </p>
 
           <h2 id="sleep">
@@ -1381,6 +1381,7 @@ services:
           </h2>
           <ul>
             <li>Its tile shows a red <strong>Crashed (Code: X)</strong> badge, or <strong>Out of memory</strong> when it ran out of RAM: Docker killed it, or its log ends in <code>java.lang.OutOfMemoryError</code>. The banner points to <a href="#/wiki/server-tuning/memory">Edit → Configuration</a> to increase RAM.</li>
+            <li><strong>Failed to start</strong> means the server stopped by itself before it had finished starting, without an error code. Forge does that when a mod is missing or doesn&apos;t fit. The last log lines in the crash report usually say which one.</li>
             <li>The side panel explains what happened, with <strong>View Crash Report</strong> and <strong>Dismiss</strong>.</li>
             <li>A server that crashed and came back on its own shows an amber note until you dismiss it or start it yourself.</li>
           </ul>
@@ -1392,7 +1393,7 @@ services:
             <strong>Restart automatically</strong> in the Configuration tab decides what happens after a crash: <strong>Always</strong> (the default), <strong>Only after a crash</strong>, or <strong>Never</strong>. See <a href="#/wiki/server-tuning/restart-policy">Restart Automatically</a>.
           </p>
           <p>
-            Docker waits a little longer before each quick restart. If a server still crashes <strong>3 times within 2 minutes</strong>, Isopod stops it so a broken mod or world can&apos;t restart it forever, and the side panel says <strong>Crash loop stopped</strong>. If those crashes were caused by running out of memory, it reads <strong>Out of memory · Crash loop stopped</strong>. Give the affected server more RAM under <strong>Edit → Configuration</strong> if the host has room, or run fewer servers at once. A final <code>RCON Client shutting down</code> line in the server log is normal after a player poll and does not mean Isopod stopped the server. Fix the problem, then press <strong>Start</strong>.
+            Docker waits a little longer before each quick restart. If a server still crashes <strong>3 times within 2 minutes</strong>, or <strong>fails to start 3 times in a row</strong>, Isopod stops it so a broken mod or world can&apos;t restart it forever, and the side panel says <strong>Crash loop stopped</strong>. If those crashes were caused by running out of memory, it reads <strong>Out of memory · Crash loop stopped</strong>. Give the affected server more RAM under <strong>Edit → Configuration</strong> if the host has room, or run fewer servers at once. A final <code>RCON Client shutting down</code> line in the server log is normal after a player poll and does not mean Isopod stopped the server. Fix the problem, then press <strong>Start</strong>.
           </p>
 
           <h2 id="crash-report">
