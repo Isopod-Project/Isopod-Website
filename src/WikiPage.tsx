@@ -933,8 +933,8 @@ services:
       id: 'server-tuning',
       title: 'Server Configuration & Tuning',
       category: 'Servers',
-      summary: "The Configuration tab: auto-restart, sleep when empty, memory, and raw environment variables.",
-      sections: [{ id: 'restart-policy', title: 'Restart Automatically' }, { id: 'sleep', title: 'Sleep When Empty' }, { id: 'memory', title: 'Memory' }, { id: 'server-settings', title: 'server.properties' }, { id: 'raw-environment', title: 'Raw Environment Variables' }],
+      summary: "The Configuration tab: auto-restart, sleep when empty, memory, Java launch options, and raw environment variables.",
+      sections: [{ id: 'restart-policy', title: 'Restart Automatically' }, { id: 'sleep', title: 'Sleep When Empty' }, { id: 'memory', title: 'Memory' }, { id: 'java-options', title: 'Java Launch Options' }, { id: 'server-settings', title: 'server.properties' }, { id: 'raw-environment', title: 'Raw Environment Variables' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -992,6 +992,28 @@ services:
           <ul>
             <li><code>MEMORY</code> sets the Java heap. The server uses 10-30% more than that in total, which is normal. See <a href="#/wiki/monitoring/resource-usage">Resource Usage</a>.</li>
           </ul>
+
+          <h2 id="java-options">
+            <Sliders /> Java Launch Options
+          </h2>
+          <p>
+            <strong>Java launch options</strong> change how Java runs the server. They take effect the next time it starts. Bedrock servers don&apos;t have them.
+          </p>
+          <Table
+            headers={['Preset', 'What it does']}
+            rows={[
+              ['Default', 'Java\'s own settings. Fine for most servers.'],
+              ['Aikar\'s Flags (high performance)', 'Well-known settings for fewer and shorter lag spikes on busy or modded servers. The server takes all of its initial RAM as soon as it starts.'],
+              ['Low RAM', 'Starts with 512M unless you chose an Initial RAM, uses Java\'s simplest memory cleanup, and can give some memory back later. Lag spikes can get longer, so it suits small servers.']
+            ]}
+          />
+          <ul>
+            <li><strong>Initial RAM:</strong> What the server starts with. It grows up to the <strong>RAM</strong> above it when needed. Leave it empty to start with all of it.</li>
+            <li><strong>Custom Java arguments:</strong> Added after the preset&apos;s, separated by spaces, such as <code>-XX:+UseZGC</code>. Quotes don&apos;t work, so an argument can&apos;t contain a space.</li>
+          </ul>
+          <Callout type="warning">
+            A wrong argument can keep the server from starting. The <a href="#/wiki/console-rcon">Console</a> then says which one. Isopod refuses the ones that are sure to, such as a second garbage collector next to a preset&apos;s. It also refuses <code>-Xmx</code> and <code>-Xms</code>: set RAM and Initial RAM instead, because the server&apos;s memory limit follows those.
+          </Callout>
 
           <h2 id="server-settings">
             <Settings /> server.properties
