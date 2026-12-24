@@ -1501,8 +1501,8 @@ services:
       id: 'world-settings',
       title: 'World Settings',
       category: 'Servers',
-      summary: "Seed, level type, and structures.",
-      sections: [{ id: 'world-generation', title: 'World Generation Options' }],
+      summary: "Worlds, datapacks, seed, level type, and structures.",
+      sections: [{ id: 'worlds', title: 'Worlds' }, { id: 'reset', title: 'Resetting The Nether or The End' }, { id: 'datapacks', title: 'Datapacks' }, { id: 'world-generation', title: 'World Generation Options' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -1510,8 +1510,44 @@ services:
           </div>
           <h1>World Settings</h1>
           <p className="lead">
-            The <strong>World</strong> tab controls how your server&apos;s world is generated. Most changes need a server restart.
+            The <strong>World</strong> tab lists your server&apos;s worlds and their datapacks, and controls how a new world is generated.
           </p>
+
+          <h2 id="worlds">
+            <Globe /> Worlds
+          </h2>
+          <p>Each world shows its size, Minecraft version, and when it was last saved. <strong>In use</strong> marks the one the server plays.</p>
+          <ul>
+            <li><strong>Export:</strong> Downloads the world as a <code>.zip</code> (<code>.mcworld</code> on Bedrock), also while the server runs.</li>
+            <li><strong>Duplicate:</strong> Copies the world under a new name in the same server.</li>
+            <li><strong>World Name:</strong> To switch to another world, enter its name under World Settings, save, and restart the server. If no world has that name, the server makes a new one. The others stay.</li>
+          </ul>
+
+          <h2 id="reset">
+            <RefreshCw /> Resetting The Nether or The End
+          </h2>
+          <p>
+            Stop the server and click <strong>Reset</strong> next to the dimension. It&apos;s deleted, and the server makes it anew with the same seed at its next start. Resetting The End brings the dragon back. The Overworld stays as it is.
+          </p>
+          <p>
+            Isopod takes a <a href="#/wiki/backups/snapshots">snapshot</a> first, unless snapshots are turned off for the server. Bedrock servers can&apos;t reset single dimensions.
+          </p>
+          <Callout type="warning">
+            Everything built or stored in that dimension is deleted. Ask players to leave it first: someone who logged out there comes back at the same spot, which can be inside a wall.
+          </Callout>
+
+          <h2 id="datapacks">
+            <Archive /> Datapacks
+          </h2>
+          <p>Datapacks belong to a world. They need a Java server with Minecraft 1.13 or newer.</p>
+          <ul>
+            <li><strong>Add:</strong> Drop a <code>.zip</code> file or a folder on the list, or use <strong>Add File</strong> or <strong>Add Folder</strong>. <strong>Browse Modrinth</strong> finds datapacks for your Minecraft version and also installs the ones they require.</li>
+            <li><strong>Turn on and off:</strong> Use the switch while the server is online or stopped. It doesn&apos;t work while the server starts or sleeps.</li>
+            <li><strong>Biomes, structures, and dimensions:</strong> These datapacks need a restart and only change land nobody has visited yet. For a whole world made with them, enter a new World Name, save, add the datapack to the new world in the list, then start the server.</li>
+          </ul>
+          <Callout type="warning">
+            Deleting a datapack or turning it off can remove the blocks and items it added.
+          </Callout>
 
           <h2 id="world-generation">
             <Globe /> World Generation Options
@@ -1523,7 +1559,7 @@ services:
           </ul>
           <p>Set difficulty and game mode in <a href="#/wiki/server-settings">Server Settings</a>.</p>
           <Callout type="tip">
-            Seed and Level Type only apply when a world is first created. To regenerate with new settings, delete the <code>world</code> folder from the instance&apos;s Files tab, then restart the server.
+            These settings only count when a world is made. To get a new world with them, enter a World Name that isn&apos;t used yet, save, and restart the server.
           </Callout>
         </div>
       )
