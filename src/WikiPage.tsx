@@ -1742,6 +1742,84 @@ services:
       )
     },
     {
+      id: 'api-tokens',
+      title: 'API Tokens',
+      category: 'Dashboard',
+      summary: "Let scripts, bots and home automation use Isopod with a token instead of your password.",
+      sections: [{ id: 'create', title: 'Creating a Token' }, { id: 'permissions', title: 'Permissions' }, { id: 'requests', title: 'Sending Requests' }, { id: 'revoke', title: 'Revoking a Token' }, { id: 'problems', title: 'When a Request Is Refused' }],
+      content: () => (
+        <div>
+          <div className="badge badge-accent mb-4">
+            <ShieldCheck className="h-3 w-3" /> Automation
+          </div>
+          <h1>API Tokens</h1>
+          <p className="lead">
+            Scripts, Discord bots and home automation can use Isopod with an API token instead of your password. Each token only does what you allow it.
+          </p>
+
+          <h2 id="create">
+            <ShieldCheck /> Creating a Token
+          </h2>
+          <ol>
+            <li>Open <strong>Settings &rarr; API Tokens</strong> and enter a name, such as what will use the token.</li>
+            <li>Choose what the token can do and press <strong>Create Token</strong>.</li>
+            <li>Copy the token. Isopod never shows it again.</li>
+          </ol>
+          <Callout type="warning">
+            Keep a token as safe as a password. Without HTTPS, others on your network could read it on its way to Isopod.
+          </Callout>
+
+          <h2 id="permissions">
+            <ShieldCheck /> Permissions
+          </h2>
+          <ul>
+            <li><strong>Read status:</strong> List the servers, and see their status, players, addresses and resource usage. The status includes your public IP address.</li>
+            <li><strong>Start and stop:</strong> Start, stop and restart servers.</li>
+            <li><strong>Run commands:</strong> Run any console command and read the console. This is powerful: it can make anyone an operator, or stop a server with <code>stop</code>.</li>
+          </ul>
+          <p>
+            A token works for all servers. It can&apos;t open files, settings or backups, and it can&apos;t make other tokens.
+          </p>
+
+          <h2 id="requests">
+            <Terminal /> Sending Requests
+          </h2>
+          <p>
+            Send the token in the <code>Authorization</code> header of each request. A server&apos;s <code>id</code> is in the list of servers.
+          </p>
+          <CodeBlock language="bash" code={`# List the servers
+curl -H "Authorization: Bearer isopod_..." http://<host>:8000/api/instances
+
+# Restart one
+curl -X POST -H "Authorization: Bearer isopod_..." http://<host>:8000/api/instances/<id>/restart
+
+# Run a command
+curl -H "Authorization: Bearer isopod_..." -H "Content-Type: application/json" -d '{"command":"say Hello"}' http://<host>:8000/api/instances/<id>/command`} />
+          <ul>
+            <li><strong>Read status:</strong> <code>GET /api/instances</code>, <code>GET /api/instances/&lt;id&gt;/status</code>, <code>/players</code> and <code>/disk</code>, <code>GET /api/resources</code>, <code>GET /api/system/disk</code> and <code>GET /api/system/info</code></li>
+            <li><strong>Start and stop:</strong> <code>POST /api/instances/&lt;id&gt;/start</code>, <code>/stop</code> and <code>/restart</code></li>
+            <li><strong>Run commands:</strong> <code>POST /api/instances/&lt;id&gt;/command</code>, and <code>GET /api/instances/&lt;id&gt;/console/stream</code> for the console as server-sent events</li>
+          </ul>
+
+          <h2 id="revoke">
+            <ShieldCheck /> Revoking a Token
+          </h2>
+          <p>
+            Press <strong>Revoke</strong> next to it in <strong>Settings &rarr; API Tokens</strong>. Whatever uses it stops working right away. The list says when each token was last used. Changing your password doesn&apos;t revoke tokens, but resetting a forgotten password does.
+          </p>
+
+          <h2 id="problems">
+            <ShieldCheck /> When a Request Is Refused
+          </h2>
+          <ul>
+            <li><strong>401:</strong> The token isn&apos;t valid. It may have been revoked, or not copied completely.</li>
+            <li><strong>403:</strong> The token isn&apos;t allowed to do that. The answer names the missing permission. A token&apos;s permissions can&apos;t be changed, so make a new one.</li>
+            <li><strong>409:</strong> The server is busy, for example with a restart. Try again in a moment.</li>
+          </ul>
+        </div>
+      )
+    },
+    {
       id: 'app-settings',
       title: 'Dashboard Settings',
       category: 'Dashboard',
