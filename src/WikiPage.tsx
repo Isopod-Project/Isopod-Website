@@ -825,7 +825,7 @@ services:
       title: 'Mods & Resource Packs (Modrinth)',
       category: 'Mods & Players',
       summary: "Install mods and plugins from Modrinth, manage several at once, and serve resource packs.",
-      sections: [{ id: 'installing-mods', title: 'Installing Mods' }, { id: 'managing-mods', title: 'Managing Installed Mods' }, { id: 'multi-select', title: 'Selecting Multiple Mods' }, { id: 'modpack-mods', title: 'Modpack Mods' }, { id: 'plugins', title: 'Plugins' }, { id: 'resource-packs', title: 'Server Resource Packs' }],
+      sections: [{ id: 'installing-mods', title: 'Installing Mods' }, { id: 'managing-mods', title: 'Managing Installed Mods' }, { id: 'mod-updates', title: 'Updating Mods' }, { id: 'multi-select', title: 'Selecting Multiple Mods' }, { id: 'modpack-mods', title: 'Modpack Mods' }, { id: 'plugins', title: 'Plugins' }, { id: 'resource-packs', title: 'Server Resource Packs' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -876,7 +876,24 @@ services:
             <li><strong>Enable / Disable:</strong> Double-click a mod, or select it and use the buttons, to turn it off without deleting its configuration files (Isopod renames <code>.jar</code> to <code>.jar.disabled</code>).</li>
             <li><strong>Remove:</strong> Delete unwanted mods cleanly from the <code>mods/</code> directory.</li>
             <li><strong>Direct Jar Upload:</strong> Have a custom private mod? Upload your <code>.jar</code> in the Mods tab, or drop it into the instance&apos;s <code>mods/</code> folder with the File Manager.</li>
-            <li><strong>Check for Updates:</strong> Downloads any configured mods that are missing from disk and reports which ones it fetched or couldn&apos;t. It doesn&apos;t update mods that are already installed yet.</li>
+            <li><strong>Check for Updates:</strong> Downloads any configured mods that are missing and looks for newer versions of the installed ones. See <a href="#/wiki/mod-management/mod-updates">Updating Mods</a>.</li>
+          </ul>
+
+          <h2 id="mod-updates">🔄 Updating Mods</h2>
+          <ol>
+            <li>In a server&apos;s Edit window, open <strong>Mods</strong> and click <strong>Check for Updates</strong>. On Paper, Purpur, Spigot and Folia the tab is called <strong>Plugins</strong>.</li>
+            <li>The window lists every mod with a newer version for the server&apos;s Minecraft version and loader. <strong>What&apos;s New</strong> shows what changed. It also says which other mods an update brings along, and which of your mods it doesn&apos;t work with.</li>
+            <li>Untick what you don&apos;t want, then click <strong>Update All</strong> or <strong>Update Selected</strong>.</li>
+            <li>If the server is running, restart it to load the new versions.</li>
+          </ol>
+          <p>
+            Isopod takes a snapshot first, unless you turned those off, and downloads the new files before it touches the old ones. If a download fails, that mod stays as it is and the others are still updated.
+          </p>
+          <ul>
+            <li>Mods you uploaded yourself are found too, if they&apos;re on Modrinth. CurseForge mods are checked if you installed them through Isopod and it has your API key.</li>
+            <li><strong>Not checked</strong> lists the mods Isopod can&apos;t look up, and why. Mods that belong to a modpack are left alone: update the pack instead.</li>
+            <li>Mods from <strong>Download Mods</strong> also update themselves each time the server starts. Mods you uploaded, mods that are turned off, and mods held at a version by a crash rollback only change when you update them here.</li>
+            <li>On Mohist, Youer and Ketting this covers the mods. To update a plugin, install it again under <strong>Plugins</strong>.</li>
           </ul>
 
           <h2 id="multi-select">🧩 Selecting Multiple Mods</h2>
