@@ -755,12 +755,16 @@ services:
           <p>
             The first start downloads the pack and all of its mods, so it can take several minutes. Follow it in the <strong>Logs</strong> tab. The Minecraft version, loader, and Java version all come from the pack, and well-known client-only mods (shaders, minimaps, menu mods, and similar) are skipped so they do not crash the server.
           </p>
+          <p>
+            <strong>Feed The Beast (FTB) packs</strong> are on CurseForge too, published by FTB itself: StoneBlock 4, OceanBlock 2, FTB Evolution, FTB Skies 2, the Direwolf20 packs, and older ones like Infinity Evolved. Type <code>FTB</code> in the search to list them. The few packs that are only in the FTB App cannot be installed.
+          </p>
           <Table
             headers={['Problem', 'What it means']}
             rows={[
               ['Add your CurseForge API key in Settings → CurseForge.', 'Use the button to open the CurseForge tab and save a key.'],
               ['CurseForge rejected the API key. Check it in Settings → CurseForge.', 'Use the button to open the CurseForge tab. Copy the full key from the console and save it again.'],
-              ['The server stops while installing the pack', 'Some pack authors block downloads outside the CurseForge app, so Isopod cannot install them. The server log names the mod that failed.']
+              ['The server stops while installing the pack', 'Some pack authors block downloads outside the CurseForge app, so Isopod cannot install them. The server log names the mod that failed.'],
+              ['The server stops because a mod requires konkrete', 'Older versions of Isopod left that library out. New servers get it. On an older server, add Konkrete from the Mods tab, or create the server again.']
             ]}
           />
           <Callout type="note">
