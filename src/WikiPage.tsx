@@ -601,7 +601,7 @@ services:
       title: 'Creating & Managing Instances',
       category: 'Servers',
       summary: "Create servers, organize them in groups, and use the side panel and right-click menu.",
-      sections: [{ id: 'create-instance', title: 'Creating a New Instance' }, { id: 'manage-instances', title: 'Managing Existing Instances' }, { id: 'import-modpacks', title: 'Importing & Modpacks' }, { id: 'curseforge-modpacks', title: 'CurseForge Modpacks' }, { id: 'groups', title: 'Groups' }, { id: 'context-menu', title: 'Right-Click Menu' }, { id: 'saving', title: 'Saving in the Edit Window' }],
+      sections: [{ id: 'create-instance', title: 'Creating a New Instance' }, { id: 'manage-instances', title: 'Managing Existing Instances' }, { id: 'import-modpacks', title: 'Importing & Modpacks' }, { id: 'curseforge-modpacks', title: 'CurseForge Modpacks' }, { id: 'technic-modpacks', title: 'Technic Modpacks' }, { id: 'groups', title: 'Groups' }, { id: 'context-menu', title: 'Right-Click Menu' }, { id: 'saving', title: 'Saving in the Edit Window' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -697,17 +697,18 @@ services:
             <Box /> 3. Importing &amp; Modpacks
           </h2>
           <p>
-            The <strong>New Instance</strong> window has four server types in its left sidebar:
+            The <strong>New Instance</strong> window has five server types in its left sidebar:
           </p>
           <ul>
             <li><strong>Custom:</strong> Build a server from scratch by choosing a Minecraft version and loader.</li>
             <li><strong>Import:</strong> Upload an Isopod server export (<code>.zip</code>) or a Minecraft singleplayer world (a <code>.zip</code> containing <code>level.dat</code>). Isopod extracts it into a new instance and shows upload and extraction progress.</li>
             <li><strong>Modrinth:</strong> Search Modrinth modpacks and pick a pack version. Keep <em>Show only server-side compatible modpacks</em> enabled to hide packs that can&apos;t run on a dedicated server; the results update as soon as you change a filter. Client-only mods inside a pack are excluded automatically, and the pack&apos;s mods are listed in the Mods tab before the server&apos;s first start.</li>
             <li><strong>CurseForge:</strong> Search CurseForge modpacks and pick a pack version. This needs a free API key, see <a href="#/wiki/dashboard-guide/curseforge-modpacks">CurseForge Modpacks</a> below.</li>
+            <li><strong>Technic:</strong> Search Technic modpacks such as Tekkit and Hexxit, see <a href="#/wiki/dashboard-guide/technic-modpacks">Technic Modpacks</a> below.</li>
           </ul>
           <h3>How much RAM a modpack needs</h3>
           <p>
-            Pick a Modrinth or CurseForge version to fill in RAM. Isopod uses the pack&apos;s recommendation when available. Otherwise it counts server-side mods and suggests 3G for fewer than 50, 4G for 50–149, 6G for 150–299 and 8G for 300 or more. The line under RAM explains the suggestion. If you set RAM yourself, switching packs keeps your value. Click the suggestion button (for example, <strong>Use 6G</strong>) to apply it.
+            Pick a Modrinth, CurseForge or Technic version to fill in RAM. Isopod uses the pack&apos;s recommendation when available. Otherwise it counts server-side mods and suggests 3G for fewer than 50, 4G for 50–149, 6G for 150–299 and 8G for 300 or more. The line under RAM explains the suggestion. If you set RAM yourself, switching packs keeps your value. Click the suggestion button (for example, <strong>Use 6G</strong>) to apply it.
           </p>
           <p>
             Isopod caps the suggestion at Docker&apos;s total memory minus 2 GB to leave room for Java outside the heap and for Isopod. A yellow warning appears when the pack needs more. For large packs such as All the Mods, you can raise the VM&apos;s memory limit on macOS or Windows under Docker Desktop → Settings → Resources → Memory.
@@ -770,8 +771,31 @@ services:
             Keep your key private. Isopod only sends it to <code>api.curseforge.com</code> and passes it to the server container as an environment variable. It is not written to the instance&apos;s <code>docker-compose.yml</code>.
           </Callout>
 
+          <h2 id="technic-modpacks">
+            <Box /> 5. Technic Modpacks
+          </h2>
+          <p>
+            Isopod can create a server from Technic packs like Tekkit, Hexxit, Attack of the B-Team and Blightfall. It needs no key or account.
+          </p>
+          <ol>
+            <li>Click <strong>Add Instance</strong> and open the <strong>Technic</strong> tab. It starts with Technic&apos;s own packs and the popular ones. Type a name and press Enter to search for others.</li>
+            <li>Click a pack. Isopod looks into its server pack and shows the Minecraft version and loader it is really for.</li>
+            <li>Check <strong>RAM</strong>, name the server, continue, accept the EULA, and create and start it. The first start downloads the server pack, and the server&apos;s status shows how far it is.</li>
+          </ol>
+          <Table
+            headers={['Problem', 'What it means']}
+            rows={[
+              ['The pack is not listed', 'Only packs with a server pack are, the version that the author made for servers.'],
+              ['This pack\'s server pack has no server jar that Isopod can start.', 'It needs the author\'s own installer or start script.'],
+              ['This pack\'s server pack can\'t be downloaded or read.', 'The author\'s link is broken or leads to a web page.']
+            ]}
+          />
+          <Callout type="note">
+            Players need the same pack in the Technic Launcher. Technic only has the newest version of each pack, and Isopod never changes yours by itself. To update, set <code>ISOPOD_TECHNIC_VERSION</code> in <strong>Edit → Configuration → Advanced: environment variables</strong> to the version on the pack&apos;s Technic page, save, and start the server.
+          </Callout>
+
           <h2 id="groups">
-            <Layers /> 5. Groups
+            <Layers /> 6. Groups
           </h2>
           <p>
             Groups sort your servers into labelled sections on the dashboard, for example &quot;Survival&quot; and &quot;Testing&quot;.
@@ -783,7 +807,7 @@ services:
           </ul>
 
           <h2 id="context-menu">
-            <Sliders /> 6. Right-Click Menu
+            <Sliders /> 7. Right-Click Menu
           </h2>
           <p>
             Right-click a server tile for:
@@ -806,7 +830,7 @@ services:
           </p>
 
           <h2 id="saving">
-            <Settings /> 7. Saving in the Edit Window
+            <Settings /> 8. Saving in the Edit Window
           </h2>
           <ul>
             <li><strong>Mods and Backups tabs:</strong> Changes apply right away. There is nothing to save.</li>
