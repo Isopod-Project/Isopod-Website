@@ -1520,7 +1520,7 @@ services:
           <ul>
             <li><strong>Export:</strong> Downloads the world as a <code>.zip</code> (<code>.mcworld</code> on Bedrock), also while the server runs.</li>
             <li><strong>Duplicate:</strong> Copies the world under a new name in the same server.</li>
-            <li><strong>World Name:</strong> To switch to another world, enter its name under World Settings, save, and restart the server. If no world has that name, the server makes a new one. The others stay.</li>
+            <li><strong>World Name:</strong> To switch to another world, enter its name under World Settings, save, and restart the server. If no world has that name, the server makes a new one. The others stay. An empty name keeps the current world.</li>
           </ul>
 
           <h2 id="reset">
@@ -1543,7 +1543,7 @@ services:
           <ul>
             <li><strong>Add:</strong> Drop a <code>.zip</code> file or a folder on the list, or use <strong>Add File</strong> or <strong>Add Folder</strong>. <strong>Browse Modrinth</strong> finds datapacks for your Minecraft version and also installs the ones they require.</li>
             <li><strong>Turn on and off:</strong> Use the switch while the server is online or stopped. It doesn&apos;t work while the server starts or sleeps.</li>
-            <li><strong>Biomes, structures, and dimensions:</strong> These datapacks need a restart and only change land nobody has visited yet. For a whole world made with them, enter a new World Name, save, add the datapack to the new world in the list, then start the server.</li>
+            <li><strong>Enchantments, biomes, structures, and dimensions:</strong> The server can&apos;t always load these while it runs. If Isopod says so, stop the server, turn the datapack on, and start it again. New biomes and structures only appear in land nobody has visited yet. For a whole world made with them, enter a new World Name, save, add the datapack to the new world in the list, then start the server.</li>
           </ul>
           <Callout type="warning">
             Deleting a datapack or turning it off can remove the blocks and items it added.
