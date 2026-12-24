@@ -1472,6 +1472,7 @@ services:
       summary: "Configure common Minecraft properties before the first boot or on an existing server.",
       sections: [
         { id: 'settings-form', title: 'Change server settings' },
+        { id: 'motd', title: 'MOTD and server icon' },
         { id: 'create-advanced', title: 'Set values before first boot' },
         { id: 'why-env-vars', title: 'How settings survive a restart' },
         { id: 'troubleshooting', title: 'Troubleshooting' }
@@ -1488,6 +1489,16 @@ services:
           </ul>
           <p>Change the fields you need and click <strong>Save</strong> in the editor. If the server is running, Isopod asks whether to apply the changes and restart it.</p>
           <p>If a value you enter isn&apos;t allowed, for example a view distance of 999, the field shows the allowed range and <strong>Save Changes</strong> stays unavailable until you fix it.</p>
+          <h2 id="motd"><Settings /> MOTD and server icon</h2>
+          <p>The MOTD is the message under your server in Minecraft&apos;s server list. Java servers have an editor for it:</p>
+          <ul>
+            <li>Select text and pick a color or a style: bold, italic, underline, strikethrough, or obfuscated. Without a selection, the formatting starts where the cursor is. The eraser clears it.</li>
+            <li>Press Enter for the second line. Minecraft shows two lines at most.</li>
+            <li>The preview shows the server as players see it, apart from the game&apos;s own font.</li>
+            <li>Custom colors work on Paper, Purpur and Folia from Minecraft 1.16 on. Other servers don&apos;t know them, so they aren&apos;t offered there.</li>
+            <li><strong>Change Icon</strong> takes a PNG, JPEG, WebP, GIF, BMP or ICO picture. If it isn&apos;t square, you choose which part to use. Isopod makes it 64×64 and saves it as <code>server-icon.png</code>. <strong>Remove Icon</strong> goes back to Minecraft&apos;s default.</li>
+          </ul>
+          <p>A new MOTD is saved with <strong>Save Changes</strong>, an icon right away. Players see both after the server&apos;s next start.</p>
           <h2 id="create-advanced"><Sliders /> Set values before first boot</h2>
           <p>In <strong>New Instance</strong>, open the Custom, Import, Modrinth, or CurseForge tab and expand <strong>Advanced: server settings</strong>. The same fields are available for your edition. Enter the values you want on first boot. Blank fields use Minecraft&apos;s defaults. A value that isn&apos;t allowed is marked with its range, and <strong>Create Instance</strong> stays unavailable until you fix it.</p>
           <h2 id="why-env-vars"><Settings /> How settings survive a restart</h2>
