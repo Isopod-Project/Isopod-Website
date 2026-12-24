@@ -1638,7 +1638,7 @@ services:
           <ol>
             <li>In Discord, open <strong>Edit Channel &rarr; Integrations &rarr; Webhooks</strong>, make a webhook and copy its URL.</li>
             <li>In Isopod, open <strong>Settings &rarr; Notifications</strong> and paste it.</li>
-            <li>Press <strong>Send Test Notification</strong> and look in the channel, then press <strong>Save</strong>.</li>
+            <li>Press <strong>Send Test Notification</strong> and look in the channel, then press <strong>Save Notifications</strong>.</li>
           </ol>
           <Callout type="warning">
             Anyone with the webhook URL can post in the channel, so keep it to yourself like a password. Isopod never shows it again, and leaves it out of exports and duplicates.
