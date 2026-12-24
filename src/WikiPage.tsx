@@ -201,7 +201,7 @@ export const WikiPage = () => {
           />
 
           <Callout type="note">
-            Isopod leverages the battle-tested <strong>itzg/minecraft-server</strong> image, offering out-of-the-box compatibility with Vanilla, Fabric, Forge, NeoForge, Quilt, Paper, Purpur, Spigot, and Folia. It also runs Mojang&apos;s <strong>Bedrock Dedicated Server</strong> for phone, console, and Windows players, see <a href="#/wiki/bedrock">Bedrock Edition &amp; Cross-play</a>. You can also create a server straight from a Modrinth or CurseForge modpack.
+            Isopod leverages the battle-tested <strong>itzg/minecraft-server</strong> image, offering out-of-the-box compatibility with Vanilla, Fabric, Forge, NeoForge, Quilt, Paper, Purpur, Spigot, Folia, Mohist, Youer, and Ketting. It also runs Mojang&apos;s <strong>Bedrock Dedicated Server</strong> for phone, console, and Windows players, see <a href="#/wiki/bedrock">Bedrock Edition &amp; Cross-play</a>. You can also create a server straight from a Modrinth or CurseForge modpack.
           </Callout>
         </div>
       )
@@ -1139,8 +1139,8 @@ services:
       id: 'versions-loaders',
       title: 'Versions & Server Types',
       category: 'Servers',
-      summary: "Change a server's Minecraft version and server type: Fabric, Forge, NeoForge, Quilt, Paper, Purpur, Spigot, or Folia.",
-      sections: [{ id: 'versions', title: 'Changing the Minecraft Version' }, { id: 'update-world', title: 'Update World Button' }, { id: 'loaders', title: 'Choosing a Server Type' }, { id: 'spigot', title: 'Spigot' }, { id: 'folia', title: 'Folia' }, { id: 'cross-play', title: 'Bedrock Cross-play' }],
+      summary: "Change a server's Minecraft version and server type: Fabric, Forge, NeoForge, Quilt, Paper, Purpur, Spigot, Folia, or a hybrid that runs mods and plugins.",
+      sections: [{ id: 'versions', title: 'Changing the Minecraft Version' }, { id: 'update-world', title: 'Update World Button' }, { id: 'loaders', title: 'Choosing a Server Type' }, { id: 'spigot', title: 'Spigot' }, { id: 'folia', title: 'Folia' }, { id: 'hybrids', title: 'Mods and Plugins Together' }, { id: 'cross-play', title: 'Bedrock Cross-play' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -1188,6 +1188,8 @@ services:
               ['Purpur', 'The same plugins as Paper, plus Purpur-only ones', 'Paper with extra gameplay and config options.'],
               ['Spigot', 'Spigot and Bukkit plugins', 'Built by your server at its first start, see below.'],
               ['Folia', 'Folia-compatible plugins only', 'Very large servers on machines with many CPU cores.'],
+              ['Mohist / Ketting', 'Forge mods and plugins together', 'Best-effort, see below.'],
+              ['Youer', 'NeoForge mods and plugins together', 'Best-effort, see below.'],
               ['Bedrock', 'Add-ons (no Java mods or plugins)', 'Phone, console, and Windows players. See Bedrock Edition.']
             ]}
           />
@@ -1213,6 +1215,22 @@ services:
           </h2>
           <p>
             Folia runs each region of the world on its own thread. Most Paper plugins don&apos;t work on it, so the plugin search only shows plugins marked Folia-compatible. Folia only exists for some Minecraft versions (1.19.4 and newer) and all of its builds are experimental. Isopod warns you when the version you picked has no Folia build.
+          </p>
+
+          <h2 id="hybrids">
+            <Layers /> Mods and Plugins Together
+          </h2>
+          <p>
+            Mohist, Youer, and Ketting are hybrids: servers that run mods and plugins at once. Mohist and Ketting run Forge mods, and Youer runs NeoForge mods.
+          </p>
+          <Callout type="warning">
+            Hybrids are best-effort. Some mods and plugins don&apos;t work on them or break each other, and their authors usually don&apos;t help with problems on a hybrid. Make backups, and use a mod loader or Paper if you only need one kind.
+          </Callout>
+          <p>
+            They&apos;re behind Minecraft. The best supported version is 1.20.1 for Mohist and Ketting, and 1.21.1 for Youer. That&apos;s also the version you get if you pick <strong>latest</strong>. Isopod refuses a version that has no build. On 1.16.5, a new Mohist server can crash once at its first start and then start normally.
+          </p>
+          <p>
+            Their Mods tab has a <strong>Mods | Plugins</strong> switch. Mods work as on any mod server. Under <strong>Plugins</strong>, <strong>Download Plugins</strong> searches Modrinth and also installs the plugins that one requires, and <strong>Add File</strong> takes any plugin <code>.jar</code>. To update a plugin, remove it and install it again. Its folder with settings and data stays.
           </p>
 
           <h2 id="cross-play">
