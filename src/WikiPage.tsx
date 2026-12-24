@@ -1617,6 +1617,62 @@ services:
       )
     },
     {
+      id: 'notifications',
+      title: 'Discord Notifications',
+      category: 'Servers',
+      summary: "Post in a Discord channel when a server starts, comes online, stops or crashes.",
+      sections: [{ id: 'webhook', title: 'Setting Up a Webhook' }, { id: 'per-server', title: 'One Server Differently' }, { id: 'messages', title: 'What the Messages Show' }, { id: 'problems', title: 'When Messages Don’t Arrive' }],
+      content: () => (
+        <div>
+          <div className="badge badge-accent mb-4">
+            <Server className="h-3 w-3" /> Notifications
+          </div>
+          <h1>Discord Notifications</h1>
+          <p className="lead">
+            Isopod can post in a Discord channel when a server starts, comes online, stops or crashes. This only works while Isopod is running.
+          </p>
+
+          <h2 id="webhook">
+            <Server /> Setting Up a Webhook
+          </h2>
+          <ol>
+            <li>In Discord, open <strong>Edit Channel &rarr; Integrations &rarr; Webhooks</strong>, make a webhook and copy its URL.</li>
+            <li>In Isopod, open <strong>Settings &rarr; Notifications</strong> and paste it.</li>
+            <li>Press <strong>Send Test Notification</strong> and look in the channel, then press <strong>Save</strong>.</li>
+          </ol>
+          <Callout type="warning">
+            Anyone with the webhook URL can post in the channel, so keep it to yourself like a password. Isopod never shows it again, and leaves it out of exports and duplicates.
+          </Callout>
+
+          <h2 id="per-server">
+            <Server /> One Server Differently
+          </h2>
+          <p>
+            The <strong>Notifications</strong> tab in the instance editor lets a server use another webhook with its own events, or send nothing. Otherwise it uses the settings for all servers.
+          </p>
+
+          <h2 id="messages">
+            <Server /> What the Messages Show
+          </h2>
+          <ul>
+            <li><strong>Starting and Online:</strong> The version, and the address to join with. Online is sent when players can join.</li>
+            <li><strong>Offline:</strong> How long the server was up. A restart is posted as &ldquo;is restarting&rdquo;.</li>
+            <li><strong>Crashed:</strong> Why, whether the server is being restarted, and the last log lines.</li>
+          </ul>
+          <p>
+            The address is your public IP address. If not everyone in the channel should see it, turn off <strong>Show the server&apos;s address</strong>. Isopod takes passwords and public IP addresses out of the log lines, but player names and chat can be in them. Turn off <strong>Show the last log lines after a crash</strong> to leave them out.
+          </p>
+
+          <h2 id="problems">
+            <RefreshCw /> When Messages Don&apos;t Arrive
+          </h2>
+          <p>
+            Isopod tries again for a short while if Discord can&apos;t be reached. After that, <strong>Notifications</strong> says that the last message wasn&apos;t delivered and why. If the webhook was deleted in Discord, make a new one and paste its URL.
+          </p>
+        </div>
+      )
+    },
+    {
       id: 'players-access',
       title: 'Players, Whitelist & Operators',
       category: 'Mods & Players',
