@@ -1949,6 +1949,7 @@ docker compose up -d --build`} language="bash" />
         { id: 'firewall', title: "Configure Host Firewall" },
         { id: 'public-ip', title: "Find Your Public IP & Share with Friends" },
         { id: 'safe-ports', title: "Which Ports Are Safe to Forward" },
+        { id: 'hostnames', title: "Hostnames: One Port for All Servers" },
       ],
       content: () => (
         <div>
@@ -2068,6 +2069,30 @@ docker compose up -d --build`} language="bash" />
             </tbody>
           </table>
           <p>See <a href="#/wiki/getting-started/server-hardening">How Server Containers Are Locked Down</a> for the limits Isopod applies to each server.</p>
+
+          <h2 id="hostnames"><Globe /> Hostnames: One Port for All Servers</h2>
+          <p>
+            Java players can join each server by a name of its own, like <code>smp.example.com</code>, without a port. All servers then share one port, so you only forward that one. You need a domain.
+          </p>
+          <ol>
+            <li>At your domain&apos;s DNS provider, add an <strong>A</strong> record for each name that points to your public IP address. A single <code>*.example.com</code> record covers them all.</li>
+            <li>In Isopod, open <strong>Settings → Hostnames</strong>, turn on <strong>Use hostnames</strong> and save. The port should be 25565, the one Minecraft uses when players enter none. If a server has it, give that server another port first under <strong>Edit → Configuration</strong>, and restart it.</li>
+            <li>Under <strong>Edit → Configuration</strong>, turn on <strong>Hostname</strong> for each server, enter its name and click <strong>Save Hostname</strong>. It works right away.</li>
+            <li>Forward TCP port 25565 on your router to the computer that runs Isopod.</li>
+          </ol>
+          <ul>
+            <li><strong>Server for any other address</strong> is where players go who enter your IP address or a name that no server has. Choose the server that had port 25565, and its players can keep the address they know. With <strong>None</strong>, they can&apos;t connect.</li>
+            <li>Every server keeps its own port, which works as before.</li>
+            <li>To the server, everyone who joins by hostname has the same IP address. Ban players by name: an IP ban would lock out all of them.</li>
+            <li>Bedrock players, also on servers with cross-play, need the address and port.</li>
+            <li>A copied or imported server starts without a hostname.</li>
+          </ul>
+          <h3>If a hostname doesn&apos;t work</h3>
+          <ul>
+            <li><strong>&quot;Unknown host&quot;:</strong> The DNS record is missing or not known everywhere yet. New records can take a few hours.</li>
+            <li><strong>It works for others but not at home:</strong> Some routers can&apos;t reach their own public address from inside. Use the server&apos;s <strong>LAN</strong> address there.</li>
+            <li><strong>The connection closes at once:</strong> No server has this name. Check the spelling under <strong>Settings → Hostnames</strong>, and that the server is running.</li>
+          </ul>
         </div>
       )
     },
