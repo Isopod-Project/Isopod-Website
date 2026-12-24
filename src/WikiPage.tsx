@@ -721,7 +721,7 @@ services:
           <ul>
             <li>The server gets the instance&apos;s name, icon, Minecraft version, mod loader, mods and configs. Resource packs, shaders, screenshots, logs and the game&apos;s own settings aren&apos;t imported.</li>
             <li>Mods that only work in the game, such as Sodium, Iris and OptiFine, are turned off, unless another mod needs them. Isopod can miss one. If the server crashes because of a mod, turn it off in the <strong>Mods</strong> tab.</li>
-            <li>The server uses the world played last. If there are several, the <strong>World</strong> tab has the others.</li>
+            <li>The server uses the world played last, under the name <code>world</code>. If there are several, the <strong>World</strong> tab has the others.</li>
             <li>Players need the same mods in their game, so they can keep using the instance.</li>
           </ul>
           <h3>What an Isopod export brings along</h3>
