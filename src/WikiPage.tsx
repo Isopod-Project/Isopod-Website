@@ -1139,8 +1139,8 @@ services:
       id: 'versions-loaders',
       title: 'Versions & Server Types',
       category: 'Servers',
-      summary: "Change a server's Minecraft version and server type: Fabric, Forge, NeoForge, Quilt, Paper, Purpur, or Folia.",
-      sections: [{ id: 'versions', title: 'Changing the Minecraft Version' }, { id: 'update-world', title: 'Update World Button' }, { id: 'loaders', title: 'Choosing a Server Type' }, { id: 'folia', title: 'Folia' }, { id: 'cross-play', title: 'Bedrock Cross-play' }],
+      summary: "Change a server's Minecraft version and server type: Fabric, Forge, NeoForge, Quilt, Paper, Purpur, or Folia. Or try Pumpkin, a server written in Rust.",
+      sections: [{ id: 'versions', title: 'Changing the Minecraft Version' }, { id: 'update-world', title: 'Update World Button' }, { id: 'loaders', title: 'Choosing a Server Type' }, { id: 'folia', title: 'Folia' }, { id: 'pumpkin', title: 'Pumpkin' }, { id: 'cross-play', title: 'Bedrock Cross-play' }],
       content: () => (
         <div>
           <div className="badge badge-accent mb-4">
@@ -1187,6 +1187,7 @@ services:
               ['Paper', 'Paper, Spigot, and Bukkit plugins', 'Fast servers with plugins.'],
               ['Purpur', 'The same plugins as Paper, plus Purpur-only ones', 'Paper with extra gameplay and config options.'],
               ['Folia', 'Folia-compatible plugins only', 'Very large servers on machines with many CPU cores.'],
+              ['Pumpkin (experimental)', 'Datapacks only', 'Trying out a new server written in Rust. Not for worlds you can\'t lose.'],
               ['Bedrock', 'Add-ons (no Java mods or plugins)', 'Phone, console, and Windows players. See Bedrock Edition.']
             ]}
           />
@@ -1203,6 +1204,23 @@ services:
           <p>
             Folia runs each region of the world on its own thread. Most Paper plugins don&apos;t work on it, so the plugin search only shows plugins marked Folia-compatible. Folia only exists for some Minecraft versions (1.19.4 and newer) and all of its builds are experimental. Isopod warns you when the version you picked has no Folia build.
           </p>
+
+          <h2 id="pumpkin">
+            <AlertTriangle /> Pumpkin
+          </h2>
+          <p>
+            Pumpkin is a new Minecraft server written in Rust instead of Java. It starts in about a second and uses little memory. Java players join it like any other server.
+          </p>
+          <Callout type="warning">
+            Pumpkin is unfinished: parts of the game are missing or work differently, and an update can break a world. Keep <a href="#/wiki/backups">backups</a>, and don&apos;t use it for a world you can&apos;t lose.
+          </Callout>
+          <ul>
+            <li>Pick <strong>PUMPKIN (EXPERIMENTAL)</strong> when you add an instance. A server can&apos;t be changed to Pumpkin later, or from Pumpkin to something else.</li>
+            <li>The <strong>Versions</strong> tab lists the Minecraft versions that Isopod has a tested Pumpkin for. <strong>Latest</strong> gets the next one with an Isopod update.</li>
+            <li>The console, players, bans, whitelist, backups, datapacks, and Server Settings work as on other servers. The settings file is <code>pumpkin.toml</code>.</li>
+            <li>Java mods, plugins, modpacks, and server resource packs don&apos;t work, so their tabs are hidden.</li>
+            <li>Pumpkin only loads datapacks that are folders. Isopod unpacks the ones you add. A zipped one that came with a world has to be added again.</li>
+          </ul>
 
           <h2 id="cross-play">
             <Globe /> Bedrock Cross-play
