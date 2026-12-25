@@ -1773,8 +1773,13 @@ services:
             <Globe /> Language
           </h2>
           <p>
-            Choose the dashboard&apos;s interface language.
+            The dashboard is available in English and Spanish. Your choice is saved right away and counts for your account only, wherever you log in.
           </p>
+          <ul>
+            <li><strong>Same as the browser</strong> is the default. If Isopod doesn&apos;t have your browser&apos;s language, it shows English.</li>
+            <li>The login page uses the language last chosen in that browser.</li>
+            <li>Some error messages, the release notes, and what Minecraft and its mods write stay in English.</li>
+          </ul>
           <h2 id="appearance">
             <Monitor /> Appearance
           </h2>
