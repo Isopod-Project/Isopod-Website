@@ -357,7 +357,7 @@ sudo bash install-linux.sh`} />
               </p>
               <CodeBlock code="docker compose up -d --build" language="bash" />
               <p>
-                On Linux this uses the host Docker daemon. On a Mac, do the one-time <a href="#/wiki/getting-started/macos">macOS setup</a> first. On Windows you can use the <a href="#/wiki/getting-started/windows">start script</a> instead.
+                On Linux and macOS this uses the host Docker daemon. On a Mac, do the one-time <a href="#/wiki/getting-started/macos">macOS setup</a> first. On Windows you can use the <a href="#/wiki/getting-started/windows">start script</a> instead.
               </p>
             </div>
 
@@ -379,7 +379,7 @@ sudo bash install-linux.sh`} />
           </div>
 
           <p>
-            On Linux, the host&apos;s <code>docker ps</code> lists the server containers. They stay online when you stop, update, or recreate the dashboard. Each server publishes its own free game port.
+            On Linux and macOS, the host&apos;s <code>docker ps</code> lists the server containers. They stay online when you stop, update, or recreate the dashboard. Each server publishes its own free game port.
           </p>
           <p>
             The dashboard has root-equivalent access through the Docker socket. Keep dashboard access private. Server data defaults to <code>/DATA/AppData/isopod/servers</code>. To use a different location, set <code>ISOPOD_SERVERS_DIR</code> in <code>.env</code> to the real, absolute path on the host.
@@ -395,18 +395,18 @@ sudo bash install-linux.sh`} />
 
           <h2 id="macos">🍎 Running on macOS</h2>
           <p>
-            <code>isopod-compose.yml</code> stores data under <code>/DATA/AppData/isopod</code>, a CasaOS path that doesn&apos;t exist on a Mac, so starting it as-is fails with <code>mounts denied</code>. The overlay file <code>docker/isopod-compose.macos.yml</code> swaps in Mac-friendly locations. Create a <code>.env</code> file in the root of your clone once so Docker Compose always loads it:
+            Docker Desktop can only use folders it shares with containers, which is your home folder by default, so put the clone there. In the cloned folder, make a folder for the servers and save where it is. You only do this once:
           </p>
-          <CodeBlock code={`echo "COMPOSE_FILE=isopod-compose.yml:docker/isopod-compose.macos.yml"> .env`} language="bash" />
+          <CodeBlock code={`mkdir -p data/servers\necho "ISOPOD_SERVERS_DIR=$PWD/data/servers" >> .env`} language="bash" />
           <p>
-            From then on, run plain <code>docker compose</code> commands without any <code>-f</code> flags:
+            From then on, run plain <code>docker compose</code> commands in that folder:
           </p>
-          <CodeBlock code={`docker compose up -d --build   # start or update\ndocker compose down            # stop\ndocker compose logs -f         # watch logs`} language="bash" />
+          <CodeBlock code={`docker compose up -d --build   # start or update\ndocker compose down            # stop the dashboard\ndocker compose logs -f         # watch logs`} language="bash" />
           <p>
-            Servers and worlds are stored in <code>data/servers</code> inside your clone. Keep the clone under your home folder, or add its location in Docker Desktop under <strong>Settings &rarr; Resources &rarr; File sharing</strong>.
+            Your servers run next to the dashboard in Docker Desktop, each in its own container. Stopping, updating or recreating the dashboard leaves them running. Quitting Docker Desktop or restarting the Mac stops everything, so stop your servers in the dashboard first.
           </p>
-          <Callout type="warning">
-            Don&apos;t add <code>-f isopod-compose.yml</code> on a Mac. Any <code>-f</code> flag makes Docker Compose ignore the <code>.env</code> setting and skip the overlay, and the start fails with <code>mounts denied</code>.
+          <Callout type="note">
+            <strong>Older Mac installs</strong> have <code>COMPOSE_FILE=isopod-compose.yml:docker/isopod-compose.macos.yml</code> in <code>.env</code>. They keep working, but stopping the dashboard stops their servers too. See the <a href="https://github.com/Isopod-Project/Isopod/blob/main/documentation/everyone/getting-started.md#older-mac-installs">steps to switch</a>, and how to go back. Your worlds stay where they are.
           </Callout>
 
           <h2 id="windows">🪟 Windows Start Script</h2>
@@ -417,7 +417,7 @@ sudo bash install-linux.sh`} />
 
           <h2 id="lifecycle">🔧 Lifecycle Management Commands</h2>
           <p>
-            Use the Compose file from your install for these commands. For the original Docker-in-Docker setup, add <code>-f isopod-compose.yml</code>. On macOS, keep the <code>COMPOSE_FILE</code> setting in <code>.env</code>.
+            Use the Compose file from your install for these commands. For the original Docker-in-Docker setup, add <code>-f isopod-compose.yml</code>. On macOS, keep your <code>.env</code> file.
           </p>
           <Table
             headers={['Action', 'Command', 'Description']}
@@ -1807,7 +1807,7 @@ services:
           <CodeBlock code={`git pull
 docker compose up -d --build`} language="bash" />
           <p>
-            Use the Compose file from your install. For the original Docker-in-Docker setup, add <code>-f isopod-compose.yml</code>. On macOS, keep the <code>COMPOSE_FILE</code> setting in <code>.env</code>.
+            Use the Compose file from your install. For the original Docker-in-Docker setup, add <code>-f isopod-compose.yml</code>. On macOS, keep your <code>.env</code> file.
           </p>
           <Callout type="warning">
             Versions before v0.4.1 show <strong>Update Now</strong> on every install, but there it only restarts the old version, even though the dashboard then reports the new one. Use the commands above.
@@ -1919,7 +1919,7 @@ docker compose up -d --build`} language="bash" />
               [<>Creating a server fails with a port error</>, <>Another server already uses that port. Pick a free port. With Docker-in-Docker, use one the dashboard publishes.</>],
               [<>Friends can&apos;t join</>, <>Forward the server&apos;s port (TCP for Java, TCP and UDP for current Bedrock clients), or use a <a href="#/wiki/tunneling-alternatives">tunnel</a>.</>],
               [<>Bedrock players can&apos;t join</>, <>Check both protocols on the Bedrock port in your router and firewall. With Docker-in-Docker, the dashboard must publish the port. See <a href="#/wiki/bedrock/bedrock-ports">Bedrock Ports</a>.</>],
-              [<><code>mounts denied</code> on a Mac</>, <>Do the one-time <a href="#/wiki/getting-started/macos">macOS setup</a> and run <code>docker compose</code> without <code>-f</code>.</>],
+              [<><code>mounts denied</code> on a Mac</>, <>Do the one-time <a href="#/wiki/getting-started/macos">macOS setup</a>, and check that the folder in <code>ISOPOD_SERVERS_DIR</code> is shared in Docker Desktop. On an older Mac install, run <code>docker compose</code> without <code>-f</code>.</>],
               [<>CurseForge says &quot;Couldn&apos;t load modpacks&quot;</>, <>See the table in <a href="#/wiki/dashboard-guide/curseforge-modpacks">CurseForge Modpacks</a>.</>],
               [<>A console command does nothing</>, <>A failed command stays in the input box with the reason in the log.</>]
             ]}
