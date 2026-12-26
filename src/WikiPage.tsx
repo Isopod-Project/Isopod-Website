@@ -1810,6 +1810,9 @@ docker compose up -d --build`} language="bash" />
             Use the Compose file from your install. For the original Docker-in-Docker setup, add <code>-f isopod-compose.yml</code>. On macOS, keep the <code>COMPOSE_FILE</code> setting in <code>.env</code>.
           </p>
           <Callout type="warning">
+            <strong>Updating from v0.5.0 or older with Docker-in-Docker</strong> (CasaOS and older Mac installs): stop all servers in the dashboard before you run the commands, and start them again afterwards. Those versions don&apos;t save running servers when Isopod&apos;s container is replaced, so you&apos;d lose what happened since the last autosave. Newer versions save and stop them first.
+          </Callout>
+          <Callout type="warning">
             Versions before v0.4.1 show <strong>Update Now</strong> on every install, but there it only restarts the old version, even though the dashboard then reports the new one. Use the commands above.
           </Callout>
           <h2 id="advanced">
